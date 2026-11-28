@@ -2168,17 +2168,22 @@
           <span class="new-badge" data-new-key="nights:n5Title" data-i18n="newBadge">تازه</span>
           <span class="tag" data-i18n="n5Tag">قصه‌ی چهارم · به‌ترتیب هزار و یک شب</span>
           <h3 data-i18n="n5Title">سه سیب</h3>
-          <!-- Voice narration: Elnaz's own recording of this tale (The Three Apples) goes here (assets/voice-nights-5.*) once she sends it. -->
-          <div class="voice-box" role="group" data-i18n-aria="voiceAria" aria-label="خوانش صوتی">
-            <span class="voice-play" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
-            </span>
+          <!-- Voice narration: Elnaz's own recording of Night Four (The Three Apples) — recorded by her, added 2026-11-28. -->
+          <div class="voice-box live" id="voiceThreeApples" role="group" data-i18n-aria="voiceAria" aria-label="خوانش صوتی">
+            <button type="button" class="voice-play" id="voicePlay18" aria-label="پخش خوانش سه سیب با صدای الناز" aria-pressed="false">
+              <svg class="ic-play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+              <svg class="ic-pause" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+            </button>
+            <button type="button" class="voice-stop" id="voiceStop18" aria-label="توقف خوانش"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></button>
             <div class="voice-meta">
               <b data-i18n="voiceTitle">با صدای خودم بشنو</b>
-              <span data-i18n="voiceText">این بخش را با صدای خودم می‌خوانم و ضبطش را همین‌جا می‌گذارم تا با صدای من گوش بدهی.</span>
+              <span data-i18n="voiceTextLive">این بخش را با صدای خودم خوانده‌ام؛ دکمه‌ی پخش را بزن و با صدای من گوش بده.</span>
               <span class="voice-wave" aria-hidden="true"><i style="height:8px"></i><i style="height:14px"></i><i style="height:20px"></i><i style="height:12px"></i><i style="height:18px"></i><i style="height:9px"></i><i style="height:16px"></i><i style="height:22px"></i><i style="height:11px"></i><i style="height:17px"></i><i style="height:7px"></i><i style="height:15px"></i><i style="height:21px"></i><i style="height:10px"></i><i style="height:19px"></i><i style="height:13px"></i><i style="height:8px"></i><i style="height:16px"></i><i style="height:20px"></i><i style="height:12px"></i><i style="height:9px"></i><i style="height:15px"></i></span>
+              <span class="voice-progress" id="voiceProg18" aria-hidden="true"><i id="voiceFill18"></i></span>
+              <span class="voice-time" id="voiceTime18" dir="ltr">0:00 / 5:26</span>
             </div>
-            <span class="voice-badge" data-i18n="voiceSoon">به‌زودی</span>
+            <span class="voice-badge voice-badge-live" data-i18n="voiceDur18">۵:۲۶</span>
+            <audio id="voiceAudio18" src="assets/voice-nights-5.m4a" preload="metadata"></audio>
           </div>
           <figure class="card-fig story-fig living-fig" data-motion="water"><span class="living-frame"><img draggable="false" src="assets/nights-apples.webp" data-i18n-alt="n5ImgAlt" alt="نگاره‌ی مینیاتور ایرانی از ماهیگیری جوان که شبانگاه بر رود دجله در بغداد صندوقی چوبی و سنگین از آب بیرون می‌کشد و سه سیب سرخ بر لبه‌ی قایقش پیداست و ماه بر فراز گنبدهای شهر می‌درخشد، از قصه‌ی سه سیب" loading="lazy" /><span class="living-glow" aria-hidden="true"></span><span class="living-badge" data-i18n="livingBadge">نگاره‌ی زنده · در حرکت</span></span><figcaption data-i18n="n5ImgCap">سه سیب — صندوق سنگین از آب‌های دجله بیرون می‌آید و رازی هولناک در آن است.</figcaption></figure>
           <p data-i18n="n5P1">در بغداد، خلیفه هارون‌الرشید شبانگاه با وزیرش جعفر و مسرورِ شمشیرزن، ناشناس در شهر می‌گشت. کنار دجله، ماهیگیری صندوقی سنگین از آب بیرون کشید. صندوق را نزد خلیفه گشودند و در آن پیکر زن جوانی را یافتند که کشته شده بود. خلیفه از خشم برآشفت و به جعفر گفت: کشنده‌ی این زن باید یافته شود؛ سه روز مهلت داری. اگر او را نیافتی، گناهش بر گردن توست و کیفرش را تو خواهی دید. جعفر با دلی پر از بیم به خانه بازگشت.</p>
@@ -6035,6 +6040,7 @@
           voiceDur15: "3:57",
           voiceDur16: "5:14",
           voiceDur17: "4:24",
+          voiceDur18: "5:26",
           livingBadge: "Living painting · in motion",
           livingTitle: "The paintings are no longer still — they live and move",
           livingText: "The camera slowly drifts and draws closer, light slides across the scene, and where there is fire the flame flickers and sparks rise — like a living miniature. If your eyes tire, pause the motion with the button here.",
@@ -8182,6 +8188,7 @@
           voiceDur15: "3:57",
           voiceDur16: "5:14",
           voiceDur17: "4:24",
+          voiceDur18: "5:26",
           livingBadge: "Miniature vivante · en mouvement",
           livingTitle: "Les miniatures ne sont plus fixes — elles vivent et bougent",
           livingText: "La caméra glisse lentement et se rapproche, la lumière traverse la scène, et là où il y a du feu, la flamme vacille et des étincelles s'élèvent — comme une miniature vivante. Si vos yeux se fatiguent, mettez le mouvement en pause avec le bouton ici.",
@@ -11618,6 +11625,17 @@
             fa: { play: "پخش خوانش ماهیگیر و جن با صدای الناز", pause: "ایست خوانش ماهیگیر و جن", stop: "توقف خوانش" },
             en: { play: "Play Elnaz's narration of The Fisherman and the Jinn", pause: "Pause the narration of The Fisherman and the Jinn", stop: "Stop the narration" },
             fr: { play: "Écouter la narration du Pêcheur et le Djinn par Elnaz", pause: "Mettre en pause la narration du Pêcheur et le Djinn", stop: "Arrêter la narration" }
+          }
+        });
+        /* Night Four (The Three Apples) */
+        initVoice({
+          box: "voiceThreeApples", btn: "voicePlay18", stop: "voiceStop18", audio: "voiceAudio18",
+          prog: "voiceProg18", fill: "voiceFill18", time: "voiceTime18",
+          fallbackDur: 326,
+          labels: {
+            fa: { play: "پخش خوانش سه سیب با صدای الناز", pause: "ایست خوانش سه سیب", stop: "توقف خوانش" },
+            en: { play: "Play Elnaz's narration of The Three Apples", pause: "Pause the narration of The Three Apples", stop: "Stop the narration" },
+            fr: { play: "Écouter la narration des Trois Pommes par Elnaz", pause: "Mettre en pause la narration des Trois Pommes", stop: "Arrêter la narration" }
           }
         });
         /* Avesta Part One (Yasna & the Gathas) */
