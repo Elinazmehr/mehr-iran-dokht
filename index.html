@@ -923,7 +923,76 @@
       /* Red waistcoat only: strip of extra photos under the main photo */
       .vest-extra-photos { display: flex; gap: .55rem; }
       .vest-extra-photos img { flex: 1 1 0; width: auto; min-width: 0; aspect-ratio: 4 / 3; object-fit: cover; object-position: center; border: 1px solid var(--line); border-radius: 10px; }
-      @media (max-width: 700px) { .product-grid { grid-template-columns: 1fr; } }
+      @media (max-width: 700px) { .product-grid:not(.tiles-ready) { grid-template-columns: 1fr; } }
+
+      /* ---------- Products as compact square tiles + full-detail overlay ----------
+         The tile script (just before the language script) moves every long
+         detail — description, size table, extra photos, buy button — into a
+         hidden store inside each card, leaving a compact square tile: photo,
+         name, price and a «جزئیات بیشتر» button. Tapping the tile or the
+         button opens the full details in the overlay below, so the products
+         sit side by side as squares instead of stacking down the page. */
+      .product-grid.tiles-ready { grid-template-columns: repeat(4, 1fr); gap: .85rem; }
+      .product-grid.tiles-ready .product-card { cursor: pointer; border-radius: 14px; }
+      .product-grid.tiles-ready .product-card:hover { border-color: var(--gold-bright); }
+      .product-grid.tiles-ready .product-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+      .product-grid.tiles-ready .product-card img { aspect-ratio: 1 / 1; }
+      .product-grid.tiles-ready .product-ph { aspect-ratio: 1 / 1; }
+      .product-grid.tiles-ready .product-ph-name { font-size: 1.08rem; }
+      .product-grid.tiles-ready .product-body { padding: .65rem .7rem .75rem; gap: .35rem; }
+      .product-grid.tiles-ready .product-body h3 { font-size: .92rem; line-height: 1.65; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 3.3em; }
+      .product-grid.tiles-ready .product-price { font-size: 1rem; margin-top: auto; }
+      .product-more {
+        font: inherit; cursor: pointer; width: 100%; margin-top: .3rem;
+        background: var(--surface); color: var(--gold);
+        border: 1.5px solid var(--gold-bright); border-radius: 999px;
+        padding: .15rem .6rem; font-size: .85rem; font-weight: 800; line-height: 1.9;
+      }
+      .product-more:hover { background: var(--gold-bright); color: #1e3570; }
+      /* «دارای رنگ‌بندی» note under the price of products that come in
+         several colours, so shoppers see it right on the tile. */
+      .product-colors { display: block; font-size: .8rem; font-weight: 800; line-height: 1.8; color: var(--accent); }
+      /* Colour variants live inside one product: a single tile per product,
+         and inside the details overlay the colour buttons switch the photo
+         and the colour-specific details (every [data-variant] element). */
+      [data-variant][hidden] { display: none !important; }
+      .variant-picker { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
+      .variant-label { font-size: .9rem; font-weight: 800; color: var(--accent); }
+      .variant-btn {
+        font: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: .45rem;
+        background: var(--surface); color: var(--ink); border: 1.5px solid var(--line);
+        border-radius: 999px; padding: .15rem .85rem; font-size: .88rem; font-weight: 800; line-height: 1.9;
+      }
+      .variant-btn .variant-dot { width: .85rem; height: .85rem; border-radius: 50%; border: 1px solid rgba(20, 30, 60, .35); flex: none; }
+      .variant-btn:hover { border-color: var(--gold-bright); }
+      .variant-btn.active { border-color: var(--gold-bright); background: color-mix(in srgb, var(--gold-bright) 20%, transparent); }
+      @media (max-width: 900px) { .product-grid.tiles-ready { grid-template-columns: repeat(3, 1fr); } }
+      @media (max-width: 700px) { .product-grid.tiles-ready { grid-template-columns: repeat(2, 1fr); gap: .6rem; } }
+      /* Full product details overlay */
+      .product-modal { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 1rem; }
+      .product-modal-backdrop { position: absolute; inset: 0; background: rgba(10, 21, 44, .62); }
+      .product-modal-panel {
+        position: relative; width: 100%; max-width: 620px; max-height: 88vh; overflow-y: auto;
+        background: var(--surface); color: var(--ink); border: 1.5px solid var(--gold-bright);
+        border-radius: 20px; padding: 1.1rem 1.2rem 1.4rem; box-shadow: var(--shadow);
+      }
+      .product-modal-close {
+        position: sticky; top: 0; z-index: 2; margin-inline-start: auto; width: fit-content;
+        font: inherit; cursor: pointer; display: flex; align-items: center; gap: .4rem;
+        background: var(--surface); color: var(--gold); border: 1.5px solid var(--gold-bright);
+        border-radius: 999px; padding: .1rem .9rem; font-size: .88rem; font-weight: 800; line-height: 1.9;
+      }
+      .product-modal-close:hover { background: var(--gold-bright); color: #1e3570; }
+      .product-modal-media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 42%; border-radius: 14px; border: 1px solid var(--line); }
+      .product-modal-media .product-ph { border-radius: 14px; border: 1px solid var(--line); }
+      .product-modal-body { display: flex; flex-direction: column; gap: .55rem; margin-top: 1rem; }
+      .product-modal-body h3 { margin: 0; font-size: 1.25rem; font-weight: 900; line-height: 1.6; }
+      .product-modal-body p { margin: 0; font-size: .95rem; line-height: 1.9; color: var(--ink-soft); }
+      .product-modal-body .product-price { font-size: 1.2rem; }
+      .product-modal-body .vest-sizes-label { color: var(--accent); }
+      .product-modal-body .product-ship { color: var(--ink); }
+      .product-modal-body .product-msg { color: var(--gold); }
+      body.modal-open { overflow: hidden; }
 
       /* ---------- App (installable) ---------- */
       .app-box {
@@ -1564,8 +1633,8 @@
         </div>
         <nav class="shop-cats" data-i18n-aria="shopCatsAria" aria-label="دسته‌بندی‌های فروشگاه">
           <a class="shop-cat" href="#ideas" data-view-link="ideas">
-            <span class="cat-ring"><img draggable="false" src="assets/pin-shahbaz.jpg" data-i18n-alt="catPinsAlt" alt="بج فلزی طلایی شهباز، از محصولات فروشگاه" loading="lazy" /></span>
-            <span class="cat-name" data-i18n="catPins">بج‌های فلزی</span>
+            <span class="cat-ring"><img draggable="false" src="assets/hat-blue.jpg" data-i18n-alt="catPinsAlt" alt="کلاه پیل‌باکس نمدی آبی درباری با نشان شیر و خورشید، از محصولات فروشگاه" loading="lazy" /></span>
+            <span class="cat-name" data-i18n="catPins">محصولات ما</span>
           </a>
           <a class="shop-cat" href="#books" data-view-link="books">
             <span class="cat-ring"><img draggable="false" src="assets/shahnameh-ferdowsi.webp" data-i18n-alt="catBooksAlt" alt="نگاره‌ی مینیاتور ایرانی از فردوسی، سراینده‌ی شاهنامه" loading="lazy" /></span>
@@ -1589,13 +1658,21 @@
             <h2 data-i18n="ideasTitle">محصولات — <em>کلاه‌های پیل‌باکس و نشان‌های ایران کهن</em></h2>
             <span class="new-badge inline attn" data-new-key="ideas:ideasTitle" data-i18n="newBadge">تازه</span>
           </div>
-          <p data-i18n="ideasText">محصولات مهر ایران دخت دو دسته‌اند: نخست، کلاه‌های پیل‌باکس نمدی با نشان شیر و خورشید، در سه رنگ آبی درباری، قرمز زرشکی و صورتی ملیح، که موجود و آماده‌ی سفارش‌اند و بهای هر کلاه ۳۰ دلار کاناداست؛ و دوم، بج‌های فلزی ایران کهن، که دو بج نخستشان را از ایران آورده‌ام و همین حالا موجود و آماده‌ی سفارش‌اند و پنج بج دیگر هم به‌زودی ساخته می‌شوند و بهای هر بج ۷ دلار کاناداست. بهای هر محصول زیر خودش نوشته شده است؛ زیر هر بج هم نوشته شده که در ایران موجود است یا در خارج از ایران، تا هر جا که هستی بدانی کدام محصول را می‌توانی بخری. خرید با دکمه‌ی «خرید با PayPal» زیر هر محصول انجام می‌شود؛ بعد از پرداخت، از راه صفحه‌ی «پیوند با من» نام محصول، نام خودت و نشانی‌ات را برایم بفرست تا سفارشت را برایت ارسال کنم.</p>
+          <p data-i18n="ideasText">محصولات مهر ایران دخت دو دسته‌اند: نخست، کلاه‌های پیل‌باکس نمدی با نشان شیر و خورشید، در سه رنگ آبی درباری، قرمز زرشکی و صورتی ملیح، که موجود و آماده‌ی سفارش‌اند و بهای هر کلاه ۳۰ دلار کاناداست؛ و دوم، بج‌های فلزی ایران کهن، که آن‌ها را از ایران آورده‌ام و همین حالا موجود و آماده‌ی سفارش‌اند و بهای هر بج ۷ دلار کاناداست. بهای هر محصول زیر خودش نوشته شده است؛ زیر هر بج هم نوشته شده که در ایران موجود است یا در خارج از ایران، تا هر جا که هستی بدانی کدام محصول را می‌توانی بخری. خرید با دکمه‌ی «خرید با PayPal» زیر هر محصول انجام می‌شود؛ بعد از پرداخت، از راه صفحه‌ی «پیوند با من» نام محصول، نام خودت و نشانی‌ات را برایم بفرست تا سفارشت را برایت ارسال کنم.</p>
           <div class="product-grid" id="shopProducts">
-            <article class="product-card">
-              <div class="product-imgwrap"><img draggable="false" src="assets/hat-blue.jpg" data-i18n-alt="hatBlueAlt" alt="کلاه پیل‌باکس نمدی آبی درباری با آرم طلایی شیر و خورشید بر پهلوی آن، روی زمینه‌ی کرم روشن" loading="lazy" /><span class="product-preorder" data-i18n="hatPreorder">موجود</span></div>
+            <article class="product-card product-variants">
+              <div class="product-imgwrap"><img data-variant="blue" draggable="false" src="assets/hat-blue.jpg" data-i18n-alt="hatBlueAlt" alt="کلاه پیل‌باکس نمدی آبی درباری با آرم طلایی شیر و خورشید بر پهلوی آن، روی زمینه‌ی کرم روشن" loading="lazy" /><img data-variant="red" draggable="false" src="assets/hat-red.jpg" data-i18n-alt="hatRedAlt" alt="کلاه پیل‌باکس نمدی قرمز زرشکی با آرم طلایی شیر و خورشید بر پهلوی آن، روی زمینه‌ی کرم روشن" loading="lazy" hidden /><img data-variant="pink" draggable="false" src="assets/hat-pink.jpg" data-i18n-alt="hatPinkAlt" alt="کلاه پیل‌باکس نمدی صورتی ملیح با آرم طلایی شیر و خورشید بر پهلوی آن، روی زمینه‌ی کرم روشن" loading="lazy" hidden /><span class="product-preorder" data-i18n="hatPreorder">موجود</span></div>
               <div class="product-body">
-                <h3 data-i18n="hatBlueTitle">کلاه پیل‌باکس نمدی «آبی درباری» — شیر و خورشید</h3>
-                <p data-i18n="hatBlueText">کلاه پیل‌باکس نمدی به رنگ آبی درباری، با آرم طلایی شیر و خورشید بر پهلوی آن؛ شیر و خورشید کهن‌ترین و شناخته‌شده‌ترین نشان ایران است.</p>
+                <h3 data-i18n="hatTitle">کلاه پیل‌باکس نمدی — شیر و خورشید</h3>
+                <div class="variant-picker" role="group" data-i18n-aria="colorAria" aria-label="برگزیدن رنگ">
+                  <span class="variant-label" data-i18n="colorLabel">رنگ</span>
+                  <button type="button" class="variant-btn active" data-variant-btn="blue" aria-pressed="true"><i class="variant-dot" style="background:#24407c" aria-hidden="true"></i><span data-i18n="colorRoyalBlue">آبی درباری</span></button>
+                  <button type="button" class="variant-btn" data-variant-btn="red" aria-pressed="false"><i class="variant-dot" style="background:#7c2231" aria-hidden="true"></i><span data-i18n="colorBurgundy">قرمز زرشکی</span></button>
+                  <button type="button" class="variant-btn" data-variant-btn="pink" aria-pressed="false"><i class="variant-dot" style="background:#e9a9c0" aria-hidden="true"></i><span data-i18n="colorSoftPink">صورتی ملیح</span></button>
+                </div>
+                <p data-variant="blue" data-i18n="hatBlueText">کلاه پیل‌باکس نمدی به رنگ آبی درباری، با آرم طلایی شیر و خورشید بر پهلوی آن؛ شیر و خورشید کهن‌ترین و شناخته‌شده‌ترین نشان ایران است.</p>
+                <p data-variant="red" data-i18n="hatRedText" hidden>کلاه پیل‌باکس نمدی به رنگ قرمز زرشکی ژرف، با آرم طلایی شیر و خورشید بر پهلوی آن؛ شیر و خورشید کهن‌ترین و شناخته‌شده‌ترین نشان ایران است.</p>
+                <p data-variant="pink" data-i18n="hatPinkText" hidden>کلاه پیل‌باکس نمدی به رنگ صورتی ملیح و لطیف، با آرم طلایی شیر و خورشید بر پهلوی آن؛ شیر و خورشید کهن‌ترین و شناخته‌شده‌ترین نشان ایران است.</p>
                 <span class="product-price" data-i18n="hatPrice">۳۰ دلار کانادا</span>
                 <a class="btn btn-accent product-order gold" href="https://www.paypal.me/mehrnazmoghaddam/30CAD" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg><span data-i18n="orderBtn">خرید با PayPal</span></a>
                 <p class="product-ship" data-i18n="shipNote">بعد از پرداخت، اسم و آدرس پستی‌تون رو از صفحه‌ی «پیوند با من» بفرستید تا سفارشتون ارسال بشه.</p>
@@ -1603,63 +1680,22 @@
                 <p class="product-msg" data-i18n="hatMsg">اگر مایل بودید، از صفحه‌ی «پیوند با من» پیام بدید</p>
               </div>
             </article>
-            <article class="product-card">
-              <div class="product-imgwrap"><img draggable="false" src="assets/hat-red.jpg" data-i18n-alt="hatRedAlt" alt="کلاه پیل‌باکس نمدی قرمز زرشکی با آرم طلایی شیر و خورشید بر پهلوی آن، روی زمینه‌ی کرم روشن" loading="lazy" /><span class="product-preorder" data-i18n="hatPreorder">موجود</span></div>
+            <article class="product-card product-variants">
+              <div class="product-imgwrap"><img data-variant="blue" draggable="false" src="assets/vest-blue.jpg" data-i18n-alt="vestBlueAlt" alt="جلیقه مخمل زنانه به رنگ آبی درباری با نوار ساتن و سه دکمه، در برابر فرش ایرانی" loading="lazy" /><img data-variant="red" draggable="false" src="assets/vest-red.jpg" data-i18n-alt="vestRedAlt" alt="جلیقه مخمل زنانه به رنگ قرمز زرشکی با نوار ساتن و سه دکمه، در برابر فرش ایرانی" loading="lazy" hidden /><span class="product-preorder" data-i18n="vestPreorder">پیش‌فروش</span></div>
               <div class="product-body">
-                <h3 data-i18n="hatRedTitle">کلاه پیل‌باکس نمدی «قرمز زرشکی» — شیر و خورشید</h3>
-                <p data-i18n="hatRedText">کلاه پیل‌باکس نمدی به رنگ قرمز زرشکی ژرف، با آرم طلایی شیر و خورشید بر پهلوی آن؛ شیر و خورشید کهن‌ترین و شناخته‌شده‌ترین نشان ایران است.</p>
-                <span class="product-price" data-i18n="hatPrice">۳۰ دلار کانادا</span>
-                <a class="btn btn-accent product-order gold" href="https://www.paypal.me/mehrnazmoghaddam/30CAD" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg><span data-i18n="orderBtn">خرید با PayPal</span></a>
-                <p class="product-ship" data-i18n="shipNote">بعد از پرداخت، اسم و آدرس پستی‌تون رو از صفحه‌ی «پیوند با من» بفرستید تا سفارشتون ارسال بشه.</p>
-                <p class="product-note" data-i18n="hatNote">این کلاه موجود و آماده‌ی ارسال است.</p>
-                <p class="product-msg" data-i18n="hatMsg">اگر مایل بودید، از صفحه‌ی «پیوند با من» پیام بدید</p>
-              </div>
-            </article>
-            <article class="product-card">
-              <div class="product-imgwrap"><img draggable="false" src="assets/hat-pink.jpg" data-i18n-alt="hatPinkAlt" alt="کلاه پیل‌باکس نمدی صورتی ملیح با آرم طلایی شیر و خورشید بر پهلوی آن، روی زمینه‌ی کرم روشن" loading="lazy" /><span class="product-preorder" data-i18n="hatPreorder">موجود</span></div>
-              <div class="product-body">
-                <h3 data-i18n="hatPinkTitle">کلاه پیل‌باکس نمدی «صورتی ملیح» — شیر و خورشید</h3>
-                <p data-i18n="hatPinkText">کلاه پیل‌باکس نمدی به رنگ صورتی ملیح و لطیف، با آرم طلایی شیر و خورشید بر پهلوی آن؛ شیر و خورشید کهن‌ترین و شناخته‌شده‌ترین نشان ایران است.</p>
-                <span class="product-price" data-i18n="hatPrice">۳۰ دلار کانادا</span>
-                <a class="btn btn-accent product-order gold" href="https://www.paypal.me/mehrnazmoghaddam/30CAD" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg><span data-i18n="orderBtn">خرید با PayPal</span></a>
-                <p class="product-ship" data-i18n="shipNote">بعد از پرداخت، اسم و آدرس پستی‌تون رو از صفحه‌ی «پیوند با من» بفرستید تا سفارشتون ارسال بشه.</p>
-                <p class="product-note" data-i18n="hatNote">این کلاه موجود و آماده‌ی ارسال است.</p>
-                <p class="product-msg" data-i18n="hatMsg">اگر مایل بودید، از صفحه‌ی «پیوند با من» پیام بدید</p>
-              </div>
-            </article>
-            <article class="product-card">
-              <div class="product-imgwrap"><img draggable="false" src="assets/vest-blue.jpg" data-i18n-alt="vestBlueAlt" alt="جلیقه مخمل زنانه به رنگ آبی درباری با نوار ساتن و سه دکمه، در برابر فرش ایرانی" loading="lazy" /><span class="product-preorder" data-i18n="vestPreorder">پیش‌فروش</span></div>
-              <div class="product-body">
-                <h3 data-i18n="vestBlueTitle">جلیقه مخمل آبی درباری</h3>
-                <p data-i18n="vestBlueText">جلیقه‌ی مخمل زنانه به رنگ آبی درباری ژرف، با نوار ساتن هم‌رنگ دور یقه‌ی هفت و لبه‌ی جیب‌ها و سه دکمه در جلو؛ برشی اندازه و شیک که هم با پیراهن و هم روی مانتو می‌نشیند.</p>
-                <p class="vest-sizes-label" data-i18n="vestSizesTitle">سایزها</p>
-                <table class="vest-size-table">
-                  <thead>
-                    <tr><th data-i18n="vestSizeCol">سایز</th><th data-i18n="vestBustCol">دور سینه (سانتی‌متر)</th><th data-i18n="vestWaistCol">دور کمر (سانتی‌متر)</th></tr>
-                  </thead>
-                  <tbody>
-                    <tr><td>S</td><td data-i18n="vestBustS">۸۹</td><td data-i18n="vestWaistS">۶۹</td></tr>
-                    <tr><td>M</td><td data-i18n="vestBustM">۹۴</td><td data-i18n="vestWaistM">۷۴</td></tr>
-                    <tr><td>L</td><td data-i18n="vestBustL">۱۰۲</td><td data-i18n="vestWaistL">۸۱</td></tr>
-                  </tbody>
-                </table>
-                <span class="product-price" data-i18n="vestPrice">۵۰ دلار کانادا</span>
-                <a class="btn btn-accent product-order gold" href="https://www.paypal.me/mehrnazmoghaddam/50CAD" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg><span data-i18n="orderBtn">خرید با PayPal</span></a>
-                <p class="product-ship" data-i18n="shipNote">بعد از پرداخت، اسم و آدرس پستی‌تون رو از صفحه‌ی «پیوند با من» بفرستید تا سفارشتون ارسال بشه.</p>
-                <p class="product-note" data-i18n="vestNote">این جلیقه پیش‌فروش است؛ پس از آماده‌شدن، برایتان ارسال می‌شود.</p>
-                <p class="product-msg" data-i18n="hatMsg">اگر مایل بودید، از صفحه‌ی «پیوند با من» پیام بدید</p>
-              </div>
-            </article>
-            <article class="product-card">
-              <div class="product-imgwrap"><img draggable="false" src="assets/vest-red.jpg" data-i18n-alt="vestRedAlt" alt="جلیقه مخمل زنانه به رنگ قرمز زرشکی با نوار ساتن و سه دکمه، در برابر فرش ایرانی" loading="lazy" /><span class="product-preorder" data-i18n="vestPreorder">پیش‌فروش</span></div>
-              <div class="product-body">
-                <div class="vest-extra-photos">
+                <h3 data-i18n="vestTitle">جلیقه مخمل</h3>
+                <div class="variant-picker" role="group" data-i18n-aria="colorAria" aria-label="برگزیدن رنگ">
+                  <span class="variant-label" data-i18n="colorLabel">رنگ</span>
+                  <button type="button" class="variant-btn active" data-variant-btn="blue" aria-pressed="true"><i class="variant-dot" style="background:#24407c" aria-hidden="true"></i><span data-i18n="colorRoyalBlue">آبی درباری</span></button>
+                  <button type="button" class="variant-btn" data-variant-btn="red" aria-pressed="false"><i class="variant-dot" style="background:#7c2231" aria-hidden="true"></i><span data-i18n="colorBurgundy">قرمز زرشکی</span></button>
+                </div>
+                <p data-variant="blue" data-i18n="vestBlueText">جلیقه‌ی مخمل زنانه به رنگ آبی درباری ژرف، با نوار ساتن هم‌رنگ دور یقه‌ی هفت و لبه‌ی جیب‌ها و سه دکمه در جلو؛ برشی اندازه و شیک که هم با پیراهن و هم روی مانتو می‌نشیند.</p>
+                <p data-variant="red" data-i18n="vestRedText" hidden>جلیقه‌ی مخمل زنانه به رنگ قرمز زرشکی ژرف، با نوار ساتن هم‌رنگ دور یقه‌ی هفت و لبه‌ی جیب‌ها و سه دکمه در جلو؛ برشی اندازه و شیک که هم با پیراهن و هم روی مانتو می‌نشیند.</p>
+                <div class="vest-extra-photos" data-variant="red" hidden>
                   <img draggable="false" src="assets/vest-red-worn-front.jpg" data-i18n-alt="vestRedWornFrontAlt" alt="نمای تن‌خور جلیقه مخمل قرمز زرشکی از جلو" loading="lazy" />
                   <img draggable="false" src="assets/vest-red-worn-back.jpg" data-i18n-alt="vestRedWornBackAlt" alt="نمای پشت جلیقه مخمل قرمز زرشکی" loading="lazy" />
                   <img draggable="false" src="assets/vest-red-detail.jpg" data-i18n-alt="vestRedDetailAlt" alt="نمای نزدیک جلیقه مخمل قرمز زرشکی با بافت مخمل و مادگی دکمه‌ها، در برابر فرش ایرانی" loading="lazy" />
                 </div>
-                <h3 data-i18n="vestRedTitle">جلیقه مخمل قرمز زرشکی</h3>
-                <p data-i18n="vestRedText">جلیقه‌ی مخمل زنانه به رنگ قرمز زرشکی ژرف، با نوار ساتن هم‌رنگ دور یقه‌ی هفت و لبه‌ی جیب‌ها و سه دکمه در جلو؛ برشی اندازه و شیک که هم با پیراهن و هم روی مانتو می‌نشیند.</p>
                 <p class="vest-sizes-label" data-i18n="vestSizesTitle">سایزها</p>
                 <table class="vest-size-table">
                   <thead>
@@ -1752,60 +1788,6 @@
                   <span data-i18n="orderBtn">خرید با PayPal</span>
                 </a>
                 <p class="product-ship" data-i18n="shipNote">بعد از پرداخت، اسم و آدرس پستی‌تون رو از صفحه‌ی «پیوند با من» بفرستید تا سفارشتون ارسال بشه.</p>
-              </div>
-            </article>
-            <article class="product-card">
-              <div class="product-ph"><span class="product-soon" data-i18n="prodSoon">به‌زودی</span><span class="product-ph-name" data-i18n="prod3Name">درفش کاویانی</span></div>
-              <div class="product-body">
-                <h3 data-i18n="prod3Title">بج «درفش کاویانی»</h3>
-                <p data-i18n="prod3Text">درفش کاویانی، پرچم افسانه‌ای ایران، از پیش‌بند چرمی کاوه‌ی آهنگر ساخته شد؛ همان پیش‌بندی که کاوه در برابر ضحاک بر سر نیزه کرد و نماد خیزش و آزادی ایرانیان شد. این درفش بعدها با زر و گوهر آراسته و پرچم شاهنشاهی ایران شد.</p>
-                <span class="product-price" data-i18n="prodPrice">۷ دلار کانادا</span>
-                <span class="product-avail"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span data-i18n="prodAvailOut">موجود در خارج از ایران</span></span>
-              </div>
-            </article>
-            <article class="product-card">
-              <div class="product-ph"><span class="product-soon" data-i18n="prodSoon">به‌زودی</span><span class="product-ph-name" data-i18n="prod4Name">کوروش بزرگ</span></div>
-              <div class="product-body">
-                <h3 data-i18n="prod4Title">بج «کوروش بزرگ»</h3>
-                <p data-i18n="prod4Text">کوروش بزرگ، بنیان‌گذار شاهنشاهی هخامنشی و یکی از بزرگ‌ترین شاهان تاریخ؛ فاتح بابل و پدیدآورنده‌ی استوانه‌ی کوروش که کهن‌ترین منشور حقوق بشر خوانده می‌شود.</p>
-                <span class="product-price" data-i18n="prodPrice">۷ دلار کانادا</span>
-                <span class="product-avail"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span data-i18n="prodAvailOut">موجود در خارج از ایران</span></span>
-              </div>
-            </article>
-            <article class="product-card">
-              <div class="product-ph"><span class="product-soon" data-i18n="prodSoon">به‌زودی</span><span class="product-ph-name" data-i18n="prod5Name">داریوش بزرگ</span></div>
-              <div class="product-body">
-                <h3 data-i18n="prod5Title">بج «داریوش بزرگ»</h3>
-                <p data-i18n="prod5Text">داریوش بزرگ، شاه هخامنشی که تخت جمشید را بنیان گذاشت و داستان پیروزی و فرمانروایی‌اش را در کتیبه‌ی بیستون بر دل کوه نوشت؛ سازنده‌ی راه‌ها، قانون و شکوه هخامنشی.</p>
-                <span class="product-price" data-i18n="prodPrice">۷ دلار کانادا</span>
-                <span class="product-avail"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span data-i18n="prodAvailOut">موجود در خارج از ایران</span></span>
-              </div>
-            </article>
-            <article class="product-card">
-              <div class="product-ph"><span class="product-soon" data-i18n="prodSoon">به‌زودی</span><span class="product-ph-name" data-i18n="prod6Name">شاپور بزرگ ساسانی</span></div>
-              <div class="product-body">
-                <h3 data-i18n="prod6Title">بج «شاپور بزرگ ساسانی»</h3>
-                <p data-i18n="prod6Text">شاپور بزرگ، شاه ساسانی که امپراتور روم، والرین، را شکست داد و اسیر کرد؛ نقش پیروزی او بر رومیان هنوز بر دیواره‌ی نقش رستم، روبه‌روی آرامگاه شاهان هخامنشی، دیده می‌شود.</p>
-                <span class="product-price" data-i18n="prodPrice">۷ دلار کانادا</span>
-                <span class="product-avail"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span data-i18n="prodAvailOut">موجود در خارج از ایران</span></span>
-              </div>
-            </article>
-            <article class="product-card">
-              <div class="product-ph"><span class="product-soon" data-i18n="prodSoon">به‌زودی</span><span class="product-ph-name" data-i18n="prod7Name">شاه و ملکه</span></div>
-              <div class="product-body">
-                <h3 data-i18n="prod7Title">بج «شاه و ملکه»</h3>
-                <p data-i18n="prod7Text">بجی با نگاره‌ی شاه و ملکه؛ یادگاری از نشان‌های سلطنتی ایران. عکس این محصول به‌زودی افزوده می‌شود.</p>
-                <span class="product-price" data-i18n="prodPrice">۷ دلار کانادا</span>
-                <span class="product-avail"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span data-i18n="prodAvailOut">موجود در خارج از ایران</span></span>
-              </div>
-            </article>
-            <article class="product-card">
-              <div class="product-ph"><span class="product-soon" data-i18n="prodSoon">به‌زودی</span><span class="product-ph-name" data-i18n="prod8Name">شیر و خورشید</span></div>
-              <div class="product-body">
-                <h3 data-i18n="prod8Title">بج «شیر و خورشید»</h3>
-                <p data-i18n="prod8Text">شیر و خورشید، کهن‌ترین و شناخته‌شده‌ترین نشان ایران است؛ شیری شمشیر به دست که خورشید از پشتش برمی‌دمد. این نشان سده‌ها بر پرچم ایران بود و نماد ایران‌زمین، پادشاهی و روشنایی است. این بج فلزی طلایی، شیر و خورشید را به‌صورت برجسته نشان می‌دهد.</p>
-                <span class="product-price" data-i18n="prodPrice">۷ دلار کانادا</span>
-                <span class="product-avail"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span data-i18n="prodAvailOut">موجود در خارج از ایران</span></span>
               </div>
             </article>
           </div>
@@ -5888,6 +5870,127 @@
       <p class="copyright-line" data-i18n="copyrightLine">© مهر ایران دخت — ساخته‌ی الناز (مهرناز) — همه‌ی حق‌ها نگه‌داشته شده‌اند</p>
     </footer>
 
+    <div class="product-modal" id="productModal" hidden role="dialog" aria-modal="true">
+      <div class="product-modal-backdrop" data-product-close></div>
+      <div class="product-modal-panel">
+        <button type="button" class="product-modal-close" data-product-close><span aria-hidden="true">✕</span><span data-i18n="productClose">بستن</span></button>
+        <div class="product-modal-media" id="productModalMedia"></div>
+        <div class="product-modal-body" id="productModalBody"></div>
+      </div>
+    </div>
+
+    <script>
+      /* ---------- Product tiles: compact squares, full details on tap ----------
+         Runs before the language script, so the «جزئیات بیشتر» buttons added
+         here are collected as Persian source text and translated together
+         with the rest of the page. Each card keeps only its photo, name and
+         price as a square tile; everything else (description, size table,
+         extra photos, availability, buy button, notes) moves into a hidden
+         store inside the card and is shown in the overlay on tap. */
+      (function () {
+        var modal = document.getElementById("productModal");
+        var mediaBox = document.getElementById("productModalMedia");
+        var bodyBox = document.getElementById("productModalBody");
+        if (!modal || !mediaBox || !bodyBox) return;
+        var lastFocus = null;
+        /* Colour variants: a product that comes in several colours has one
+           tile; inside the overlay its colour buttons switch the photo and
+           every colour-specific detail (the [data-variant] elements). */
+        function selectVariant(v) {
+          var btns = modal.querySelectorAll("[data-variant-btn]");
+          for (var b = 0; b < btns.length; b++) {
+            var on = btns[b].getAttribute("data-variant-btn") === v;
+            btns[b].classList.toggle("active", on);
+            btns[b].setAttribute("aria-pressed", on ? "true" : "false");
+          }
+          var parts = modal.querySelectorAll("[data-variant]");
+          for (var p = 0; p < parts.length; p++) {
+            parts[p].hidden = parts[p].getAttribute("data-variant") !== v;
+          }
+        }
+        modal.addEventListener("click", function (e) {
+          var t = e.target;
+          var btn = t && t.closest ? t.closest("[data-variant-btn]") : null;
+          if (btn && modal.contains(btn)) selectVariant(btn.getAttribute("data-variant-btn"));
+        });
+        function closeModal() {
+          modal.hidden = true;
+          document.body.classList.remove("modal-open");
+          mediaBox.innerHTML = "";
+          bodyBox.innerHTML = "";
+          if (lastFocus && lastFocus.focus) lastFocus.focus();
+        }
+        function openModal(card) {
+          var media = card.querySelector(".product-imgwrap") || card.querySelector(".product-ph") || card.querySelector("img");
+          var body = card.querySelector(".product-body");
+          var store = card.querySelector(".product-details-store");
+          mediaBox.innerHTML = "";
+          bodyBox.innerHTML = "";
+          if (media) mediaBox.appendChild(media.cloneNode(true));
+          if (body) {
+            var title = body.querySelector("h3");
+            var price = body.querySelector(".product-price");
+            if (title) bodyBox.appendChild(title.cloneNode(true));
+            if (price) bodyBox.appendChild(price.cloneNode(true));
+          }
+          if (store) {
+            var kids = store.children;
+            for (var i = 0; i < kids.length; i++) bodyBox.appendChild(kids[i].cloneNode(true));
+          }
+          var activeBtn = bodyBox.querySelector("[data-variant-btn].active") || bodyBox.querySelector("[data-variant-btn]");
+          if (activeBtn) selectVariant(activeBtn.getAttribute("data-variant-btn"));
+          lastFocus = document.activeElement;
+          modal.hidden = false;
+          document.body.classList.add("modal-open");
+          var closeBtn = modal.querySelector(".product-modal-close");
+          if (closeBtn) closeBtn.focus();
+        }
+        var closers = modal.querySelectorAll("[data-product-close]");
+        for (var c = 0; c < closers.length; c++) closers[c].addEventListener("click", closeModal);
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && !modal.hidden) closeModal();
+        });
+
+        var cards = document.querySelectorAll(".product-card");
+        for (var n = 0; n < cards.length; n++) {
+          (function (card) {
+            var body = card.querySelector(".product-body");
+            if (!body) return;
+            var store = document.createElement("div");
+            store.className = "product-details-store";
+            store.hidden = true;
+            var kids = Array.prototype.slice.call(body.children);
+            for (var k = 0; k < kids.length; k++) {
+              var el = kids[k];
+              if (el.tagName === "H3" || el.classList.contains("product-price")) continue;
+              store.appendChild(el);
+            }
+            if (store.children.length) card.appendChild(store);
+            var more = document.createElement("button");
+            more.type = "button";
+            more.className = "product-more";
+            more.setAttribute("data-i18n", "moreDetails");
+            more.textContent = "جزئیات بیشتر";
+            body.appendChild(more);
+            if (card.classList.contains("product-variants")) {
+              var colorsNote = document.createElement("span");
+              colorsNote.className = "product-colors";
+              colorsNote.setAttribute("data-i18n", "hasColors");
+              colorsNote.textContent = "دارای رنگ‌بندی";
+              body.insertBefore(colorsNote, more);
+            }
+            card.setAttribute("role", "button");
+            card.setAttribute("tabindex", "0");
+            card.addEventListener("click", function () { openModal(card); });
+            card.addEventListener("keydown", function (e) {
+              if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openModal(card); }
+            });
+            var grid = card.parentElement;
+            if (grid && grid.classList.contains("product-grid")) grid.classList.add("tiles-ready");
+          })(cards[n]);
+        }
+      })();
+    </script>
     <script>
       var I18N = {
         en: {
@@ -5960,16 +6063,16 @@
           storeNote: "In short: today you can proudly say “Mehr Iran Dokht has both a website and an app” — and if one day you wish, the App Store's door is open to it too.",
           ideasAria: "Products",
           ideasTitle: "Products — <em>pillbox hats &amp; emblems of ancient Iran</em>",
-          ideasText: "Mehr Iran Dokht's products come in two groups. First, the felt pillbox hats with the Lion and Sun emblem, in three colours — royal blue, deep burgundy red and soft pink — in stock and ready to order at CA$30 each. Second, the metal pins of ancient Iran: I brought the first two from Iran, they are in stock and ready to order now, five more pins are coming soon, and each pin is CA$7. Each product's price is written under it; under each pin it also says whether it is available in Iran or outside Iran, so wherever you are, you know which products you can buy. Buy with the “Buy with PayPal” button under each product; after paying, send me the product's name, your name and your address through the Contact page so I can send your order.",
+          ideasText: "Mehr Iran Dokht's products come in two groups. First, the felt pillbox hats with the Lion and Sun emblem, in three colours — royal blue, deep burgundy red and soft pink — in stock and ready to order at CA$30 each. Second, the metal pins of ancient Iran: I brought them from Iran, they are in stock and ready to order now, and each pin is CA$7. Each product's price is written under it; under each pin it also says whether it is available in Iran or outside Iran, so wherever you are, you know which products you can buy. Buy with the “Buy with PayPal” button under each product; after paying, send me the product's name, your name and your address through the Contact page so I can send your order.",
           shopBannerTitle: "Mehr Iran Dokht Shop",
           shopBannerSub: "Keepsakes of ancient Iran, made with love",
           shopBannerBtn: "Shop Now",
           shopCatsAria: "Shop categories",
-          catPins: "Metal Pins",
+          catPins: "Our Products",
           catBooks: "Ancient Books",
           catCalendar: "Imperial Calendar",
           catMonuments: "Ancient Monuments",
-          catPinsAlt: "The golden Shahbaz pin, one of the shop's products",
+          catPinsAlt: "The royal blue felt pillbox hat with the Lion and Sun emblem, one of the shop's products",
           catBooksAlt: "Persian miniature painting of Ferdowsi, poet of the Shahnameh",
           catCalAlt: "The historic Lion and Sun emblem, emblem of imperial Iran",
           catMonAlt: "The tall stone columns of Persepolis against a blue sky",
@@ -5992,6 +6095,9 @@
           prodAvailIn: "Available in Iran",
           prodAvailOut: "Available outside Iran",
           orderBtn: "Buy with PayPal",
+          moreDetails: "More details",
+          hasColors: "Available in several colours",
+          productClose: "Close",
           buyNoteLabel: "Buying note:",
           buyNote: "Payment is made on PayPal's official page, with each product's price already filled in: CA$30 for each hat and CA$7 for each pin. After paying, send the product's name, your name and your mailing address through the Contact page so I can send your order.",
           prodSoon: "Coming soon",
@@ -6037,6 +6143,13 @@
           persisEncycText: "A richly illustrated reference to the world of the Shahnameh: 376 pages, 893 illustrations and 11 maps, written by Yaser Mali with scientific consultation by Dr. Sajjad Aydanlou; a companion for Shahnameh readers, lovers and collectors.",
           persisEncycAlt: "Cover of the Shahnameh Illustrated Encyclopedia with a mounted hero and golden medallions",
           persisEncycPrice: "£180",
+          hatTitle: "Felt pillbox hat — Lion and Sun",
+          vestTitle: "Velvet Waistcoat",
+          colorLabel: "Colour",
+          colorAria: "Choose a colour",
+          colorRoyalBlue: "Royal Blue",
+          colorBurgundy: "Burgundy Red",
+          colorSoftPink: "Soft Pink",
           hatBlueTitle: "Felt pillbox hat — “Royal Blue” Lion and Sun",
           hatBlueText: "A felt pillbox hat in royal blue, with a golden Lion and Sun emblem on its side; the Lion and Sun is Iran's oldest and best-known emblem.",
           hatBlueAlt: "Royal-blue felt pillbox hat with a golden Lion and Sun emblem on its side, on a light cream background",
@@ -8149,16 +8262,16 @@
           storeNote: "En résumé : aujourd'hui, vous pouvez dire fièrement « Mehr Iran Dokht a un site web et une application » — et si un jour vous le souhaitez, la porte de l'App Store lui est ouverte aussi.",
           ideasAria: "Produits",
           ideasTitle: "Produits — <em>chapeaux pillbox et emblèmes de l'Iran antique</em>",
-          ideasText: "Les produits de Mehr Iran Dokht se divisent en deux groupes. D'abord, les chapeaux pillbox en feutre à l'emblème du Lion et du Soleil, en trois couleurs — bleu royal, rouge bordeaux profond et rose doux — en stock et prêts à commander à 30 $ CA chacun. Ensuite, les broches en métal de l'Iran antique : j'ai rapporté les deux premières d'Iran, elles sont en stock et prêtes à commander, cinq autres broches arrivent bientôt, et chaque broche coûte 7 $ CA. Le prix de chaque produit est indiqué sous celui-ci ; sous chaque broche, il est aussi précisé si elle est disponible en Iran ou hors d'Iran, pour que, où que vous soyez, vous sachiez quels produits vous pouvez acheter. Achetez avec le bouton « Acheter avec PayPal » sous chaque produit ; après le paiement, envoyez-moi le nom du produit, votre nom et votre adresse via la page Contact pour que je puisse envoyer votre commande.",
+          ideasText: "Les produits de Mehr Iran Dokht se divisent en deux groupes. D'abord, les chapeaux pillbox en feutre à l'emblème du Lion et du Soleil, en trois couleurs — bleu royal, rouge bordeaux profond et rose doux — en stock et prêts à commander à 30 $ CA chacun. Ensuite, les broches en métal de l'Iran antique : je les ai rapportées d'Iran, elles sont en stock et prêtes à commander, et chaque broche coûte 7 $ CA. Le prix de chaque produit est indiqué sous celui-ci ; sous chaque broche, il est aussi précisé si elle est disponible en Iran ou hors d'Iran, pour que, où que vous soyez, vous sachiez quels produits vous pouvez acheter. Achetez avec le bouton « Acheter avec PayPal » sous chaque produit ; après le paiement, envoyez-moi le nom du produit, votre nom et votre adresse via la page Contact pour que je puisse envoyer votre commande.",
           shopBannerTitle: "Boutique Mehr Iran Dokht",
           shopBannerSub: "Des souvenirs de l'Iran antique, faits avec amour",
           shopBannerBtn: "Voir les produits",
           shopCatsAria: "Catégories de la boutique",
-          catPins: "Broches en métal",
+          catPins: "Nos produits",
           catBooks: "Livres anciens",
           catCalendar: "Calendrier impérial",
           catMonuments: "Monuments antiques",
-          catPinsAlt: "La broche dorée Shahbaz, l'un des produits de la boutique",
+          catPinsAlt: "Le chapeau pillbox en feutre bleu royal à l'emblème du Lion et du Soleil, l'un des produits de la boutique",
           catBooksAlt: "Peinture miniature persane de Ferdowsi, poète du Shahnameh",
           catCalAlt: "L'emblème historique du Lion et du Soleil, emblème de l'Iran impérial",
           catMonAlt: "Les hautes colonnes de pierre de Persépolis sous un ciel bleu",
@@ -8181,6 +8294,9 @@
           prodAvailIn: "Disponible en Iran",
           prodAvailOut: "Disponible hors d'Iran",
           orderBtn: "Acheter avec PayPal",
+          moreDetails: "Plus de détails",
+          hasColors: "Plusieurs couleurs disponibles",
+          productClose: "Fermer",
           buyNoteLabel: "Note d'achat : ",
           buyNote: "Le paiement se fait sur la page officielle de PayPal, avec le prix de chaque produit déjà inscrit : 30 $ CA pour chaque chapeau et 7 $ CA pour chaque broche. Après le paiement, envoyez le nom du produit, votre nom et votre adresse postale via la page Contact pour que je puisse envoyer votre commande.",
           prodSoon: "Bientôt",
@@ -8226,6 +8342,13 @@
           persisEncycText: "Un ouvrage de référence richement illustré sur l'univers du Shahnameh : 376 pages, 893 illustrations et 11 cartes, écrit par Yaser Mali avec la consultation scientifique du Dr Sajjad Aydanlou ; un compagnon pour les lecteurs, amateurs et collectionneurs du Shahnameh.",
           persisEncycAlt: "Couverture de l'Encyclopédie illustrée du Shahnameh avec un cavalier héroïque et des médaillons dorés",
           persisEncycPrice: "180 £",
+          hatTitle: "Chapeau pillbox en feutre — Lion et Soleil",
+          vestTitle: "Gilet en velours",
+          colorLabel: "Couleur",
+          colorAria: "Choisir une couleur",
+          colorRoyalBlue: "Bleu royal",
+          colorBurgundy: "Rouge bordeaux",
+          colorSoftPink: "Rose doux",
           hatBlueTitle: "Chapeau pillbox en feutre — Lion et Soleil « bleu royal »",
           hatBlueText: "Un chapeau pillbox en feutre bleu royal, orné sur le côté d'un emblème doré du Lion et du Soleil, le plus ancien et le plus connu des emblèmes de l'Iran.",
           hatBlueAlt: "Chapeau pillbox en feutre bleu royal avec un emblème doré du Lion et du Soleil sur le côté, sur fond crème clair",
