@@ -992,6 +992,9 @@
       .product-modal-body .vest-sizes-label { color: var(--accent); }
       .product-modal-body .product-ship { color: var(--ink); }
       .product-modal-body .product-msg { color: var(--gold); }
+      /* The repeated buy button under the price spans the overlay width
+         so it is unmissable and easy to tap, especially on phones. */
+      .product-modal-body .product-order-top { align-self: stretch; justify-content: center; margin-top: 0; }
       body.modal-open { overflow: hidden; }
 
       /* ---------- App (installable) ---------- */
@@ -5932,6 +5935,19 @@
             var price = body.querySelector(".product-price");
             if (title) bodyBox.appendChild(title.cloneNode(true));
             if (price) bodyBox.appendChild(price.cloneNode(true));
+          }
+          /* The buy button is repeated once at the very top of the
+             details, right under the price, so it is seen without
+             scrolling the overlay; the original button stays further
+             down as well. The clone uses the card's own order link —
+             the one link shared by all of a product's colour variants. */
+          if (store) {
+            var orderBtn = store.querySelector(".product-order");
+            if (orderBtn) {
+              var topBtn = orderBtn.cloneNode(true);
+              topBtn.classList.add("product-order-top");
+              bodyBox.appendChild(topBtn);
+            }
           }
           if (store) {
             var kids = store.children;
