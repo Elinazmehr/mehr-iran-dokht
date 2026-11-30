@@ -559,6 +559,7 @@
       main > [data-view="monuments"], main > [data-view="peoples"],
       main > [data-view="peoples-customs"],
       main > [data-view="carpets"],
+      main > [data-view="architecture"],
       main > [data-view="inventions"],
       main > [data-view="creatures"],
       main > [data-view="heroes"],
@@ -613,6 +614,12 @@
       .story-card.gold .tag { background: var(--surface-2); color: var(--gold); }
       .story-card h3 { margin: 0 0 .35rem; font-size: 1.08rem; font-weight: 900; line-height: 1.6; }
       .story-card p { margin: 0; color: var(--ink-soft); font-size: .92rem; }
+      .story-card .arch-firsts { margin-top: .6rem; font-size: .88rem; line-height: 1.9; }
+      .story-card .firsts-tag {
+        display: inline-block; background: var(--gold-bright); color: #2a1e04;
+        border-radius: 999px; padding: .05rem .65rem;
+        font-size: .76rem; font-weight: 800; margin-inline-end: .35rem;
+      }
       .heritage-note { color: var(--ink-soft); font-size: .88rem; margin: 1rem 0 0; }
 
       /* ---------- Full story (ordered series) ---------- */
@@ -1564,6 +1571,7 @@
         <a href="#peoples" class="has-new" data-view-link="peoples"><span data-i18n="navPeoples">اقوام ایرانی</span><span class="new-badge inline attn" data-new-for="peoples" data-i18n="newBadge">تازه</span></a>
         <a href="#peoples-customs" class="has-new" data-view-link="peoples-customs"><span data-i18n="navPeoplesCustoms">رسوم کهن اقوام ایرانی</span><span class="new-badge inline attn" data-new-for="peoples-customs" data-i18n="newBadge">تازه</span></a>
         <a href="#carpets" class="has-new" data-view-link="carpets"><span data-i18n="navCarpets">فرش‌های ایران</span><span class="new-badge inline attn" data-new-for="carpets" data-i18n="newBadge">تازه</span></a>
+        <a href="#architecture" class="has-new" data-view-link="architecture"><span data-i18n="navArchitecture">معماری ویژه‌ی ایران</span><span class="new-badge inline attn" data-new-for="architecture" data-i18n="newBadge">تازه</span></a>
         <a href="#inventions" class="has-new" data-view-link="inventions"><span data-i18n="navInventions">اختراعات ایران باستان</span><span class="new-badge inline attn" data-new-for="inventions" data-i18n="newBadge">تازه</span></a>
         <a href="#creatures" class="has-new" data-view-link="creatures"><span data-i18n="navCreatures">موجودات افسانه‌ای</span><span class="new-badge inline attn" data-new-for="creatures" data-i18n="newBadge">تازه</span></a>
         <a href="#heroes" class="has-new" data-view-link="heroes"><span data-i18n="navHeroes">دلیران و جنگاوران</span><span class="new-badge inline attn" data-new-for="heroes" data-i18n="newBadge">تازه</span></a>
@@ -4269,6 +4277,232 @@
           </article>
         </div>
         <p class="heritage-note" data-i18n="cpCredits">نگاره‌های این بخش، نقاشی‌های مینیاتوری به سبک نگارگری ایرانی‌اند که برای همین سایت ساخته شده‌اند.</p>
+      </section>
+
+      <section class="heritage" id="architecture" data-view="architecture" aria-label="Distinctive architecture of Iran">
+        <div class="heritage-head">
+          <h2 data-i18n="archTitle">معماری ویژه‌ی ایران</h2>
+          <p data-i18n="archIntro">از طاق کسری تا برج شهیاد — آن‌چه ساختن در ایران را ایرانی می‌کند</p>
+        </div>
+        <div class="story-grid">
+          <article class="story-card">
+            <figure class="card-fig real-photo"><img src="assets/arch-iwan.webp" data-i18n-alt="arch1Photo" alt="عکس واقعی ایوان شمالی مسجد جامع اصفهان" loading="lazy" /><figcaption data-i18n="arch1Photo">عکس واقعی ایوان شمالی مسجد جامع اصفهان</figcaption><small class="photo-credit">Photo: Bernard Gagnon · <a href="https://commons.wikimedia.org/wiki/File:Jameh_Mosque_of_Isfahan_-_Northern_Iwan.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></small></figure>
+            <h3 data-i18n="arch1Name">ایوان</h3>
+            <p data-i18n="arch1Text">فضای بزرگ طاق‌دار که یک سویش به حیاط باز است؛ از روزگار اشکانی و ساسانی (طاق کسری) تا مسجدها و مدرسه‌های صفوی، قلب معماری ایران است. نمونه: ایوان مدائن و ایوان‌های مسجد جامع اصفهان.</p>
+            <p class="arch-firsts"><span class="firsts-tag" data-i18n="archFirstsTag">نخستین‌ها</span> <span data-i18n="arch1Firsts">ایوان در روزگار اشکانی پدید آمد؛ کهن‌ترین ایوان بزرگِ برجای‌مانده، ایوان مدائن (طاق کسری) در تیسفون است، از سده‌ی ششم میلادی.</span></p>
+          </article>
+          <article class="story-card">
+            <figure class="card-fig real-photo"><img src="assets/arch-taqkasra.webp" data-i18n-alt="arch2Photo" alt="عکس واقعی طاق کسری در تیسفون، در سال ۱۹۳۲ میلادی" loading="lazy" /><figcaption data-i18n="arch2Photo">عکس واقعی طاق کسری در تیسفون، در سال ۱۹۳۲ میلادی</figcaption><small class="photo-credit">Photo: American Colony Photo Department · <a href="https://commons.wikimedia.org/wiki/File:Ctesiphon,_Iraq,_1932.jpg" target="_blank" rel="noopener">Public domain</a></small></figure>
+            <h3 data-i18n="arch2Name">طاق کسری و طاق‌زنی</h3>
+            <p data-i18n="arch2Text">بزرگ‌ترین طاق خشتی جهان در تیسفون، ساخته‌ی ساسانیان؛ طاق‌زنی با خشت و آجر، بدون قالب چوبی، هنری که ایرانیان در آن استاد شدند.</p>
+            <p class="arch-firsts"><span class="firsts-tag" data-i18n="archFirstsTag">نخستین‌ها</span> <span data-i18n="arch2Firsts">طاق کسری را خسرو انوشیروان در سده‌ی ششم میلادی ساخت؛ دهانه‌اش نزدیک ۲۵ متر است و هنوز بزرگ‌ترین طاق خشتی جهان شمرده می‌شود.</span></p>
+          </article>
+          <article class="story-card">
+            <figure class="card-fig real-photo"><img src="assets/arch-soltaniyeh.webp" data-i18n-alt="arch3Photo" alt="عکس واقعی گنبد سلطانیه در زنجان" loading="lazy" /><figcaption data-i18n="arch3Photo">عکس واقعی گنبد سلطانیه در زنجان</figcaption><small class="photo-credit">Photo: Jamshydf · <a href="https://commons.wikimedia.org/wiki/File:Dome_of_Soltaniyeh,_2010.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></small></figure>
+            <h3 data-i18n="arch3Name">گنبد و گنبد دوپوسته</h3>
+            <p data-i18n="arch3Text">گنبد بر بنای چهارگوش با گوشواره‌ها؛ گنبد دوپوسته برای بلندی و سبکی. نمونه: گنبد سلطانیه در زنجان، از بزرگ‌ترین گنبدهای خشتی جهان.</p>
+            <p class="arch-firsts"><span class="firsts-tag" data-i18n="archFirstsTag">نخستین‌ها</span> <span data-i18n="arch3Firsts">از کهن‌ترین گنبدهای جهان گنبد کاخ اردشیر در فیروزآباد است (سده‌ی سوم میلادی)؛ گنبد دوپوسته نخست در برج‌های خرقان (سده‌ی پنجم هجری) دیده شد و در سلطانیه (سده‌ی هشتم هجری) به اوج رسید.</span></p>
+          </article>
+          <article class="story-card">
+            <figure class="card-fig real-photo"><img src="assets/arch-chahartaq.webp" data-i18n-alt="arch4Photo" alt="عکس واقعی چهارطاقی نیاسر" loading="lazy" /><figcaption data-i18n="arch4Photo">عکس واقعی چهارطاقی نیاسر</figcaption><small class="photo-credit">Photo: Hosseinronaghi · <a href="https://commons.wikimedia.org/wiki/File:Niasar_Fire_Temple_1.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></small></figure>
+            <h3 data-i18n="arch4Name">چهارطاقی</h3>
+            <p data-i18n="arch4Text">گنبدی بر چهار ستون و چهار طاق، بنای آتشکده‌های ساسانی؛ الگویی که بعدها در گنبدخانه‌های سراسر ایران زنده ماند. نمونه: چهارطاقی نیاسر.</p>
+            <p class="arch-firsts"><span class="firsts-tag" data-i18n="archFirstsTag">نخستین‌ها</span> <span data-i18n="arch4Firsts">کهن‌ترین چهارطاقی‌های نام‌آور، آتشکده‌های فیروزآباد در فارس‌اند، از روزگار اردشیر بابکان (سده‌ی سوم میلادی).</span></p>
+          </article>
+          <article class="story-card">
+            <figure class="card-fig real-photo"><img src="assets/arch-minaret.webp" data-i18n-alt="arch5Photo" alt="عکس واقعی مناره‌های مسجد جامع اصفهان" loading="lazy" /><figcaption data-i18n="arch5Photo">عکس واقعی مناره‌های مسجد جامع اصفهان</figcaption><small class="photo-credit">Photo: VidaJa · <a href="https://commons.wikimedia.org/wiki/File:Jameh_Mosque_of_Isfahan_16.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></small></figure>
+            <h3 data-i18n="arch5Name">مناره و میل</h3>
+            <p data-i18n="arch5Text">برج‌های باریک و بلند؛ نخست میل‌های راهنما در بیابان، سپس مناره‌های آجری با نقش‌های شگفت. نمونه: مناره‌ی مسجد جامع اصفهان و منار جنبان.</p>
+            <p class="arch-firsts"><span class="firsts-tag" data-i18n="archFirstsTag">نخستین‌ها</span> <span data-i18n="arch5Firsts">از کهن‌ترین مناره‌های برجای‌مانده‌ی ایران، مناره‌ی تاریخانه‌ی دامغان است (سده‌ی پنجم هجری)؛ پیش از آن، میل‌های ساسانی راهنمای کاروان‌ها در بیابان بودند.</span></p>
+          </article>
+          <article class="story-card">
+            <figure class="card-fig real-photo"><img src="assets/arch-badgir.webp" data-i18n-alt="arch6Photo" alt="عکس واقعی بادگیر باغ دولت‌آباد یزد" loading="lazy" /><figcaption data-i18n="arch6Photo">عکس واقعی بادگیر باغ دولت‌آباد یزد</figcaption><small class="photo-credit">Photo: آیلار جباری · <a href="https://commons.wikimedia.org/wiki/File:%D8%A8%D8%A7%D8%AF%DA%AF%DB%8C%D8%B1_%D8%A8%D8%A7%D8%BA_%D8%AF%D9%88%D9%84%D8%AA_%D8%A2%D8%A8%D8%A7%D8%AF%D8%8C_%DB%8C%D8%B2%D8%AF.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></small></figure>
+            <h3 data-i18n="arch6Name">بادگیر</h3>
+            <p data-i18n="arch6Text">برج بادگیر هوای خنک را به درون خانه می‌کشد؛ بادگیر باغ دولت‌آباد یزد از بلندترین بادگیرهای جهان است و نماد معماری کویری ایران.</p>
+            <p class="arch-firsts"><span class="firsts-tag" data-i18n="archFirstsTag">نخستین‌ها</span> <span data-i18n="arch6Firsts">بادگیر از هزاران سال پیش در ایران شناخته بود؛ کهن‌ترین بادگیرهای برجای‌مانده در یزدند و بلندترین‌شان بادگیر باغ دولت‌آباد است (دوره‌ی زند، نزدیک ۳۳ متر).</span></p>
+          </article>
+          <article class="story-card">
+            <figure class="card-fig real-photo"><img src="assets/arch-qanat.webp" data-i18n-alt="arch7Photo" alt="عکس واقعی درون تونل قنات قصبه‌ی گناباد" loading="lazy" /><figcaption data-i18n="arch7Photo">عکس واقعی درون تونل قنات قصبه‌ی گناباد</figcaption><small class="photo-credit">Photo: Tavasoli mohsen · <a href="https://commons.wikimedia.org/wiki/File:Ghasabe_Qanats_of_Gonabad.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></small></figure>
+            <h3 data-i18n="arch7Name">قنات (کاریز)</h3>
+            <p data-i18n="arch7Text">کانال زیرزمینی هزاران‌ساله که آب را از دل کوه به شهر و کشتزار می‌رساند؛ شاهکار مهندسی آب ایران که به سراسر جهان رفت. نمونه: قنات گناباد.</p>
+            <p class="arch-firsts"><span class="firsts-tag" data-i18n="archFirstsTag">نخستین‌ها</span> <span data-i18n="arch7Firsts">قنات قصبه‌ی گناباد را با بیش از دو هزار و پانصد سال پیشینه، از کهن‌ترین قنات‌های جهان می‌دانند؛ قنات از ایران به خاورمیانه و اروپا رفت.</span></p>
+          </article>
+          <article class="story-card">
+            <figure class="card-fig real-photo"><img src="assets/arch-abambar.webp" data-i18n-alt="arch8Photo" alt="عکس واقعی آب‌انباری گنبددار با بادگیرهایش در یزد" loading="lazy" /><figcaption data-i18n="arch8Photo">عکس واقعی آب‌انباری گنبددار با بادگیرهایش در یزد</figcaption><small class="photo-credit">Photo: s1ingshot · <a href="https://commons.wikimedia.org/wiki/File:Water_reservoir_windcatchers_(21016524126).jpg" target="_blank" rel="noopener">CC BY 2.0</a></small></figure>
+            <h3 data-i18n="arch8Name">آب‌انبار</h3>
+            <p data-i18n="arch8Text">انبار سرپوشیده‌ی آب با گنبد و بادگیر، در شهرهای کویری؛ آب را ماه‌ها خنک و پاک نگه می‌داشت. نمونه: آب‌انبارهای یزد و کاشان.</p>
+            <p class="arch-firsts"><span class="firsts-tag" data-i18n="archFirstsTag">نخستین‌ها</span> <span data-i18n="arch8Firsts">آب‌انبارهای بزرگ یزد و لار از دوره‌ی صفوی و قاجار برجای مانده‌اند؛ آب‌انبار شش‌بادگیری یزد نام‌آورترین آن‌هاست.</span></p>
+          </article>
+          <article class="story-card">
+            <figure class="card-fig real-photo"><img src="assets/arch-yakhchal.webp" data-i18n-alt="arch9Photo" alt="عکس واقعی یخچال میبد" loading="lazy" /><figcaption data-i18n="arch9Photo">عکس واقعی یخچال میبد</figcaption><small class="photo-credit">Photo: Ggia · <a href="https://commons.wikimedia.org/wiki/File:20110102_Ice_House_(exterior)_Meybod_Iran.jpg" target="_blank" rel="noopener">CC BY-SA 3.0</a></small></figure>
+            <h3 data-i18n="arch9Name">یخچال خشتی</h3>
+            <p data-i18n="arch9Text">گنبد گلی بزرگ که در دل کویر، یخ زمستان را تا تابستان نگه می‌داشت؛ سردخانه‌ی طبیعی ایرانیان. نمونه: یخچال‌های یزد و کرمان.</p>
+            <p class="arch-firsts"><span class="firsts-tag" data-i18n="archFirstsTag">نخستین‌ها</span> <span data-i18n="arch9Firsts">یخچال‌های خشتی برجای‌مانده بیشتر از دوره‌ی صفوی‌اند؛ یخچال ابرکوه در یزد از کهن‌ترین و بزرگ‌ترین آن‌هاست.</span></p>
+          </article>
+          <article class="story-card">
+            <figure class="card-fig real-photo"><img src="assets/arch-kabutar.webp" data-i18n-alt="arch10Photo" alt="عکس واقعی یک برج کبوتر در اصفهان" loading="lazy" /><figcaption data-i18n="arch10Photo">عکس واقعی یک برج کبوتر در اصفهان</figcaption><small class="photo-credit">Photo: Alireza Javaheri · <a href="https://commons.wikimedia.org/wiki/File:Iran_-_Esfehan_-_Borj-e-Kabutar_(Pigeon_Tower)_-%D8%A8%D8%B1%D8%AC_%DA%A9%D8%A8%D9%88%D8%AA%D8%B1_-_panoramio.jpg" target="_blank" rel="noopener">CC BY 3.0</a></small></figure>
+            <h3 data-i18n="arch10Name">کبوترخانه</h3>
+            <p data-i18n="arch10Text">برج‌های خشتی بلند در کشتزارهای اصفهان و یزد برای نگهداری هزاران کبوتر و گردآوری کود طبیعی؛ معماری‌ای زیبا و سودمند.</p>
+            <p class="arch-firsts"><span class="firsts-tag" data-i18n="archFirstsTag">نخستین‌ها</span> <span data-i18n="arch10Firsts">کبوترخانه‌ها در دوره‌ی صفوی پیرامون اصفهان فراوان شدند؛ روزگاری نزدیک سه هزار برج کبوتر در این شهر بود.</span></p>
+          </article>
+          <article class="story-card">
+            <figure class="card-fig real-photo"><img src="assets/arch-fin.webp" data-i18n-alt="arch11Photo" alt="عکس واقعی باغ فین کاشان و جوی آبش" loading="lazy" /><figcaption data-i18n="arch11Photo">عکس واقعی باغ فین کاشان و جوی آبش</figcaption><small class="photo-credit">Photo: Aminfadakarr · <a href="https://commons.wikimedia.org/wiki/File:0FinGardenKashan.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></small></figure>
+            <h3 data-i18n="arch11Name">باغ ایرانی و چهارباغ</h3>
+            <p data-i18n="arch11Text">باغ چهاربخش با جوی‌های آب و درختان سایه‌دار؛ از پاسارگاد کوروش تا باغ فین کاشان، نقشه‌ی بهشت بر زمین و الگوی باغ‌سازی جهان.</p>
+            <p class="arch-firsts"><span class="firsts-tag" data-i18n="archFirstsTag">نخستین‌ها</span> <span data-i18n="arch11Firsts">کهن‌ترین باغ ایرانی شناخته‌شده، باغ پاسارگاد است که کوروش بزرگ نزدیک ۲۵۰۰ سال پیش ساخت؛ چهارباغ از همان‌جا آغاز شد.</span></p>
+          </article>
+          <article class="story-card">
+            <figure class="card-fig real-photo"><img src="assets/arch-courtyard.webp" data-i18n-alt="arch12Photo" alt="عکس واقعی حیاط خانه‌ی بروجردی‌ها در کاشان" loading="lazy" /><figcaption data-i18n="arch12Photo">عکس واقعی حیاط خانه‌ی بروجردی‌ها در کاشان</figcaption><small class="photo-credit">Photo: Diego Delso · <a href="https://commons.wikimedia.org/wiki/File:Casa_hist%C3%B3rica_de_Boroujerdi,_Kashan,_Ir%C3%A1n,_2016-09-19,_DD_32.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></small></figure>
+            <h3 data-i18n="arch12Name">حیاط مرکزی و حوض</h3>
+            <p data-i18n="arch12Text">خانه و کاروانسرا و مدرسه، همه گرد حیاطی درون‌گرا با حوض و باغچه ساخته می‌شدند؛ آرامش و خنکا در دل خانه.</p>
+            <p class="arch-firsts"><span class="firsts-tag" data-i18n="archFirstsTag">نخستین‌ها</span> <span data-i18n="arch12Firsts">خانه‌های گرد حیاط از روزگار باستان در ایران ساخته می‌شدند؛ این درون‌گرایی پاسخ به آفتاب سوزان و پاسدار آرامش خانواده بود.</span></p>
+          </article>
+          <article class="story-card">
+            <figure class="card-fig real-photo"><img src="assets/arch-hashti.webp" data-i18n-alt="arch13Photo" alt="عکس واقعی هشتی مسجد شاه سمنان" loading="lazy" /><figcaption data-i18n="arch13Photo">عکس واقعی هشتی مسجد شاه سمنان</figcaption><small class="photo-credit">Photo: Mahmoodreza Mohajerani · <a href="https://commons.wikimedia.org/wiki/File:Hashti_Shah_Mosque_of_Semnan.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></small></figure>
+            <h3 data-i18n="arch13Name">هشتی و دالان</h3>
+            <p data-i18n="arch13Text">فضای هشت‌گوش پس از در ورودی خانه که با دالانی پیچ‌دار، درون خانه را از چشم رهگذر پنهان می‌کرد؛ معماری حریم و ادب.</p>
+            <p class="arch-firsts"><span class="firsts-tag" data-i18n="archFirstsTag">نخستین‌ها</span> <span data-i18n="arch13Firsts">هشتی در خانه‌های دوره‌ی صفوی و قاجار به اوج رسید؛ در خانه‌های کهن کاشان و یزد هنوز می‌توان آن را دید.</span></p>
+          </article>
+          <article class="story-card">
+            <figure class="card-fig real-photo"><img src="assets/arch-orosi.webp" data-i18n-alt="arch14Photo" alt="عکس واقعی نگاه از پشت ارسی خانه‌ی طباطبایی‌های کاشان" loading="lazy" /><figcaption data-i18n="arch14Photo">عکس واقعی نگاه از پشت ارسی خانه‌ی طباطبایی‌های کاشان</figcaption><small class="photo-credit">Photo: Sign of Grace · <a href="https://commons.wikimedia.org/wiki/File:View_Through_an_Orosi_Window_in_Tabatabaei_House,_Kashan_-_Seyed_Mehrdad_Sharifi.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></small></figure>
+            <h3 data-i18n="arch14Name">ارسی و شیشه‌ی رنگی</h3>
+            <p data-i18n="arch14Text">پنجره‌ی چوبی بزرگ که بالا می‌رود، با شیشه‌های رنگی؛ نور خورشید را به رنگین‌کمانی بر کف اتاق بدل می‌کند. نمونه: خانه‌های کاشان و شیراز.</p>
+            <p class="arch-firsts"><span class="firsts-tag" data-i18n="archFirstsTag">نخستین‌ها</span> <span data-i18n="arch14Firsts">ارسی از دوره‌ی صفوی پدید آمد و در خانه‌های زند و قاجار شیراز و کاشان شکوفا شد؛ ارسی‌های ارگ کریم‌خان شیراز از نمونه‌های کهن‌اند.</span></p>
+          </article>
+          <article class="story-card">
+            <figure class="card-fig real-photo"><img src="assets/arch-gereh.webp" data-i18n-alt="arch15Photo" alt="عکس واقعی یک پنجره‌ی گره‌چینی چوبی" loading="lazy" /><figcaption data-i18n="arch15Photo">عکس واقعی یک پنجره‌ی گره‌چینی چوبی</figcaption><small class="photo-credit">Photo: MOHAMMADREZA PARIROKH · <a href="https://commons.wikimedia.org/wiki/File:%D9%BE%D9%86%D8%AC%D8%B1%D9%87_%DA%AF%D8%B1%D9%87_%DA%86%DB%8C%D9%86%DB%8C_%DA%86%D9%88%D8%A8%DB%8C.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></small></figure>
+            <h3 data-i18n="arch15Name">گره‌چینی</h3>
+            <p data-i18n="arch15Text">پیوند قطعه‌های چوب و شیشه با نقش‌های هندسی ستاره‌ای، بی‌هیچ میخ و چسب؛ هنر دقیق درها و ارسی‌ها.</p>
+            <p class="arch-firsts"><span class="firsts-tag" data-i18n="archFirstsTag">نخستین‌ها</span> <span data-i18n="arch15Firsts">گره‌چینی چوب از دوره‌ی سلجوقی در درها و منبرها دیده می‌شود و در ارسی‌های صفوی و قاجار به کمال رسید.</span></p>
+          </article>
+          <article class="story-card">
+            <figure class="card-fig real-photo"><img src="assets/arch-tilework.webp" data-i18n-alt="arch16Photo" alt="عکس واقعی کاشی هفت‌رنگ مسجد شاه اصفهان" loading="lazy" /><figcaption data-i18n="arch16Photo">عکس واقعی کاشی هفت‌رنگ مسجد شاه اصفهان</figcaption><small class="photo-credit">Photo: Kimiakardani · <a href="https://commons.wikimedia.org/wiki/File:Haft-rang_tilework._Shah_Mosque_(Isfahan).jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></small></figure>
+            <h3 data-i18n="arch16Name">کاشی‌کاری: معرق و هفت‌رنگ</h3>
+            <p data-i18n="arch16Text">کاشی‌های فیروزه‌ای و لاجوردی؛ معرق با قطعه‌های ریز بریده‌شده و هفت‌رنگ با نقش‌های تندتر. نمونه: مسجد شیخ لطف‌الله و مسجد جامع اصفهان.</p>
+            <p class="arch-firsts"><span class="firsts-tag" data-i18n="archFirstsTag">نخستین‌ها</span> <span data-i18n="arch16Firsts">ریشه‌ی کاشی لعاب‌دار در ایران به آجرهای لعاب‌دار چغازنبیل می‌رسد، بیش از سه هزار سال پیش؛ کاشی معرق از دوره‌ی ایلخانی و تیموری شکوفا شد.</span></p>
+          </article>
+          <article class="story-card">
+            <figure class="card-fig real-photo"><img src="assets/arch-mirror.webp" data-i18n-alt="arch17Photo" alt="عکس واقعی تالار آینه‌ی کاخ گلستان" loading="lazy" /><figcaption data-i18n="arch17Photo">عکس واقعی تالار آینه‌ی کاخ گلستان</figcaption><small class="photo-credit">Photo: Parsa 2au · <a href="https://commons.wikimedia.org/wiki/File:Mirror_Hall,_Golestan_Palace_(2022).jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></small></figure>
+            <h3 data-i18n="arch17Name">آینه‌کاری</h3>
+            <p data-i18n="arch17Text">هزاران آینه‌ی ریز بر دیوار و سقف که نور را می‌شکند و فضا را چون ستاره‌باران می‌کند. نمونه: تالار آینه‌ی کاخ گلستان.</p>
+            <p class="arch-firsts"><span class="firsts-tag" data-i18n="archFirstsTag">نخستین‌ها</span> <span data-i18n="arch17Firsts">آینه‌کاری در دوره‌ی صفوی آغاز شد؛ آینه‌ها از ونیز می‌آمدند و تکه‌های شکسته‌شان در راه، به دست هنرمندان ایرانی هنر تازه‌ای شد. کاخ آینه‌خانه‌ی اصفهان از نخستین نمونه‌ها بود.</span></p>
+          </article>
+          <article class="story-card">
+            <figure class="card-fig real-photo"><img src="assets/arch-muqarnas.webp" data-i18n-alt="arch18Photo" alt="عکس واقعی مقرنس ایوان مسجد شاه اصفهان" loading="lazy" /><figcaption data-i18n="arch18Photo">عکس واقعی مقرنس ایوان مسجد شاه اصفهان</figcaption><small class="photo-credit">Photo: Diego Delso · <a href="https://commons.wikimedia.org/wiki/File:Mezquita_Shah,_Isfah%C3%A1n,_Ir%C3%A1n,_2016-09-20,_DD_64.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></small></figure>
+            <h3 data-i18n="arch18Name">مقرنس</h3>
+            <p data-i18n="arch18Text">طاقچه‌های لانه‌زنبوری پلکانی زیر گنبد و ایوان؛ گذر نرم از دیوار به گنبد و بازی شگفت نور و سایه.</p>
+            <p class="arch-firsts"><span class="firsts-tag" data-i18n="archFirstsTag">نخستین‌ها</span> <span data-i18n="arch18Firsts">مقرنس از سده‌ی چهارم هجری در خراسان بزرگ پدید آمد و از ایران به سراسر جهان اسلام رفت.</span></p>
+          </article>
+          <article class="story-card">
+            <figure class="card-fig real-photo"><img src="assets/arch-stucco.webp" data-i18n-alt="arch19Photo" alt="عکس واقعی گچ‌بری‌های مسجد جامع ارومیه" loading="lazy" /><figcaption data-i18n="arch19Photo">عکس واقعی گچ‌بری‌های مسجد جامع ارومیه</figcaption><small class="photo-credit">Photo: رحیم‌پور · <a href="https://commons.wikimedia.org/wiki/File:J%C4%81me_Mosque_of_Urmia_13960108_16.jpg" target="_blank" rel="noopener">CC BY 4.0</a></small></figure>
+            <h3 data-i18n="arch19Name">گچ‌بری</h3>
+            <p data-i18n="arch19Text">نقش‌های برجسته‌ی گچی از گل و پیچک تا خط خوش؛ از کاخ‌های ساسانی تا محراب‌های ظریف.</p>
+            <p class="arch-firsts"><span class="firsts-tag" data-i18n="archFirstsTag">نخستین‌ها</span> <span data-i18n="arch19Firsts">گچ‌بری از هنرهای کهن ایران است؛ نمونه‌های ساسانی آن در کاخ‌های فیروزآباد و تیسفون هنوز دیده می‌شود.</span></p>
+          </article>
+          <article class="story-card">
+            <figure class="card-fig real-photo"><img src="assets/arch-qabus.webp" data-i18n-alt="arch20Photo" alt="عکس واقعی گنبد قابوس" loading="lazy" /><figcaption data-i18n="arch20Photo">عکس واقعی گنبد قابوس</figcaption><small class="photo-credit">Photo: ArmanGoharinasab · <a href="https://commons.wikimedia.org/wiki/File:Gonbad-e_Qabus_tower_in_Gonbad-e_Qabus_City_2.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></small></figure>
+            <h3 data-i18n="arch20Name">برج‌های آرامگاهی</h3>
+            <p data-i18n="arch20Text">برج‌های خشتی بلند بر آرامگاه بزرگان؛ گنبد قابوس (ساخته‌ی ۳۷۵ خورشیدی) از بلندترین برج‌های خشتی جهان و شاهکار آجرچینی است.</p>
+            <p class="arch-firsts"><span class="firsts-tag" data-i18n="archFirstsTag">نخستین‌ها</span> <span data-i18n="arch20Firsts">گنبد قابوس در سال ۳۷۵ خورشیدی ساخته شد و با نزدیک ۵۳ متر بلندی، از بلندترین برج‌های خشتی جهان است.</span></p>
+          </article>
+          <article class="story-card">
+            <figure class="card-fig real-photo"><img src="assets/arch-bazaar.webp" data-i18n-alt="arch21Photo" alt="عکس واقعی درون بازار سرپوشیده‌ی تبریز" loading="lazy" /><figcaption data-i18n="arch21Photo">عکس واقعی درون بازار سرپوشیده‌ی تبریز</figcaption><small class="photo-credit">Photo: Aminlakestani · <a href="https://commons.wikimedia.org/wiki/File:Beautiful_architecture_tabriz_bazaar_-_Colorful.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></small></figure>
+            <h3 data-i18n="arch21Name">بازار سرپوشیده و تیمچه</h3>
+            <p data-i18n="arch21Text">بازارهای طاق‌دار دراز با نورگیرهای سقفی؛ بازار تبریز از بزرگ‌ترین بازارهای سرپوشیده‌ی جهان و تیمچه‌ها تالارهای گنبددار بازرگانان‌اند.</p>
+            <p class="arch-firsts"><span class="firsts-tag" data-i18n="archFirstsTag">نخستین‌ها</span> <span data-i18n="arch21Firsts">بازار تبریز پیشینه‌ای بیش از هزار سال دارد و با نزدیک هفت کیلومتر راسته‌ی سرپوشیده، بزرگ‌ترین بازار سرپوشیده‌ی جهان خوانده می‌شود.</span></p>
+          </article>
+          <article class="story-card">
+            <figure class="card-fig real-photo"><img src="assets/arch-caravanserai.webp" data-i18n-alt="arch22Photo" alt="عکس واقعی کاروانسرای زین‌الدین یزد" loading="lazy" /><figcaption data-i18n="arch22Photo">عکس واقعی کاروانسرای زین‌الدین یزد</figcaption><small class="photo-credit">Photo: David Stanley · <a href="https://commons.wikimedia.org/wiki/File:Zeinodin_Caravanserai.jpg" target="_blank" rel="noopener">CC BY 2.0</a></small></figure>
+            <h3 data-i18n="arch22Name">کاروانسرا و رباط</h3>
+            <p data-i18n="arch22Text">قلعه‌خانه‌های راه ابریشم با حیاط مرکزی و حجره‌ها؛ هر چند فرسنگ یکی، پناه کاروان‌ها. نمونه: کاروانسرای زین‌الدین یزد، گرد و سنگی.</p>
+            <p class="arch-firsts"><span class="firsts-tag" data-i18n="archFirstsTag">نخستین‌ها</span> <span data-i18n="arch22Firsts">کاروانسرای دیر گچین در کویر مرکزی را «مادر کاروانسراهای ایران» می‌خوانند؛ بنایش ساسانی است و در دوره‌ی صفوی بازسازی شد.</span></p>
+          </article>
+          <article class="story-card">
+            <figure class="card-fig real-photo"><img src="assets/arch-sabat.webp" data-i18n-alt="arch23Photo" alt="عکس واقعی یکی از کوچه‌های آشتی‌کنان یزد" loading="lazy" /><figcaption data-i18n="arch23Photo">عکس واقعی یکی از کوچه‌های آشتی‌کنان یزد</figcaption><small class="photo-credit">Photo: Sander van Dijk · <a href="https://commons.wikimedia.org/wiki/File:%27Friendship_alleys%27_in_Yazd,_Iran._(Unsplash).jpg" target="_blank" rel="noopener">CC0</a></small></figure>
+            <h3 data-i18n="arch23Name">ساباط و کوچه‌های خشتی</h3>
+            <p data-i18n="arch23Text">کوچه‌های سرپوشیده‌ی یزد که سایه و خنکا می‌سازند؛ با دیوارهای کاه‌گلی و کوچه‌های آشتی‌کنان باریک و پیچ‌دار.</p>
+            <p class="arch-firsts"><span class="firsts-tag" data-i18n="archFirstsTag">نخستین‌ها</span> <span data-i18n="arch23Firsts">ساباط‌های یزد بیشتر از دوره‌ی صفوی و قاجار برجای مانده‌اند و هنوز در گرمای کویر، سایه و خنکا به رهگذر می‌دهند.</span></p>
+          </article>
+          <article class="story-card">
+            <figure class="card-fig real-photo"><img src="assets/arch-siosepol.webp" data-i18n-alt="arch24Photo" alt="عکس واقعی سی‌وسه‌پل اصفهان" loading="lazy" /><figcaption data-i18n="arch24Photo">عکس واقعی سی‌وسه‌پل اصفهان</figcaption><small class="photo-credit">Photo: Diego Delso · <a href="https://commons.wikimedia.org/wiki/File:Si-o-se_Pol,_Isfah%C3%A1n,_Ir%C3%A1n,_2016-09-20,_DD_93.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></small></figure>
+            <h3 data-i18n="arch24Name">پل‌های تاریخی</h3>
+            <p data-i18n="arch24Text">پل‌هایی که هم راه‌اند و هم تفرجگاه: سی‌وسه‌پل و پل خواجوی اصفهان، با طاق‌ها و غرفه‌های نقاشی‌شده بر زاینده‌رود.</p>
+            <p class="arch-firsts"><span class="firsts-tag" data-i18n="archFirstsTag">نخستین‌ها</span> <span data-i18n="arch24Firsts">پایه‌های پل شهرستان اصفهان ساسانی است؛ سی‌وسه‌پل در روزگار شاه عباس (نزدیک ۴۰۰ سال پیش) و پل خواجو نیم سده پس از آن ساخته شدند.</span></p>
+          </article>
+          <article class="story-card">
+            <figure class="card-fig real-photo"><img src="assets/arch-kandovan.webp" data-i18n-alt="arch25Photo" alt="عکس واقعی روستای صخره‌ای کندوان" loading="lazy" /><figcaption data-i18n="arch25Photo">عکس واقعی روستای صخره‌ای کندوان</figcaption><small class="photo-credit">Photo: Stephan Klage · <a href="https://commons.wikimedia.org/wiki/File:Kandovan_troglodyte_village.jpg" target="_blank" rel="noopener">Public domain</a></small></figure>
+            <h3 data-i18n="arch25Name">معماری صخره‌ای</h3>
+            <p data-i18n="arch25Text">خانه‌هایی کنده‌شده در دل سنگ: کندوان در آذربایجان و میمند در کرمان، روستاهایی چند هزار ساله که هنوز در آن‌ها زندگی جاری است.</p>
+            <p class="arch-firsts"><span class="firsts-tag" data-i18n="archFirstsTag">نخستین‌ها</span> <span data-i18n="arch25Firsts">کندوان را روستایی چند هزار ساله می‌دانند و میمند در کرمان از کهن‌ترین سکونتگاه‌های صخره‌ای جهان است؛ در هر دو هنوز زندگی جاری است.</span></p>
+          </article>
+          <article class="story-card">
+            <figure class="card-fig real-photo"><img src="assets/arch-tabatabaei.webp" data-i18n-alt="arch26Photo" alt="عکس واقعی خانه‌ی طباطبایی‌های کاشان" loading="lazy" /><figcaption data-i18n="arch26Photo">عکس واقعی خانه‌ی طباطبایی‌های کاشان</figcaption><small class="photo-credit">Photo: Diego Delso · <a href="https://commons.wikimedia.org/wiki/File:Casa_hist%C3%B3rica_de_Tabatabaeis,_Kashan,_Ir%C3%A1n,_2016-09-19,_DD_64.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></small></figure>
+            <h3 data-i18n="arch26Name">خانه‌ی تاریخی، سه‌دری و پنج‌دری</h3>
+            <p data-i18n="arch26Text">خانه‌های کاشان چون طباطبایی‌ها: حیاط‌های فرورفته (گودال‌باغچه)، تالارهای پنج‌دری با ارسی و بادگیر و سرداب خنک.</p>
+            <p class="arch-firsts"><span class="firsts-tag" data-i18n="archFirstsTag">نخستین‌ها</span> <span data-i18n="arch26Firsts">خانه‌ی طباطبایی‌های کاشان نزدیک ۱۹۰ سال پیش (دوره‌ی قاجار) ساخته شد و چهل اتاق و چهار حیاط دارد.</span></p>
+          </article>
+          <article class="story-card">
+            <figure class="card-fig real-photo"><img src="assets/arch-bathhouse.webp" data-i18n-alt="arch27Photo" alt="عکس واقعی سقف حمام گنجعلی‌خان کرمان" loading="lazy" /><figcaption data-i18n="arch27Photo">عکس واقعی سقف حمام گنجعلی‌خان کرمان</figcaption><small class="photo-credit">Photo: Diego Delso · <a href="https://commons.wikimedia.org/wiki/File:Ba%C3%B1os_de_Ganjali-khan,_Kerman,_Ir%C3%A1n,_2016-09-22,_DD_42.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></small></figure>
+            <h3 data-i18n="arch27Name">حمام تاریخی</h3>
+            <p data-i18n="arch27Text">حمام‌هایی چون گنجعلی‌خان کرمان: گنبدهای نورگیر، کاشی و سنگ‌نوشته؛ هم جای شست‌وشو و هم گردهمایی مردم.</p>
+            <p class="arch-firsts"><span class="firsts-tag" data-i18n="archFirstsTag">نخستین‌ها</span> <span data-i18n="arch27Firsts">حمام گنجعلی‌خان کرمان در روزگار شاه عباس (نزدیک ۴۰۰ سال پیش) ساخته شد؛ حمام در ایران باستان نیز جایگاهی آیینی داشت.</span></p>
+          </article>
+          <article class="story-card">
+            <figure class="card-fig real-photo"><img src="assets/arch-tekyeh.webp" data-i18n-alt="arch28Photo" alt="عکس واقعی کاشی‌نگاره‌ی «مجلس زلیخا» در تکیه‌ی معاون‌الملک کرمانشاه" loading="lazy" /><figcaption data-i18n="arch28Photo">عکس واقعی کاشی‌نگاره‌ی «مجلس زلیخا» در تکیه‌ی معاون‌الملک کرمانشاه</figcaption><small class="photo-credit">Photo: Coffeetalkh · <a href="https://commons.wikimedia.org/wiki/File:Mailis-e_Zuleika.jpg" target="_blank" rel="noopener">CC BY 3.0</a></small></figure>
+            <h3 data-i18n="arch28Name">تکیه و حسینیه</h3>
+            <p data-i18n="arch28Text">بناهای آیینی با صحن و غرفه‌های چند طبقه؛ تکیه‌ی معاون‌الملک کرمانشاه با کاشی‌نگاره‌های داستانی‌اش نام‌آور است.</p>
+            <p class="arch-firsts"><span class="firsts-tag" data-i18n="archFirstsTag">نخستین‌ها</span> <span data-i18n="arch28Firsts">تکیه‌ی معاون‌الملک کرمانشاه نزدیک ۱۲۰ سال پیش (پایان قاجار) ساخته شد و کاشی‌نگاره‌های داستانی‌اش در ایران بی‌مانند است.</span></p>
+          </article>
+          <article class="story-card">
+            <figure class="card-fig real-photo"><img src="assets/arch-zurkhaneh.webp" data-i18n-alt="arch29Photo" alt="عکس واقعی پهلوانان در گود زورخانه، در روزگار کهن" loading="lazy" /><figcaption data-i18n="arch29Photo">عکس واقعی پهلوانان در گود زورخانه، در روزگار کهن</figcaption><small class="photo-credit">Photo: Moeakarian · <a href="https://commons.wikimedia.org/wiki/File:Zurkhaneh-1.jpg" target="_blank" rel="noopener">Public domain</a></small></figure>
+            <h3 data-i18n="arch29Name">زورخانه</h3>
+            <p data-i18n="arch29Text">خانه‌ی ورزش پهلوانی با گود هشت‌گوش فرورفته و گنبدی بر فراز آن؛ معماری‌ای ویژه‌ی آیین پهلوانی ایران.</p>
+            <p class="arch-firsts"><span class="firsts-tag" data-i18n="archFirstsTag">نخستین‌ها</span> <span data-i18n="arch29Firsts">آیین زورخانه ریشه در پهلوانی ایران کهن دارد؛ بناهای برجای‌مانده بیشتر از دوره‌ی صفوی و قاجارند.</span></p>
+          </article>
+          <article class="story-card">
+            <figure class="card-fig real-photo"><img src="assets/arch-chehelsotun.webp" data-i18n-alt="arch30Photo" alt="عکس واقعی تالار کاخ چهل‌ستون اصفهان" loading="lazy" /><figcaption data-i18n="arch30Photo">عکس واقعی تالار کاخ چهل‌ستون اصفهان</figcaption><small class="photo-credit">Photo: Amir Pashaei · <a href="https://commons.wikimedia.org/wiki/File:Chehel_Sotoun_building.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></small></figure>
+            <h3 data-i18n="arch30Name">کاخ‌باغ: چهل‌ستون و هشت‌بهشت</h3>
+            <p data-i18n="arch30Text">کوشک‌هایی در میان باغ با ایوان‌های ستون‌دار و تالارهای نقاشی؛ هشت‌بهشت یعنی هشت بهشت، نقشه‌ای ستاره‌ای در اصفهان صفوی.</p>
+            <p class="arch-firsts"><span class="firsts-tag" data-i18n="archFirstsTag">نخستین‌ها</span> <span data-i18n="arch30Firsts">چهل‌ستون و هشت‌بهشت هر دو در اصفهان صفوی ساخته شدند؛ چهل‌ستون بیست ستون دارد که با بازتابشان در حوض، چهل می‌شوند.</span></p>
+          </article>
+          <article class="story-card">
+            <figure class="card-fig real-photo"><img src="assets/arch-hafezieh.webp" data-i18n-alt="arch31Photo" alt="عکس واقعی حافظیه‌ی شیراز" loading="lazy" /><figcaption data-i18n="arch31Photo">عکس واقعی حافظیه‌ی شیراز</figcaption><small class="photo-credit">Photo: Mostafameraji · <a href="https://commons.wikimedia.org/wiki/File:Tomb_of_Hafez_%D9%85%D9%82%D8%A8%D8%B1%D9%87_%D8%AD%D8%A7%D9%81%D8%B8_%D8%AF%D8%B1_%D8%B4%DB%8C%D8%B1%D8%A7%D8%B2_01.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></small></figure>
+            <h3 data-i18n="arch31Name">آرامگاه‌سازی</h3>
+            <p data-i18n="arch31Text">آرامگاه شاعران و بزرگان در باغ: حافظیه و سعدیه‌ی شیراز با گنبد و ایوان و کاشی فیروزه‌ای؛ جایی برای شعر و آرامش.</p>
+            <p class="arch-firsts"><span class="firsts-tag" data-i18n="archFirstsTag">نخستین‌ها</span> <span data-i18n="arch31Firsts">آرامگاه کنونی حافظ در شیراز نزدیک ۹۰ سال پیش با نقشه‌ی آندره گدار ساخته شد؛ آرامگاه‌سازی در باغ، از روزگار تیموری در ایران رواج گرفت.</span></p>
+          </article>
+          <article class="story-card">
+            <figure class="card-fig real-photo"><img src="assets/arch-qurangate.webp" data-i18n-alt="arch32Photo" alt="عکس واقعی دروازه قرآن شیراز در شب" loading="lazy" /><figcaption data-i18n="arch32Photo">عکس واقعی دروازه قرآن شیراز در شب</figcaption><small class="photo-credit">Photo: Bernd81 · <a href="https://commons.wikimedia.org/wiki/File:Shiraz_Quran_Gate_at_night.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></small></figure>
+            <h3 data-i18n="arch32Name">دروازه و سردر</h3>
+            <p data-i18n="arch32Text">سردرهای بلند و باشکوه با کاشی و مقرنس که ورود به بنا را جشن می‌گیرند؛ دروازه قرآن شیراز بر فراز راه شهر.</p>
+            <p class="arch-firsts"><span class="firsts-tag" data-i18n="archFirstsTag">نخستین‌ها</span> <span data-i18n="arch32Firsts">دروازه قرآن شیراز نخست در سده‌ی چهارم هجری (روزگار آل‌بویه) ساخته شد و بنای کنونی‌اش بازسازی دوره‌های پسین است.</span></p>
+          </article>
+          <article class="story-card">
+            <figure class="card-fig real-photo"><img src="assets/arch-lotfollah.webp" data-i18n-alt="arch33Photo" alt="عکس واقعی درون گنبد مسجد شیخ لطف‌الله اصفهان" loading="lazy" /><figcaption data-i18n="arch33Photo">عکس واقعی درون گنبد مسجد شیخ لطف‌الله اصفهان</figcaption><small class="photo-credit">Photo: Amirpashaei · <a href="https://commons.wikimedia.org/wiki/File:Sheikh_Lotfollah_Mosque,_Isfahan,Iran.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></small></figure>
+            <h3 data-i18n="arch33Name">شبستان و گنبدخانه‌ی مسجد ایرانی</h3>
+            <p data-i18n="arch33Text">تالارهای ستون‌دار خنک و تاریک برای نماز و آرامش؛ گنبد مسجد شیخ لطف‌الله با نقش طاووس نورش، اوج این هنر است.</p>
+            <p class="arch-firsts"><span class="firsts-tag" data-i18n="archFirstsTag">نخستین‌ها</span> <span data-i18n="arch33Firsts">تاریخانه‌ی دامغان از کهن‌ترین مسجدهای ایران است (سده‌ی دوم هجری) و شبستان ستون‌دارش هنوز پابرجاست.</span></p>
+          </article>
+          <article class="story-card">
+            <figure class="card-fig real-photo"><img src="assets/arch-yazd.webp" data-i18n-alt="arch34Photo" alt="عکس واقعی بام‌های خشتی و بادگیرهای یزد" loading="lazy" /><figcaption data-i18n="arch34Photo">عکس واقعی بام‌های خشتی و بادگیرهای یزد</figcaption><small class="photo-credit">Photo: s1ingshot · <a href="https://commons.wikimedia.org/wiki/File:Yazd_Historic_City.jpg" target="_blank" rel="noopener">CC BY 2.0</a></small></figure>
+            <h3 data-i18n="arch34Name">خشت و آجر و کاه‌گل</h3>
+            <p data-i18n="arch34Text">مصالح بومی کویر و دشت: خشت ارزان و خنک، آجر پخته با چیدمان‌های نقش‌دار، و کاه‌گل که بافت خشتی شهرهایی چون یزد را ساخته است.</p>
+            <p class="arch-firsts"><span class="firsts-tag" data-i18n="archFirstsTag">نخستین‌ها</span> <span data-i18n="arch34Firsts">زیگورات چغازنبیل، نزدیک ۳۲۰۰ سال پیش با خشت و آجر ساخته شد و از بزرگ‌ترین بناهای خشتی جهان است.</span></p>
+          </article>
+          <article class="story-card">
+            <figure class="card-fig real-photo"><img src="assets/arch-azadi.webp" data-i18n-alt="arch35Photo" alt="عکس واقعی برج آزادی تهران" loading="lazy" /><figcaption data-i18n="arch35Photo">عکس واقعی برج آزادی تهران</figcaption><small class="photo-credit">Photo: Bernard Gagnon · <a href="https://commons.wikimedia.org/wiki/File:Azadi_Tower,_Tehran.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></small></figure>
+            <h3 data-i18n="arch35Name">برج شهیاد</h3>
+            <p data-i18n="arch35Text">نماد تهران، ساخته‌ی ۱۳۵۰ خورشیدی با نام «شهیاد»؛ برجی که طاق و گنبد و کاشی ایران کهن را با بتن و نقش‌های هندسی نو پیوند زد و امروز با نام آزادی شناخته می‌شود.</p>
+            <p class="arch-firsts"><span class="firsts-tag" data-i18n="archFirstsTag">نخستین‌ها</span> <span data-i18n="arch35Firsts">برج شهیاد در سال ۱۳۵۰ خورشیدی (۱۹۷۱ میلادی) با نقشه‌ی حسین امانت، معمار جوان ۲۴ ساله، گشوده شد.</span></p>
+          </article>
+          <article class="story-card">
+            <figure class="card-fig real-photo"><img src="assets/arch-milad.webp" data-i18n-alt="arch36Photo" alt="عکس واقعی برج میلاد تهران در شب" loading="lazy" /><figcaption data-i18n="arch36Photo">عکس واقعی برج میلاد تهران در شب</figcaption><small class="photo-credit">Photo: Bahador · <a href="https://commons.wikimedia.org/wiki/File:Milad_Tower_Night_View_in_2006.jpg" target="_blank" rel="noopener">CC BY-SA 2.0</a></small></figure>
+            <h3 data-i18n="arch36Name">برج میلاد و آسمان‌خراش‌های امروز</h3>
+            <p data-i18n="arch36Text">برج میلاد تهران از بلندترین برج‌های جهان؛ و در کنار آن، معماران امروز ایران هنوز از ایوان و حیاط و بادگیر در بناهای نو الهام می‌گیرند.</p>
+            <p class="arch-firsts"><span class="firsts-tag" data-i18n="archFirstsTag">نخستین‌ها</span> <span data-i18n="arch36Firsts">برج میلاد در سال ۱۳۸۷ خورشیدی (۲۰۰۸ میلادی) گشوده شد و با ۴۳۵ متر بلندی، بلندترین برج ایران است.</span></p>
+          </article>
+        </div>
+        <p class="heritage-note" data-i18n="archNote">معماری ایران، از خشت کویر تا فیروزه‌ی گنبدها، همیشه پاسخ مردمی بوده است به آفتاب و باد و آبِ کم — و زیبایی، در آن هرگز از سودمندی جدا نبوده است.</p>
       </section>
 
       <section class="heritage" id="inventions" data-view="inventions" aria-label="Inventions of ancient Iran">
@@ -8122,6 +8356,7 @@
           navPeoples: "Peoples of Iran",
           navPeoplesCustoms: "Ancient customs of Iran's peoples",
           navCarpets: "Carpets of Iran",
+          navArchitecture: "The Distinctive Architecture of Iran",
           navInventions: "Inventions of Ancient Iran",
           navCreatures: "Mythical Creatures",
           navHeroes: "Heroes & Warriors",
@@ -9206,6 +9441,154 @@
           cpTitle: "Carpets of Iran — <em>from Pazyryk to the tableau carpet</em>",
           cpIntro: "The handwoven carpet is Iran's oldest and most famous art — an art at least two thousand five hundred years old that has always lain beneath Iranian feet, from the palaces of kings to the tents of the tribes. Every city and every tribe of this land weaves its own carpet with its own colours, designs and weave, so that from a carpet's pattern and colours you can tell where it was born. In this section we first visit the age and history of the Iranian carpet, then meet the famous carpets of each region, and at the end the celebrated designs and the art of the tableau carpet.",
           cpCredits: "The illustrations in this section are miniature paintings in the Iranian negargari style, made for this site.",
+          archTitle: "The Distinctive Architecture of Iran",
+          archFirstsTag: "Firsts",
+          archIntro: "From the Arch of Ctesiphon to the Shahyad Tower — what makes building in Iran Iranian",
+          archNote: "Iranian architecture, from desert mud brick to turquoise domes, has always been a people's answer to sun, wind and scarce water — and in it, beauty was never separate from usefulness.",
+          arch1Name: "The Iwan",
+          arch1Text: "A great vaulted hall open on one side to a courtyard; from Parthian and Sasanian days (the Arch of Ctesiphon) to the mosques and schools of the Safavid age, it is the heart of Iranian architecture. Examples: the Iwan of Madain and the iwans of the Jameh Mosque of Isfahan.",
+          arch1Firsts: "the iwan appeared in Parthian times; the oldest great surviving iwan is Taq Kasra at Ctesiphon, 6th century CE.",
+          arch1Photo: "The northern iwan of the Jameh Mosque of Isfahan",
+          arch2Name: "The Arch of Ctesiphon and Vaulting",
+          arch2Text: "The largest brick vault in the world, at Ctesiphon, built by the Sasanians; vaulting in mud brick and fired brick, raised without wooden formwork, was an art the Iranians mastered.",
+          arch2Firsts: "built under Khosrow I in the 6th century CE; its ~25 m span is still the world's largest brick vault.",
+          arch2Photo: "The Arch of Ctesiphon at Ctesiphon, in a 1932 photograph",
+          arch3Name: "The Dome and the Double-Shell Dome",
+          arch3Text: "A dome set over a square hall on squinches; the double-shell dome gives height with lightness. Example: the Dome of Soltaniyeh in Zanjan, among the largest brick domes in the world.",
+          arch3Firsts: "among the world's oldest domes is Ardashir's palace at Firuzabad (3rd c. CE); the double shell first appears in the Kharraqan towers (11th c.) and peaks at Soltaniyeh (14th c.).",
+          arch3Photo: "The Dome of Soltaniyeh in Zanjan",
+          arch4Name: "The Chahartaq",
+          arch4Text: "A dome on four piers and four arches — the plan of Sasanian fire temples; a pattern that lived on in dome chambers across Iran. Example: the Chahartaq of Niasar.",
+          arch4Firsts: "the most famous early chahartaqs are the fire temples of Firuzabad, from the time of Ardashir I (3rd c. CE).",
+          arch4Photo: "The Chahartaq of Niasar",
+          arch5Name: "Minarets and Guide Towers",
+          arch5Text: "Slender, tall towers: first the guide towers (mil) of the desert roads, then brick minarets with astonishing patterned brickwork. Examples: the minarets of the Jameh Mosque of Isfahan and the Shaking Minarets.",
+          arch5Firsts: "among Iran's oldest surviving minarets is that of Damghan's Tarikhaneh (11th c.); before them, Sasanian guide towers led caravans across the desert.",
+          arch5Photo: "The minarets of the Jameh Mosque of Isfahan",
+          arch6Name: "The Badgir (Windcatcher)",
+          arch6Text: "The windcatcher tower draws cool air down into the house; the windcatcher of the Dowlat Abad Garden in Yazd is among the tallest in the world and an emblem of Iran's desert architecture.",
+          arch6Firsts: "windcatchers have been known in Iran for millennia; the oldest surviving ones stand in Yazd, and the tallest is Dowlat Abad's (Zand era, ~33 m).",
+          arch6Photo: "The windcatcher of the Dowlat Abad Garden, Yazd",
+          arch7Name: "The Qanat",
+          arch7Text: "An underground channel, thousands of years old, that carries water from the mountains to towns and fields; a masterpiece of Iranian water engineering that spread across the world. Example: the Qanat of Gonabad.",
+          arch7Firsts: "the Qasabeh qanat of Gonabad, over 2,500 years old, is counted among the world's oldest; from Iran the qanat spread to the Middle East and Europe.",
+          arch7Photo: "Inside the tunnel of the Qasabeh Qanat of Gonabad",
+          arch8Name: "The Ab Anbar (Water Reservoir)",
+          arch8Text: "A covered water store with a dome and windcatchers, in desert cities; it kept water cool and clean for months. Examples: the ab anbars of Yazd and Kashan.",
+          arch8Firsts: "Yazd and Lar's great reservoirs survive from Safavid and Qajar times; Yazd's Six-Windcatcher reservoir is the most famous.",
+          arch8Photo: "A domed water reservoir with its windcatchers in Yazd",
+          arch9Name: "The Yakhchal (Ice House)",
+          arch9Text: "A great clay dome that, in the heart of the desert, kept winter ice until summer — the natural cold store of the Iranians. Examples: the ice houses of Yazd and Kerman.",
+          arch9Firsts: "surviving mud-brick ice houses mostly date to the Safavid era; Abarkuh's yakhchal in Yazd is among the oldest and largest.",
+          arch9Photo: "The ice house of Meybod",
+          arch10Name: "Pigeon Towers",
+          arch10Text: "Tall mud-brick towers in the fields of Isfahan and Yazd, housing thousands of pigeons and gathering their droppings as fertiliser; an architecture both beautiful and useful.",
+          arch10Firsts: "pigeon towers multiplied around Isfahan in Safavid times; once, some 3,000 of them stood near the city.",
+          arch10Photo: "A pigeon tower in Isfahan",
+          arch11Name: "The Persian Garden and Chaharbagh",
+          arch11Text: "A garden in four parts, with water channels and shade trees; from Cyrus's Pasargadae to the Fin Garden of Kashan, it is a map of paradise on earth and a model for gardens worldwide.",
+          arch11Firsts: "the oldest known Persian garden is Pasargadae, laid out by Cyrus the Great some 2,500 years ago; the chaharbagh begins there.",
+          arch11Photo: "The Fin Garden of Kashan and its water channel",
+          arch12Name: "The Central Courtyard and Pool",
+          arch12Text: "Houses, caravanserais and schools were all built around an inward-looking central courtyard with a pool and small garden; calm and coolness at the heart of the home.",
+          arch12Firsts: "courtyard houses were built in Iran since antiquity; this inward-looking plan answered the fierce sun and guarded family privacy.",
+          arch12Photo: "The courtyard of the Borujerdi House in Kashan",
+          arch13Name: "The Hashti (Entrance Vestibule)",
+          arch13Text: "An octagonal space just inside the entrance, with a winding corridor that hid the house's interior from the eyes of passers-by; an architecture of privacy and courtesy.",
+          arch13Firsts: "the hashti reached its peak in Safavid and Qajar houses; it can still be seen in the old houses of Kashan and Yazd.",
+          arch13Photo: "The hashti of the Shah Mosque of Semnan",
+          arch14Name: "The Orosi Window and Coloured Glass",
+          arch14Text: "A great wooden window that slides upward, filled with coloured glass; it turns sunlight into a rainbow on the floor of the room. Examples: the houses of Kashan and Shiraz.",
+          arch14Firsts: "the orosi appeared in Safavid times and flowered in Zand and Qajar houses of Shiraz and Kashan; the Karim Khan Citadel's orosis are early examples.",
+          arch14Photo: "The view through an orosi window in the Tabatabaei House, Kashan",
+          arch15Name: "Gereh-Chini (Geometric Woodwork)",
+          arch15Text: "Pieces of wood and glass joined in star-like geometric patterns, with no nail or glue; the precise craft of doors and orosi windows.",
+          arch15Firsts: "wooden gereh-chini appears on Seljuk-era doors and minbars, reaching perfection in Safavid and Qajar orosi windows.",
+          arch15Photo: "A wooden gereh-chini window",
+          arch16Name: "Tilework: Mosaic and Haft-Rang",
+          arch16Text: "Tiles of turquoise and lapis blue; mosaic tilework cut into tiny pieces, and haft-rang ('seven colours') with its bolder designs. Examples: the Sheikh Lotfollah Mosque and the Jameh Mosque of Isfahan.",
+          arch16Firsts: "glazed tile in Iran goes back to Chogha Zanbil's glazed bricks, over 3,000 years ago; mosaic tilework flowered under the Ilkhanids and Timurids.",
+          arch16Photo: "Haft-rang tilework of the Shah Mosque, Isfahan",
+          arch17Name: "Mirror Work (Ayeneh-Kari)",
+          arch17Text: "Thousands of small mirrors on walls and ceilings that break the light and fill the space like a rain of stars. Example: the Mirror Hall of the Golestan Palace.",
+          arch17Firsts: "mirror work began in Safavid times; mirrors came from Venice, and shards broken on the way became a new art in Iranian hands. Isfahan's Mirror Palace was an early example.",
+          arch17Photo: "The Mirror Hall of the Golestan Palace",
+          arch18Name: "Muqarnas",
+          arch18Text: "Stepped, honeycomb niches beneath domes and iwans; a soft passage from wall to dome, and a wondrous play of light and shadow.",
+          arch18Firsts: "muqarnas arose in greater Khorasan in the 10th century CE and spread from Iran across the Islamic world.",
+          arch18Photo: "The muqarnas of the iwan of the Shah Mosque, Isfahan",
+          arch19Name: "Stucco Carving (Gach-Bori)",
+          arch19Text: "Raised plaster designs, from flowers and vines to fine calligraphy; from Sasanian palaces to delicate mihrabs.",
+          arch19Firsts: "stucco carving is an ancient Iranian art; Sasanian examples still survive in the palaces of Firuzabad and Ctesiphon.",
+          arch19Photo: "Stucco carving in the Jameh Mosque of Urmia",
+          arch20Name: "Tomb Towers",
+          arch20Text: "Tall brick towers over the tombs of the great; Gonbad-e Qabus (built in 996 CE) is among the tallest brick towers in the world and a masterpiece of bricklaying.",
+          arch20Firsts: "Gonbad-e Qabus was built in 996 CE; at some 53 m, it is among the world's tallest brick towers.",
+          arch20Photo: "Gonbad-e Qabus",
+          arch21Name: "Vaulted Bazaars and Timchehs",
+          arch21Text: "Long vaulted bazaars with skylights in their roofs; the Bazaar of Tabriz is among the largest covered bazaars in the world, and the timchehs are the merchants' domed halls.",
+          arch21Firsts: "Tabriz Bazaar is over a thousand years old; with some 7 km of vaulted lanes it is called the world's largest covered bazaar.",
+          arch21Photo: "Inside the vaulted Bazaar of Tabriz",
+          arch22Name: "Caravanserais",
+          arch22Text: "Fortress-like houses of the Silk Road with a central courtyard and rooms around it; one every few leagues, a refuge for caravans. Example: the Zeinodin Caravanserai of Yazd, round and built of stone.",
+          arch22Firsts: "Deir-e Gachin in the central desert is called the mother of Iran's caravanserais; Sasanian in origin, rebuilt under the Safavids.",
+          arch22Photo: "The Zeinodin Caravanserai of Yazd",
+          arch23Name: "Sabats and Mud-Brick Alleys",
+          arch23Text: "Covered alleys in Yazd that make shade and coolness, with straw-clay walls and the narrow, winding 'reconciliation alleys'.",
+          arch23Firsts: "Yazd's surviving sabats mostly date to Safavid and Qajar times and still give shade and coolness in the desert heat.",
+          arch23Photo: "One of Yazd's 'reconciliation alleys'",
+          arch24Name: "Historic Bridges",
+          arch24Text: "Bridges that are both road and promenade: Si-o-se-pol and the Khaju Bridge in Isfahan, with arches and painted pavilions over the Zayandeh River.",
+          arch24Firsts: "Isfahan's Shahrestan Bridge stands on Sasanian foundations; Si-o-se-pol rose under Shah Abbas some 400 years ago, Khaju Bridge half a century later.",
+          arch24Photo: "Si-o-se-pol in Isfahan",
+          arch25Name: "Rock-Cut Villages",
+          arch25Text: "Homes carved into the rock itself: Kandovan in Azerbaijan and Meymand in Kerman, villages thousands of years old where life still goes on.",
+          arch25Firsts: "Kandovan is counted a village of several thousand years, and Meymand in Kerman is among the world's oldest rock-cut settlements; life goes on in both.",
+          arch25Photo: "The rock-cut village of Kandovan",
+          arch26Name: "Historic Houses: Sedari and Panjdari",
+          arch26Text: "The houses of Kashan, such as the Tabatabaei House: sunken courtyard gardens, five-door halls with orosi windows and windcatchers, and cool basement rooms.",
+          arch26Firsts: "Kashan's Tabatabaei House was built some 190 years ago in Qajar times, with forty rooms and four courtyards.",
+          arch26Photo: "The Tabatabaei House in Kashan",
+          arch27Name: "Historic Bathhouses",
+          arch27Text: "Bathhouses such as Ganjali Khan in Kerman: domes with skylights, tiles and stone inscriptions; a place both for washing and for gathering.",
+          arch27Firsts: "Kerman's Ganjali Khan Bath was built under Shah Abbas, some 400 years ago; bathing held a ritual place in ancient Iran too.",
+          arch27Photo: "The ceiling of the Ganjali Khan Bathhouse, Kerman",
+          arch28Name: "Tekyehs and Hosseiniyehs",
+          arch28Text: "Ritual buildings with a courtyard and galleries on several levels; the Tekyeh Moaven al-Molk in Kermanshah is famed for its storytelling tile pictures.",
+          arch28Firsts: "Kermanshah's Moaven-ol-Molk Tekyeh was built some 120 years ago, at the end of the Qajar era; its storytelling tile panels are unmatched in Iran.",
+          arch28Photo: "The tile picture 'Zuleika's Gathering' in the Tekyeh Moaven al-Molk, Kermanshah",
+          arch29Name: "The Zurkhaneh",
+          arch29Text: "The house of the pahlevani sport, with a sunken octagonal pit and a dome above it; an architecture made for Iran's heroic ritual sport.",
+          arch29Firsts: "the zurkhaneh rite roots in ancient Iranian heroism; surviving buildings mostly date to Safavid and Qajar times.",
+          arch29Photo: "Pahlevans in the zurkhaneh pit, in an old photograph",
+          arch30Name: "Garden Palaces: Chehel Sotun and Hasht Behesht",
+          arch30Text: "Pavilions set in gardens, with columned iwans and painted halls; Hasht Behesht — 'Eight Paradises' — is a star-shaped plan in Safavid Isfahan.",
+          arch30Firsts: "Chehel Sotun and Hasht Behesht both rose in Safavid Isfahan; Chehel Sotun has twenty columns that become forty reflected in the pool.",
+          arch30Photo: "The hall of the Chehel Sotun Palace, Isfahan",
+          arch31Name: "Mausoleum Architecture",
+          arch31Text: "Tombs of poets and the great, set in gardens: the Hafezieh and Saadieh of Shiraz, with domes, iwans and turquoise tiles; a place for poetry and calm.",
+          arch31Firsts: "Hafez's present tomb in Shiraz was built some 90 years ago to André Godard's design; garden mausoleums spread in Iran from Timurid times.",
+          arch31Photo: "The Hafezieh in Shiraz",
+          arch32Name: "Gates and Portals (Pishtaq)",
+          arch32Text: "Tall, splendid portals with tiles and muqarnas that celebrate the entrance to a building; the Quran Gate of Shiraz stands above the road into the city.",
+          arch32Firsts: "Shiraz's Quran Gate was first built in the 10th century CE under the Buyids; the present structure is a later rebuilding.",
+          arch32Photo: "The Quran Gate of Shiraz at night",
+          arch33Name: "Shabestans and Dome Chambers",
+          arch33Text: "Cool, dim columned halls for prayer and rest; the dome of the Sheikh Lotfollah Mosque, with its peacock of light, is the peak of this art.",
+          arch33Firsts: "Damghan's Tarikhaneh is among Iran's oldest mosques (8th c. CE), and its columned shabestan still stands.",
+          arch33Photo: "Inside the dome of the Sheikh Lotfollah Mosque, Isfahan",
+          arch34Name: "Mud Brick, Brick and Straw-Clay",
+          arch34Text: "The local materials of desert and plain: cheap, cool mud brick, fired brick laid in patterned bonds, and straw-clay, which built the mud-brick fabric of cities such as Yazd.",
+          arch34Firsts: "the ziggurat of Chogha Zanbil was built some 3,200 years ago of mud brick and baked brick — among the world's largest mud-brick structures.",
+          arch34Photo: "The mud-brick roofs and windcatchers of Yazd",
+          arch35Name: "The Shahyad Tower",
+          arch35Text: "Tehran's emblem, built in 1971 under the name Shahyad; it joined Iran's ancient arch, dome and tilework with concrete and new geometry, and is known today as the Azadi Tower.",
+          arch35Firsts: "the Shahyad Tower opened in 1971 from the design of Hossein Amanat, a young architect of 24.",
+          arch35Photo: "The Azadi Tower, Tehran",
+          arch36Name: "Milad Tower and Today's Skyline",
+          arch36Text: "Tehran's Milad Tower is among the tallest towers in the world; and beside it, Iran's architects today still draw inspiration from the iwan, the courtyard and the windcatcher in new buildings.",
+          arch36Firsts: "Milad Tower opened in 2008; at 435 m it is Iran's tallest tower.",
+          arch36Photo: "The Milad Tower, Tehran, at night",
           cp1Tag: "The world's oldest carpet · about 2,500 years ago",
           cp1Name: "The Pazyryk Carpet",
           cp1Alt: "Miniature painting of the ancient Pazyryk carpet with a red ground and rows of deer and horsemen along its border, in a frozen tomb in the mountains",
@@ -10709,6 +11092,7 @@
           navPeoples: "Peuples d'Iran",
           navPeoplesCustoms: "Coutumes anciennes des peuples d'Iran",
           navCarpets: "Les tapis d'Iran",
+          navArchitecture: "L'architecture propre à l'Iran",
           navInventions: "Inventions de l'Iran antique",
           navCreatures: "Créatures légendaires",
           navHeroes: "Héros et guerriers",
@@ -11793,6 +12177,154 @@
           cpTitle: "Les tapis d'Iran — <em>de Pazyryk au tapis-tableau</em>",
           cpIntro: "Le tapis tissé main est l'art le plus ancien et le plus célèbre de l'Iran — un art vieux d'au moins deux mille cinq cents ans, toujours présent sous les pieds des Iraniens, des palais des rois aux tentes des tribus. Chaque ville et chaque tribu de ce pays tisse son propre tapis, avec ses couleurs, ses motifs et son tissage, si bien qu'à la vue d'un tapis on peut deviner sa terre natale. Dans cette section, nous visitons d'abord l'âge et l'histoire du tapis iranien, puis les tapis célèbres de chaque région, et enfin les motifs renommés et l'art du tapis-tableau.",
           cpCredits: "Les illustrations de cette partie sont des peintures miniatures dans le style de la négârgari iranienne, réalisées pour ce site.",
+          archTitle: "L'architecture propre à l'Iran",
+          archFirstsTag: "Premières",
+          archIntro: "De l'arche de Ctésiphon à la tour Shahyad — ce qui rend la construction iranienne unique",
+          archNote: "L'architecture iranienne, de la brique de boue du désert aux dômes turquoise, a toujours été la réponse d'un peuple au soleil, au vent et à l'eau rare — et chez elle, la beauté n'a jamais été séparée de l'utilité.",
+          arch1Name: "L'iwan",
+          arch1Text: "Une grande salle voûtée ouverte d'un côté sur une cour ; des Parthes et des Sassanides (l'arche de Ctésiphon) aux mosquées et écoles safavides, c'est le cœur de l'architecture iranienne. Exemples : l'iwan de Madain et les iwans de la mosquée Jameh d'Ispahan.",
+          arch1Firsts: "l'iwan naît à l'époque parthe ; le plus ancien grand iwan conservé est Taq Kasra à Ctésiphon, VIe siècle.",
+          arch1Photo: "L'iwan nord de la mosquée Jameh d'Ispahan",
+          arch2Name: "L'arche de Ctésiphon et les voûtes",
+          arch2Text: "La plus grande voûte de brique du monde, à Ctésiphon, construite par les Sassanides ; voûter en brique crue et cuite, sans coffrage de bois, était un art dont les Iraniens furent maîtres.",
+          arch2Firsts: "bâti sous Khosrow Ier au VIe siècle ; sa portée d'environ 25 m reste la plus grande voûte de brique au monde.",
+          arch2Photo: "L'arche de Ctésiphon, sur une photographie de 1932",
+          arch3Name: "Le dôme et le dôme à double coque",
+          arch3Text: "Un dôme posé sur une salle carrée grâce aux trompes ; le dôme à double coque donne hauteur et légèreté. Exemple : le dôme de Soltaniyeh à Zanjan, parmi les plus grands dômes de brique du monde.",
+          arch3Firsts: "parmi les plus vieux dômes du monde, celui du palais d'Ardashir à Firuzabad (IIIe s.) ; la double coque apparaît aux tours de Kharraqan (XIe s.) et culmine à Soltaniyeh (XIVe s.).",
+          arch3Photo: "Le dôme de Soltaniyeh à Zanjan",
+          arch4Name: "Le chahartaq",
+          arch4Text: "Un dôme sur quatre piliers et quatre arcs — le plan des temples du feu sassanides ; un modèle resté vivant dans les salles à dôme de tout l'Iran. Exemple : le chahartaq de Niasar.",
+          arch4Firsts: "les plus célèbres chahartaqs anciens sont les temples du feu de Firuzabad, au temps d'Ardashir Ier (IIIe s.).",
+          arch4Photo: "Le chahartaq de Niasar",
+          arch5Name: "Minarets et tours-guides",
+          arch5Text: "Des tours fines et hautes : d'abord les tours-guides (mil) des routes du désert, puis les minarets de brique aux motifs étonnants. Exemples : les minarets de la mosquée Jameh d'Ispahan et les minarets branlants.",
+          arch5Firsts: "parmi les plus anciens minarets d'Iran, celui de la Tarikhaneh de Damghan (XIe s.) ; avant eux, les tours-guides sassanides guidaient les caravanes.",
+          arch5Photo: "Les minarets de la mosquée Jameh d'Ispahan",
+          arch6Name: "Le badgir (tour à vent)",
+          arch6Text: "La tour à vent fait descendre l'air frais dans la maison ; le badgir du jardin Dowlat Abad à Yazd est parmi les plus hauts du monde et l'emblème de l'architecture désertique iranienne.",
+          arch6Firsts: "le badgir est connu en Iran depuis des millénaires ; les plus anciens conservés sont à Yazd, et le plus haut est celui de Dowlat Abad (époque Zand, ~33 m).",
+          arch6Photo: "Le badgir du jardin Dowlat Abad, à Yazd",
+          arch7Name: "Le qanat",
+          arch7Text: "Un canal souterrain vieux de milliers d'années qui mène l'eau des montagnes vers villes et champs ; chef-d'œuvre du génie hydraulique iranien, répandu dans le monde entier. Exemple : le qanat de Gonabad.",
+          arch7Firsts: "le qanat Qasabeh de Gonabad, vieux de plus de 2 500 ans, compte parmi les plus anciens du monde ; de l'Iran, le qanat gagna le Moyen-Orient et l'Europe.",
+          arch7Photo: "Dans le tunnel du qanat Qasabeh de Gonabad",
+          arch8Name: "L'ab anbar (réservoir d'eau)",
+          arch8Text: "Un réservoir d'eau couvert, avec dôme et tours à vent, dans les villes du désert ; il gardait l'eau fraîche et pure des mois durant. Exemples : les ab anbars de Yazd et de Kashan.",
+          arch8Firsts: "les grands réservoirs de Yazd et de Lar datent des époques safavide et qajare ; celui des Six Badgirs de Yazd est le plus célèbre.",
+          arch8Photo: "Un réservoir d'eau à dôme et ses tours à vent, à Yazd",
+          arch9Name: "Le yakhchal (glacière)",
+          arch9Text: "Un grand dôme d'argile qui, au cœur du désert, gardait la glace de l'hiver jusqu'à l'été — la glacière naturelle des Iraniens. Exemples : les yakhchals de Yazd et de Kerman.",
+          arch9Firsts: "les glacières en pisé conservées datent surtout de l'époque safavide ; celle d'Abarkuh, à Yazd, est parmi les plus anciennes et les plus grandes.",
+          arch9Photo: "La glacière de Meybod",
+          arch10Name: "Les pigeonniers",
+          arch10Text: "De hautes tours de brique crue dans les champs d'Ispahan et de Yazd, pour abriter des milliers de pigeons et recueillir leurs fientes comme engrais ; une architecture belle et utile.",
+          arch10Firsts: "les pigeonniers se multiplièrent autour d'Ispahan à l'époque safavide ; on en compta jadis près de 3 000.",
+          arch10Photo: "Un pigeonnier à Ispahan",
+          arch11Name: "Le jardin persan et le chaharbagh",
+          arch11Text: "Un jardin en quatre parties, avec canaux d'eau et arbres d'ombre ; de Pasargades de Cyrus au jardin Fin de Kashan, c'est la carte du paradis sur terre et le modèle des jardins du monde.",
+          arch11Firsts: "le plus ancien jardin persan connu est celui de Pasargades, créé par Cyrus le Grand il y a environ 2 500 ans ; le chaharbagh y naît.",
+          arch11Photo: "Le jardin Fin de Kashan et son canal d'eau",
+          arch12Name: "La cour centrale et le bassin",
+          arch12Text: "Maisons, caravansérails et écoles se construisaient autour d'une cour centrale tournée vers l'intérieur, avec bassin et jardinet ; le calme et la fraîcheur au cœur de la maison.",
+          arch12Firsts: "les maisons à cour existent en Iran depuis l'Antiquité ; ce plan tourné vers l'intérieur répondait au soleil brûlant et protégeait la vie de famille.",
+          arch12Photo: "La cour de la maison Borujerdi à Kashan",
+          arch13Name: "Le hashti (vestibule)",
+          arch13Text: "Un espace octogonal juste après la porte, avec un couloir sinueux qui cachait l'intérieur de la maison aux yeux des passants ; une architecture de l'intimité et de la courtoisie.",
+          arch13Firsts: "le hashti culmina dans les maisons safavides et qajares ; on le voit encore dans les vieilles maisons de Kashan et de Yazd.",
+          arch13Photo: "Le hashti de la mosquée Shah de Semnan",
+          arch14Name: "La fenêtre orosi et le verre coloré",
+          arch14Text: "Une grande fenêtre de bois qui se lève, remplie de verres colorés ; elle change la lumière du soleil en arc-en-ciel sur le sol de la pièce. Exemples : les maisons de Kashan et de Chiraz.",
+          arch14Firsts: "l'orosi apparaît à l'époque safavide et s'épanouit dans les maisons Zand et Qajar de Shiraz et Kashan ; ceux de la citadelle Karim Khan sont anciens.",
+          arch14Photo: "La vue à travers une fenêtre orosi de la maison Tabatabaei, à Kashan",
+          arch15Name: "Le gereh-chini (marqueterie géométrique)",
+          arch15Text: "Des pièces de bois et de verre assemblées en motifs géométriques étoilés, sans clou ni colle ; l'art précis des portes et des fenêtres orosi.",
+          arch15Firsts: "le gereh-chini de bois se voit dès les portes et minbars seldjoukides, et atteint sa perfection dans les orosi safavides et qajars.",
+          arch15Photo: "Une fenêtre de bois en gereh-chini",
+          arch16Name: "La mosaïque de faïence et le haft-rang",
+          arch16Text: "Des carreaux turquoise et bleu lapis ; la mosaïque taillée en petits morceaux et le haft-rang (« sept couleurs ») aux motifs plus hardis. Exemples : la mosquée Sheikh Lotfollah et la mosquée Jameh d'Ispahan.",
+          arch16Firsts: "la faïence émaillée iranienne remonte aux briques émaillées de Chogha Zanbil, il y a plus de 3 000 ans ; la mosaïque fleurit sous les Ilkhanides et les Timourides.",
+          arch16Photo: "Faïence haft-rang de la mosquée Shah, à Ispahan",
+          arch17Name: "Le travail de miroirs (ayeneh-kari)",
+          arch17Text: "Des milliers de petits miroirs sur les murs et les plafonds qui brisent la lumière et font de l'espace une pluie d'étoiles. Exemple : la salle des Miroirs du palais du Golestan.",
+          arch17Firsts: "le travail de miroirs naît à l'époque safavide ; les miroirs venaient de Venise et leurs éclats, brisés en route, devinrent un art nouveau. Le palais des Miroirs d'Ispahan en fut un exemple précoce.",
+          arch17Photo: "La salle des Miroirs du palais du Golestan",
+          arch18Name: "Les muqarnas",
+          arch18Text: "Des niches en escalier, comme un nid d'abeilles, sous les dômes et les iwans ; un passage doux du mur au dôme et un jeu merveilleux d'ombre et de lumière.",
+          arch18Firsts: "les muqarnas naissent dans le grand Khorasan au Xe siècle et se répandent depuis l'Iran dans tout le monde islamique.",
+          arch18Photo: "Les muqarnas de l'iwan de la mosquée Shah, à Ispahan",
+          arch19Name: "Le stuc sculpté (gach-bori)",
+          arch19Text: "Des motifs de plâtre en relief, des fleurs et des rinceaux à la belle calligraphie ; des palais sassanides aux mihrabs délicats.",
+          arch19Firsts: "le stuc sculpté est un art iranien ancien ; des exemples sassanides subsistent aux palais de Firuzabad et de Ctésiphon.",
+          arch19Photo: "Stuc sculpté dans la mosquée Jameh d'Ourmia",
+          arch20Name: "Les tours funéraires",
+          arch20Text: "De hautes tours de brique sur les tombeaux des grands ; le Gonbad-e Qabus (construit en 996) est parmi les plus hautes tours de brique du monde et un chef-d'œuvre de maçonnerie.",
+          arch20Firsts: "Gonbad-e Qabus fut bâti en 996 ; avec environ 53 m, c'est l'une des plus hautes tours de brique au monde.",
+          arch20Photo: "Le Gonbad-e Qabus",
+          arch21Name: "Les bazars voûtés et les timchehs",
+          arch21Text: "De longs bazars voûtés percés de lucarnes ; le bazar de Tabriz est parmi les plus grands bazars couverts du monde, et les timchehs sont les halls à dôme des marchands.",
+          arch21Firsts: "le bazar de Tabriz a plus de mille ans ; avec quelque 7 km d'allées voûtées, c'est le plus grand bazar couvert du monde.",
+          arch21Photo: "Dans le bazar voûté de Tabriz",
+          arch22Name: "Les caravansérails",
+          arch22Text: "Des maisons-forteresses de la route de la Soie, avec cour centrale et cellules autour ; une toutes les quelques lieues, refuge des caravanes. Exemple : le caravansérail Zeinodin de Yazd, rond et de pierre.",
+          arch22Firsts: "Deir-e Gachin, dans le désert central, est dit la mère des caravansérails d'Iran ; d'origine sassanide, reconstruit sous les Safavides.",
+          arch22Photo: "Le caravansérail Zeinodin de Yazd",
+          arch23Name: "Les sabats et les ruelles en pisé",
+          arch23Text: "Des ruelles couvertes de Yazd qui font ombre et fraîcheur, avec des murs en pisé et les étroites « ruelles de la réconciliation » sinueuses.",
+          arch23Firsts: "les sabats conservés de Yazd datent surtout des époques safavide et qajare et offrent encore ombre et fraîcheur sous la chaleur du désert.",
+          arch23Photo: "Une des « ruelles de la réconciliation » de Yazd",
+          arch24Name: "Les ponts historiques",
+          arch24Text: "Des ponts qui sont à la fois route et promenade : le Si-o-se-pol et le pont Khaju d'Ispahan, avec leurs arches et leurs pavillons peints sur la rivière Zayandeh.",
+          arch24Firsts: "le pont Shahrestan d'Ispahan repose sur des fondations sassanides ; Si-o-se-pol fut bâti sous Shah Abbas il y a environ 400 ans, le pont Khaju un demi-siècle plus tard.",
+          arch24Photo: "Le Si-o-se-pol à Ispahan",
+          arch25Name: "Les villages troglodytes",
+          arch25Text: "Des maisons creusées dans la roche même : Kandovan en Azerbaïdjan et Meymand à Kerman, des villages vieux de plusieurs millénaires où la vie continue.",
+          arch25Firsts: "Kandovan passerait pour un village de plusieurs millénaires, et Meymand, à Kerman, est parmi les plus anciens habitats troglodytes du monde ; la vie y continue.",
+          arch25Photo: "Le village troglodyte de Kandovan",
+          arch26Name: "Les maisons historiques : sedari et panjdari",
+          arch26Text: "Les maisons de Kashan, comme celle des Tabatabaei : cours-jardins en contrebas, salles à cinq portes avec fenêtres orosi et tours à vent, et caves fraîches.",
+          arch26Firsts: "la maison Tabatabaei de Kashan fut bâtie il y a environ 190 ans, à l'époque qajare, avec quarante pièces et quatre cours.",
+          arch26Photo: "La maison Tabatabaei à Kashan",
+          arch27Name: "Les bains historiques",
+          arch27Text: "Des bains comme celui de Ganjali Khan à Kerman : dômes à lucarnes, faïences et inscriptions de pierre ; lieu de toilette autant que de rencontre.",
+          arch27Firsts: "le bain Ganjali Khan de Kerman fut bâti sous Shah Abbas, il y a environ 400 ans ; le bain avait aussi une place rituelle dans l'Iran antique.",
+          arch27Photo: "Le plafond du bain Ganjali Khan, à Kerman",
+          arch28Name: "Les tekyehs et hosseiniyehs",
+          arch28Text: "Des édifices rituels avec cour et galeries sur plusieurs niveaux ; le tekyeh Moaven al-Molk de Kermanshah est célèbre pour ses tableaux de faïence narratifs.",
+          arch28Firsts: "le Tekyeh Moaven-ol-Molk de Kermanshah fut bâti il y a environ 120 ans, à la fin de l'ère qajare ; ses panneaux de faïence narratifs sont sans égal en Iran.",
+          arch28Photo: "Le tableau de faïence « L'assemblée de Zuleika » au tekyeh Moaven al-Molk, à Kermanshah",
+          arch29Name: "Le zurkhaneh",
+          arch29Text: "La maison du sport pahlevani, avec sa fosse octogonale en contrebas et un dôme au-dessus ; une architecture propre au sport rituel héroïque de l'Iran.",
+          arch29Firsts: "le rite du zurkhaneh plonge ses racines dans l'héroïsme de l'Iran antique ; les édifices conservés datent surtout des époques safavide et qajare.",
+          arch29Photo: "Des pahlevans dans la fosse du zurkhaneh, sur une vieille photographie",
+          arch30Name: "Les palais-jardins : Chehel Sotun et Hasht Behesht",
+          arch30Text: "Des pavillons au milieu des jardins, avec iwans à colonnes et salles peintes ; Hasht Behesht — « Huit Paradis » — est un plan en étoile dans l'Ispahan safavide.",
+          arch30Firsts: "Chehel Sotun et Hasht Behesht naquirent dans l'Ispahan safavide ; Chehel Sotun a vingt colonnes qui deviennent quarante dans le reflet du bassin.",
+          arch30Photo: "La salle du palais Chehel Sotun, à Ispahan",
+          arch31Name: "L'architecture des mausolées",
+          arch31Text: "Les tombeaux des poètes et des grands, dans des jardins : le Hafezieh et le Saadieh de Chiraz, avec dômes, iwans et faïences turquoise ; un lieu de poésie et de calme.",
+          arch31Firsts: "le tombeau actuel de Hafez à Shiraz fut bâti il y a environ 90 ans sur les plans d'André Godard ; les mausolées de jardin se répandirent en Iran dès l'époque timouride.",
+          arch31Photo: "Le Hafezieh à Chiraz",
+          arch32Name: "Portes et portails (pishtaq)",
+          arch32Text: "De hauts portails splendides, en faïence et muqarnas, qui célèbrent l'entrée d'un édifice ; la porte du Coran de Chiraz se dresse au-dessus de la route de la ville.",
+          arch32Firsts: "la porte du Coran de Shiraz fut d'abord bâtie au Xe siècle sous les Bouyides ; l'édifice actuel est une reconstruction postérieure.",
+          arch32Photo: "La porte du Coran de Chiraz, la nuit",
+          arch33Name: "Les shabestans et salles à dôme",
+          arch33Text: "Des salles à colonnes fraîches et sombres pour la prière et le repos ; le dôme de la mosquée Sheikh Lotfollah, avec son paon de lumière, est le sommet de cet art.",
+          arch33Firsts: "la Tarikhaneh de Damghan est parmi les plus anciennes mosquées d'Iran (VIIIe s.) et son shabestan à colonnes subsiste encore.",
+          arch33Photo: "Dans le dôme de la mosquée Sheikh Lotfollah, à Ispahan",
+          arch34Name: "La brique crue, la brique et le pisé",
+          arch34Text: "Les matériaux du désert et de la plaine : la brique crue, bon marché et fraîche, la brique cuite aux appareillages dessinés, et le pisé, qui a bâti le tissu de villes comme Yazd.",
+          arch34Firsts: "la ziggourat de Chogha Zanbil fut bâtie il y a environ 3 200 ans en briques crues et cuites — parmi les plus grands édifices de brique crue du monde.",
+          arch34Photo: "Les toits en pisé et les tours à vent de Yazd",
+          arch35Name: "La tour Shahyad",
+          arch35Text: "Emblème de Téhéran, bâti en 1971 sous le nom de Shahyad ; il unit l'arche, le dôme et la faïence de l'Iran ancien au béton et à une géométrie nouvelle, et on le connaît aujourd'hui comme la tour Azadi.",
+          arch35Firsts: "la tour Shahyad fut inaugurée en 1971 d'après les plans de Hossein Amanat, jeune architecte de 24 ans.",
+          arch35Photo: "La tour Azadi, à Téhéran",
+          arch36Name: "La tour Milad et l'horizon d'aujourd'hui",
+          arch36Text: "La tour Milad de Téhéran est parmi les plus hautes tours du monde ; et à côté d'elle, les architectes iraniens d'aujourd'hui s'inspirent encore de l'iwan, de la cour et du badgir dans les édifices nouveaux.",
+          arch36Firsts: "la tour Milad ouvrit en 2008 ; avec 435 m, c'est la plus haute tour d'Iran.",
+          arch36Photo: "La tour Milad, à Téhéran, la nuit",
           cp1Tag: "Le plus vieux tapis du monde · il y a environ 2 500 ans",
           cp1Name: "Le tapis de Pazyryk",
           cp1Alt: "Peinture miniature du tapis ancien de Pazyryk, au fond rouge et aux rangées de cerfs et de cavaliers sur sa bordure, dans une tombe gelée en montagne",
@@ -12789,7 +13321,7 @@
     <script>
       /* ---------- Separate pages: show one section at a time ---------- */
       (function () {
-        var VIEWS = ["avesta", "gathas", "shahnameh", "history", "calendar", "nights", "festivals", "festivals-guide", "monuments", "peoples", "peoples-customs", "carpets", "inventions", "creatures", "heroes", "schools", "films", "ideas", "app", "home", "support", "contact", "privacy", "books"];
+        var VIEWS = ["avesta", "gathas", "shahnameh", "history", "calendar", "nights", "festivals", "festivals-guide", "monuments", "peoples", "peoples-customs", "carpets", "architecture", "inventions", "creatures", "heroes", "schools", "films", "ideas", "app", "home", "support", "contact", "privacy", "books"];
         var panels = document.querySelectorAll("[data-view]");
         var navLinks = document.querySelectorAll("[data-view-link]");
         var current = "home";
