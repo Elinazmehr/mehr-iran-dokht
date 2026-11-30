@@ -997,6 +997,37 @@
       .product-modal-body .product-order-top { align-self: stretch; justify-content: center; margin-top: 0; }
       body.modal-open { overflow: hidden; }
 
+      /* ---------- Full-screen photo viewer ----------
+         Every photo inside the product overlay (the main photo and the
+         extra detail photos) opens here, large, so shoppers can look at
+         the details; tapping the photo zooms it in and it can then be
+         panned by scrolling. */
+      .product-modal-media img, .product-modal-body img { cursor: zoom-in; }
+      .product-modal-media img:focus-visible, .product-modal-body img:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+      .photo-viewer { position: fixed; inset: 0; z-index: 120; background: rgba(6, 12, 26, .95); display: flex; flex-direction: column; }
+      .photo-viewer[hidden] { display: none; }
+      .photo-viewer-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .7rem 1rem; }
+      .photo-viewer-count { color: var(--gold-bright); font-size: .95rem; font-weight: 800; min-width: 3.5rem; }
+      .photo-viewer-close {
+        font: inherit; cursor: pointer; display: flex; align-items: center; gap: .4rem;
+        background: transparent; color: var(--gold-bright); border: 1.5px solid var(--gold-bright);
+        border-radius: 999px; padding: .1rem .9rem; font-size: .88rem; font-weight: 800; line-height: 1.9;
+      }
+      .photo-viewer-close:hover { background: var(--gold-bright); color: #16264a; }
+      .photo-viewer-stage { flex: 1 1 auto; min-height: 0; overflow: auto; display: flex; padding: 0 .6rem; -webkit-overflow-scrolling: touch; }
+      .photo-viewer-stage img { margin: auto; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 10px; cursor: zoom-in; }
+      .photo-viewer-stage.zoomed img { max-width: none; max-height: none; width: 210%; cursor: zoom-out; }
+      .photo-viewer-cap { color: #e8e2d2; text-align: center; font-size: .92rem; line-height: 1.8; margin: 0; padding: .55rem 1.2rem 0; }
+      .photo-viewer-hint { color: #b9c2d8; text-align: center; font-size: .8rem; margin: 0; padding: .15rem 1.2rem 0; }
+      .photo-viewer-nav { display: flex; justify-content: center; gap: .8rem; padding: .7rem 1rem 1.1rem; }
+      .photo-viewer-nav[hidden] { display: none; }
+      .photo-viewer-nav button {
+        font: inherit; cursor: pointer; background: transparent; color: var(--gold-bright);
+        border: 1.5px solid var(--gold-bright); border-radius: 999px;
+        padding: .1rem 1.3rem; font-size: .92rem; font-weight: 800; line-height: 1.9;
+      }
+      .photo-viewer-nav button:hover { background: var(--gold-bright); color: #16264a; }
+
       /* ---------- App (installable) ---------- */
       .app-box {
         background: var(--surface); border: 1px solid var(--line); border-radius: 26px;
@@ -5882,6 +5913,22 @@
       </div>
     </div>
 
+    <div class="photo-viewer" id="photoViewer" hidden role="dialog" aria-modal="true">
+      <div class="photo-viewer-bar">
+        <span class="photo-viewer-count" id="photoViewerCount"></span>
+        <button type="button" class="photo-viewer-close" id="photoViewerClose"><span aria-hidden="true">✕</span><span data-i18n="productClose">بستن</span></button>
+      </div>
+      <div class="photo-viewer-stage" id="photoViewerStage">
+        <img id="photoViewerImg" alt="" draggable="false" />
+      </div>
+      <p class="photo-viewer-cap" id="photoViewerCap"></p>
+      <p class="photo-viewer-hint" data-i18n="photoZoomHint">برای دیدن جزئیات، روی عکس بزنید تا بزرگ شود</p>
+      <div class="photo-viewer-nav" id="photoViewerNav" hidden>
+        <button type="button" id="photoViewerPrev" data-i18n="photoPrev">عکس قبلی</button>
+        <button type="button" id="photoViewerNext" data-i18n="photoNext">عکس بعدی</button>
+      </div>
+    </div>
+
     <script>
       /* ---------- Product tiles: compact squares, full details on tap ----------
          Runs before the language script, so the «جزئیات بیشتر» buttons added
@@ -5914,9 +5961,77 @@
         modal.addEventListener("click", function (e) {
           var t = e.target;
           var btn = t && t.closest ? t.closest("[data-variant-btn]") : null;
-          if (btn && modal.contains(btn)) selectVariant(btn.getAttribute("data-variant-btn"));
+          if (btn && modal.contains(btn)) { selectVariant(btn.getAttribute("data-variant-btn")); return; }
+          /* Tapping any photo in the overlay — the main photo or one of
+             the extra detail photos — opens it full-screen in the photo
+             viewer, so the details can be looked at closely. */
+          if (t && t.tagName === "IMG") openViewer(t);
         });
+        modal.addEventListener("keydown", function (e) {
+          if ((e.key === "Enter" || e.key === " ") && e.target && e.target.tagName === "IMG") {
+            e.preventDefault();
+            openViewer(e.target);
+          }
+        });
+        /* ---------- Full-screen photo viewer ---------- */
+        var viewer = document.getElementById("photoViewer");
+        var viewerImg = document.getElementById("photoViewerImg");
+        var viewerStage = document.getElementById("photoViewerStage");
+        var viewerCap = document.getElementById("photoViewerCap");
+        var viewerCount = document.getElementById("photoViewerCount");
+        var viewerNav = document.getElementById("photoViewerNav");
+        var viewerPhotos = [];
+        var viewerIndex = 0;
+        function viewerDigits(s) {
+          if ((document.documentElement.lang || "").indexOf("fa") === 0) {
+            return String(s).replace(/[0-9]/g, function (d) { return "۰۱۲۳۴۵۶۷۸۹".charAt(+d); });
+          }
+          return String(s);
+        }
+        function showViewerPhoto(i) {
+          if (!viewerPhotos.length) return;
+          viewerIndex = (i + viewerPhotos.length) % viewerPhotos.length;
+          var p = viewerPhotos[viewerIndex];
+          viewerStage.classList.remove("zoomed");
+          viewerStage.scrollTop = 0;
+          viewerStage.scrollLeft = 0;
+          viewerImg.src = p.src;
+          viewerImg.alt = p.alt;
+          viewerCap.textContent = p.alt;
+          viewerCount.textContent = viewerPhotos.length > 1 ? viewerDigits((viewerIndex + 1) + " / " + viewerPhotos.length) : "";
+          viewerNav.hidden = viewerPhotos.length < 2;
+        }
+        function openViewer(clicked) {
+          if (!viewer || !viewerImg) return;
+          var imgs = modal.querySelectorAll("img");
+          viewerPhotos = [];
+          var start = 0;
+          for (var i = 0; i < imgs.length; i++) {
+            var im = imgs[i];
+            if (im.hidden || im.offsetParent === null) continue;
+            if (im === clicked) start = viewerPhotos.length;
+            viewerPhotos.push({ src: im.currentSrc || im.src, alt: im.alt || "" });
+          }
+          if (!viewerPhotos.length) return;
+          viewer.hidden = false;
+          showViewerPhoto(start);
+          var cb = document.getElementById("photoViewerClose");
+          if (cb) cb.focus();
+        }
+        function closeViewer() {
+          if (!viewer) return;
+          viewer.hidden = true;
+          viewerImg.removeAttribute("src");
+        }
+        if (viewer) {
+          document.getElementById("photoViewerClose").addEventListener("click", closeViewer);
+          document.getElementById("photoViewerPrev").addEventListener("click", function () { showViewerPhoto(viewerIndex - 1); });
+          document.getElementById("photoViewerNext").addEventListener("click", function () { showViewerPhoto(viewerIndex + 1); });
+          viewerImg.addEventListener("click", function () { viewerStage.classList.toggle("zoomed"); });
+          viewer.addEventListener("click", function (e) { if (e.target === viewer) closeViewer(); });
+        }
         function closeModal() {
+          closeViewer();
           modal.hidden = true;
           document.body.classList.remove("modal-open");
           mediaBox.innerHTML = "";
@@ -5955,6 +6070,13 @@
           }
           var activeBtn = bodyBox.querySelector("[data-variant-btn].active") || bodyBox.querySelector("[data-variant-btn]");
           if (activeBtn) selectVariant(activeBtn.getAttribute("data-variant-btn"));
+          /* The overlay's photos open in the photo viewer, so make them
+             keyboard-focusable buttons as well as tappable. */
+          var zoomables = modal.querySelectorAll("#productModalMedia img, #productModalBody img");
+          for (var z = 0; z < zoomables.length; z++) {
+            zoomables[z].setAttribute("role", "button");
+            zoomables[z].setAttribute("tabindex", "0");
+          }
           lastFocus = document.activeElement;
           modal.hidden = false;
           document.body.classList.add("modal-open");
@@ -5964,6 +6086,15 @@
         var closers = modal.querySelectorAll("[data-product-close]");
         for (var c = 0; c < closers.length; c++) closers[c].addEventListener("click", closeModal);
         document.addEventListener("keydown", function (e) {
+          if (viewer && !viewer.hidden) {
+            if (e.key === "Escape") closeViewer();
+            else if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+              var rtl = (document.documentElement.dir || "").toLowerCase() === "rtl";
+              var forward = (e.key === "ArrowRight") !== rtl;
+              showViewerPhoto(viewerIndex + (forward ? 1 : -1));
+            }
+            return;
+          }
           if (e.key === "Escape" && !modal.hidden) closeModal();
         });
 
@@ -6114,6 +6245,9 @@
           moreDetails: "More details",
           hasColors: "Available in several colours",
           productClose: "Close",
+          photoPrev: "Previous photo",
+          photoNext: "Next photo",
+          photoZoomHint: "Tap the photo to zoom in and see the details",
           buyNoteLabel: "Buying note:",
           buyNote: "Payment is made on PayPal's official page, with each product's price already filled in: CA$30 for each hat and CA$7 for each pin. After paying, send the product's name, your name and your mailing address through the Contact page so I can send your order.",
           prodSoon: "Coming soon",
@@ -8313,6 +8447,9 @@
           moreDetails: "Plus de détails",
           hasColors: "Plusieurs couleurs disponibles",
           productClose: "Fermer",
+          photoPrev: "Photo précédente",
+          photoNext: "Photo suivante",
+          photoZoomHint: "Touchez la photo pour l'agrandir et voir les détails",
           buyNoteLabel: "Note d'achat : ",
           buyNote: "Le paiement se fait sur la page officielle de PayPal, avec le prix de chaque produit déjà inscrit : 30 $ CA pour chaque chapeau et 7 $ CA pour chaque broche. Après le paiement, envoyez le nom du produit, votre nom et votre adresse postale via la page Contact pour que je puisse envoyer votre commande.",
           prodSoon: "Bientôt",
