@@ -5199,17 +5199,23 @@
           <span class="new-badge" data-new-key="shahnameh:s14Title" data-i18n="newBadge">تازه</span>
           <span class="tag" data-i18n="s14Tag">سرگذشت چهاردهم · به‌ترتیب شاهنامه</span>
           <h3 data-i18n="s14Title">لهراسپ و گشتاسپ</h3>
-          <!-- Voice narration: Elnaz's own recording of Account Fourteen (Lohrasp and Goshtasp) goes here (assets/voice-shahnameh-14.*) once she sends it. -->
-          <div class="voice-box" role="group" data-i18n-aria="voiceAria" aria-label="خوانش صوتی">
-            <span class="voice-play" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
-            </span>
+          <!-- Voice narration: Elnaz's own recording of Account Fourteen (Lohrasp and Goshtasp) — recorded by her, added 2026-11-30. -->
+          <div class="voice-box live" id="voiceLohrasp" role="group" data-i18n-aria="voiceAria" aria-label="خوانش صوتی">
+            <button type="button" class="voice-play" id="voicePlay20" aria-label="پخش خوانش سرگذشت لهراسپ و گشتاسپ با صدای الناز" aria-pressed="false">
+              <svg class="ic-play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+              <svg class="ic-pause" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+            </button>
+            <button type="button" class="voice-stop" id="voiceStop20" aria-label="توقف خوانش"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></button>
             <div class="voice-meta">
               <b data-i18n="voiceTitle">با صدای خودم بشنو</b>
-              <span data-i18n="voiceText">این بخش را با صدای خودم می‌خوانم و ضبطش را همین‌جا می‌گذارم تا با صدای من گوش بدهی.</span>
+              <span data-i18n="voiceTextLive">این بخش را با صدای خودم خوانده‌ام؛ دکمه‌ی پخش را بزن و با صدای من گوش بده.</span>
+              <span data-i18n="voiceNarrator">خواننده: الناز (مهرناز) مقدم</span>
               <span class="voice-wave" aria-hidden="true"><i style="height:8px"></i><i style="height:14px"></i><i style="height:20px"></i><i style="height:12px"></i><i style="height:18px"></i><i style="height:9px"></i><i style="height:16px"></i><i style="height:22px"></i><i style="height:11px"></i><i style="height:17px"></i><i style="height:7px"></i><i style="height:15px"></i><i style="height:21px"></i><i style="height:10px"></i><i style="height:19px"></i><i style="height:13px"></i><i style="height:8px"></i><i style="height:16px"></i><i style="height:20px"></i><i style="height:12px"></i><i style="height:9px"></i><i style="height:15px"></i></span>
+              <span class="voice-progress" id="voiceProg20" aria-hidden="true"><i id="voiceFill20"></i></span>
+              <span class="voice-time" id="voiceTime20" dir="ltr">0:00 / 5:44</span>
             </div>
-            <span class="voice-badge" data-i18n="voiceSoon">به‌زودی</span>
+            <span class="voice-badge voice-badge-live" data-i18n="voiceDur20">۵:۴۴</span>
+            <audio id="voiceAudio20" src="assets/voice-shahnameh-14.m4a" preload="metadata"></audio>
           </div>
           <figure class="card-fig story-fig living-fig" data-motion="pan"><span class="living-frame"><img draggable="false" src="assets/shahnameh-lohrasp.webp" data-i18n-alt="s14ImgAlt" alt="نگاره‌ی مینیاتور ایرانی از کیخسرو که در بارگاه، تاج دل‌افروز را از سر برگرفته و به لهراسپ می‌سپارد و پهلوانان ایران گرد تخت عاج ایستاده‌اند، از سرگذشت چهاردهم شاهنامه" loading="lazy" /><span class="living-glow" aria-hidden="true"></span><span class="living-badge" data-i18n="livingBadge">نگاره‌ی زنده · در حرکت</span></span><figcaption data-i18n="s14ImgCap">لهراسپ — کیخسرو تاج ایران را به لهراسپ می‌سپارد.</figcaption></figure>
           <p data-i18n="s14P1">کیخسرو پس از سال‌ها جنگ، سرانجام افراسیاب را شکست داد و کین پدرش سیاوش را از او بستاند؛ کار بزرگ زندگی‌اش به پایان رسیده بود. اما هرچه روزگار می‌گذشت، شاه جوان از تاج و تخت دل‌زده‌تر می‌شد. شب‌ها به نیایش می‌نشست و از یزدان می‌خواست او را از این جهان بگذراند، پیش از آن‌که غرور و آز، چون جمشید و ضحاک، بر جانش چیره شود. در خواب، سروش، پیک ایزدی، بر او پدیدار شد و بشارت داد که خواستش پذیرفته است و به زودی از این سرای سپنجی خواهد گذشت. کیخسرو بارگاه را بست و یک هفته به نیایش نشست؛ سپس پهلوانان را فراخواند، گنج‌ها را بخشید، به هر یک از نامداران نشانی و سرزمینی سپرد و با همه پدرود کرد.</p>
@@ -6604,6 +6610,7 @@
           newBadge: "New",
           vidPlay: "Play the video",
           voiceTextLive: "I've read this section aloud in my own voice — press play and listen to it read by me.",
+          voiceNarrator: "Narrated by Elnaz (Mehrnaz) Moghadam",
           voiceDur1: "2:12",
           voiceDur2: "1:55",
           voiceDur3: "0:58",
@@ -6623,6 +6630,7 @@
           voiceDur17: "4:24",
           voiceDur18: "5:26",
           voiceDur19: "4:32",
+          voiceDur20: "5:44",
           livingBadge: "Living painting · in motion",
           livingTitle: "The paintings are no longer still — they live and move",
           livingText: "The camera slowly drifts and draws closer, light slides across the scene, and where there is fire the flame flickers and sparks rise — like a living miniature. If your eyes tire, pause the motion with the button here.",
@@ -8915,6 +8923,7 @@
           newBadge: "Nouveau",
           vidPlay: "Lire la vidéo",
           voiceTextLive: "J'ai lu cette section à voix haute avec ma propre voix — appuyez sur le bouton de lecture et écoutez-la lue par moi.",
+          voiceNarrator: "Lu par Elnaz (Mehrnaz) Moghadam",
           voiceDur1: "2:12",
           voiceDur2: "1:55",
           voiceDur3: "0:58",
@@ -8934,6 +8943,7 @@
           voiceDur17: "4:24",
           voiceDur18: "5:26",
           voiceDur19: "4:32",
+          voiceDur20: "5:44",
           livingBadge: "Miniature vivante · en mouvement",
           livingTitle: "Les miniatures ne sont plus fixes — elles vivent et bougent",
           livingText: "La caméra glisse lentement et se rapproche, la lumière traverse la scène, et là où il y a du feu, la flamme vacille et des étincelles s'élèvent — comme une miniature vivante. Si vos yeux se fatiguent, mettez le mouvement en pause avec le bouton ici.",
@@ -12471,6 +12481,17 @@
             fa: { play: "پخش خوانش سرگذشت کیخسرو با صدای الناز", pause: "ایست خوانش سرگذشت کیخسرو", stop: "توقف خوانش" },
             en: { play: "Play Elnaz's narration of the tale of Kay Khosrow", pause: "Pause the narration of the tale of Kay Khosrow", stop: "Stop the narration" },
             fr: { play: "Écouter la narration du conte de Kay Khosrow par Elnaz", pause: "Mettre en pause la narration du conte de Kay Khosrow", stop: "Arrêter la narration" }
+          }
+        });
+        /* Account Fourteen (Lohrasp and Goshtasp) */
+        initVoice({
+          box: "voiceLohrasp", btn: "voicePlay20", stop: "voiceStop20", audio: "voiceAudio20",
+          prog: "voiceProg20", fill: "voiceFill20", time: "voiceTime20",
+          fallbackDur: 344,
+          labels: {
+            fa: { play: "پخش خوانش سرگذشت لهراسپ و گشتاسپ با صدای الناز", pause: "ایست خوانش سرگذشت لهراسپ و گشتاسپ", stop: "توقف خوانش" },
+            en: { play: "Play Elnaz's narration of the tale of Lohrasp and Goshtasp", pause: "Pause the narration of the tale of Lohrasp and Goshtasp", stop: "Stop the narration" },
+            fr: { play: "Écouter la narration du conte de Lohrasp et Goshtasp par Elnaz", pause: "Mettre en pause la narration du conte de Lohrasp et Goshtasp", stop: "Arrêter la narration" }
           }
         });
         /* Night One (Shahrazad and Shahriar) */
