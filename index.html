@@ -5782,17 +5782,23 @@
           <span class="new-badge" data-new-key="shahnameh:s18Title" data-i18n="newBadge">تازه</span>
           <span class="tag" data-i18n="s18Tag">سرگذشت هجدهم · به‌ترتیب شاهنامه</span>
           <h3 data-i18n="s18Title">داراب و دارا و اسکندر</h3>
-          <!-- Voice narration: Elnaz's own recording of Account Eighteen (Darab, Dara and Alexander) goes here (assets/voice-shahnameh-18.*) once she sends it. -->
-          <div class="voice-box" role="group" data-i18n-aria="voiceAria" aria-label="خوانش صوتی">
-            <span class="voice-play" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
-            </span>
+          <!-- Voice narration: Elnaz's own recording of Account Eighteen (Darab, Dara and Alexander) — recorded by her, added 2026-12-01. -->
+          <div class="voice-box live" id="voiceDarab" role="group" data-i18n-aria="voiceAria" aria-label="خوانش صوتی">
+            <button type="button" class="voice-play" id="voicePlay24" aria-label="پخش خوانش سرگذشت داراب و دارا و اسکندر با صدای الناز" aria-pressed="false">
+              <svg class="ic-play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+              <svg class="ic-pause" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+            </button>
+            <button type="button" class="voice-stop" id="voiceStop24" aria-label="توقف خوانش"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></button>
             <div class="voice-meta">
               <b data-i18n="voiceTitle">با صدای خودم بشنو</b>
-              <span data-i18n="voiceText">این بخش را با صدای خودم می‌خوانم و ضبطش را همین‌جا می‌گذارم تا با صدای من گوش بدهی.</span>
+              <span data-i18n="voiceTextLive">این بخش را با صدای خودم خوانده‌ام؛ دکمه‌ی پخش را بزن و با صدای من گوش بده.</span>
+              <span data-i18n="voiceNarrator">خواننده: الناز (مهرناز) مقدم</span>
               <span class="voice-wave" aria-hidden="true"><i style="height:8px"></i><i style="height:14px"></i><i style="height:20px"></i><i style="height:12px"></i><i style="height:18px"></i><i style="height:9px"></i><i style="height:16px"></i><i style="height:22px"></i><i style="height:11px"></i><i style="height:17px"></i><i style="height:7px"></i><i style="height:15px"></i><i style="height:21px"></i><i style="height:10px"></i><i style="height:19px"></i><i style="height:13px"></i><i style="height:8px"></i><i style="height:16px"></i><i style="height:20px"></i><i style="height:12px"></i><i style="height:9px"></i><i style="height:15px"></i></span>
+              <span class="voice-progress" id="voiceProg24" aria-hidden="true"><i id="voiceFill24"></i></span>
+              <span class="voice-time" id="voiceTime24" dir="ltr">0:00 / 4:18</span>
             </div>
-            <span class="voice-badge" data-i18n="voiceSoon">به‌زودی</span>
+            <span class="voice-badge voice-badge-live" data-i18n="voiceDur24">۴:۱۸</span>
+            <audio id="voiceAudio24" src="assets/voice-shahnameh-18.m4a" preload="metadata"></audio>
           </div>
           <figure class="card-fig story-fig living-fig" data-motion="pan"><span class="living-frame"><img draggable="false" src="assets/shahnameh-darab.webp" data-i18n-alt="s18ImgAlt" alt="نگاره‌ی اسکندر، جهان‌گشای روم، که به ایران آمد و با دارا، واپسین شاه کیانی، روبه‌رو شد، از سرگذشت هجدهم شاهنامه" loading="lazy" /><span class="living-glow" aria-hidden="true"></span><span class="living-badge" data-i18n="livingBadge">نگاره‌ی زنده · در حرکت</span></span><figcaption data-i18n="s18ImgCap">داراب و دارا و اسکندر — واپسین شاهان کیانی و آمدن جهان‌گشای روم.</figcaption></figure>
           <p data-i18n="s18P1">داراب در خانه‌ی مرد گازر بزرگ شد، اما خوی و خصلتش از روز نخست با فرزندان گازران نمی‌خواند: بخشنده و آزاده بود، به اسب و سواری دل بسته بود و در بازی و کشتی بر همه‌ی هم‌سالان چیره می‌شد. گازر و همسرش سرانجام راز را با او گفتند و صندوق و گوهرها را نشانش دادند. داراب نزد همای رفت و ملکه، چون نشان‌های فرزند خویش را در او دید و سخن گازر را شنید، او را در آغوش کشید و آشکارا به همگان گفت که این جوان، پسر او و وارث تخت ایران است. همای تاج را به داراب سپرد و خود به نیایش و پرستش نشست.</p>
@@ -5805,17 +5811,23 @@
           <span class="new-badge" data-new-key="shahnameh:s19Title" data-i18n="newBadge">تازه</span>
           <span class="tag" data-i18n="s19Tag">سرگذشت نوزدهم · به‌ترتیب شاهنامه</span>
           <h3 data-i18n="s19Title">اشکانیان</h3>
-          <!-- Voice narration: Elnaz's own recording of Account Nineteen (The Parthians) goes here (assets/voice-shahnameh-19.*) once she sends it. -->
-          <div class="voice-box" role="group" data-i18n-aria="voiceAria" aria-label="خوانش صوتی">
-            <span class="voice-play" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
-            </span>
+          <!-- Voice narration: Elnaz's own recording of Account Nineteen (The Parthians) — recorded by her, added 2026-12-01. -->
+          <div class="voice-box live" id="voiceAshkanian" role="group" data-i18n-aria="voiceAria" aria-label="خوانش صوتی">
+            <button type="button" class="voice-play" id="voicePlay25" aria-label="پخش خوانش سرگذشت اشکانیان با صدای الناز" aria-pressed="false">
+              <svg class="ic-play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+              <svg class="ic-pause" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+            </button>
+            <button type="button" class="voice-stop" id="voiceStop25" aria-label="توقف خوانش"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></button>
             <div class="voice-meta">
               <b data-i18n="voiceTitle">با صدای خودم بشنو</b>
-              <span data-i18n="voiceText">این بخش را با صدای خودم می‌خوانم و ضبطش را همین‌جا می‌گذارم تا با صدای من گوش بدهی.</span>
+              <span data-i18n="voiceTextLive">این بخش را با صدای خودم خوانده‌ام؛ دکمه‌ی پخش را بزن و با صدای من گوش بده.</span>
+              <span data-i18n="voiceNarrator">خواننده: الناز (مهرناز) مقدم</span>
               <span class="voice-wave" aria-hidden="true"><i style="height:8px"></i><i style="height:14px"></i><i style="height:20px"></i><i style="height:12px"></i><i style="height:18px"></i><i style="height:9px"></i><i style="height:16px"></i><i style="height:22px"></i><i style="height:11px"></i><i style="height:17px"></i><i style="height:7px"></i><i style="height:15px"></i><i style="height:21px"></i><i style="height:10px"></i><i style="height:19px"></i><i style="height:13px"></i><i style="height:8px"></i><i style="height:16px"></i><i style="height:20px"></i><i style="height:12px"></i><i style="height:9px"></i><i style="height:15px"></i></span>
+              <span class="voice-progress" id="voiceProg25" aria-hidden="true"><i id="voiceFill25"></i></span>
+              <span class="voice-time" id="voiceTime25" dir="ltr">0:00 / 3:35</span>
             </div>
-            <span class="voice-badge" data-i18n="voiceSoon">به‌زودی</span>
+            <span class="voice-badge voice-badge-live" data-i18n="voiceDur25">۳:۳۵</span>
+            <audio id="voiceAudio25" src="assets/voice-shahnameh-19.m4a" preload="metadata"></audio>
           </div>
           <figure class="card-fig story-fig living-fig" data-motion="pan"><span class="living-frame"><img draggable="false" src="assets/shahnameh-ashkanian.webp" data-i18n-alt="s19ImgAlt" alt="نگاره‌ی شهریاران خرد ایران پس از اسکندر، از روزگار اشکانیان، از سرگذشت نوزدهم شاهنامه" loading="lazy" /><span class="living-glow" aria-hidden="true"></span><span class="living-badge" data-i18n="livingBadge">نگاره‌ی زنده · در حرکت</span></span><figcaption data-i18n="s19ImgCap">اشکانیان — روزگار شهریاران خرد و شاهانی که شاهنامه به‌تندی از آنان می‌گذرد.</figcaption></figure>
           <p data-i18n="s19P1">پس از مرگ اسکندر، پادشاهی او میان سردارانش بخش شد و ایران به دست شهریاران خرد افتاد: هر گوشه‌ای شاهی و هر شهری فرمانروایی. این روزگار را روزگار اشکانیان می‌خوانند و نزدیک پنج سده به درازا کشید. اما خواننده‌ی شاهنامه درمی‌یابد که فردوسی در این بخش به‌تندی می‌گذرد؛ او خود آشکارا می‌گوید که از این شاهان، جز نام‌هایی چند و سرگذشتی کوتاه، چیزی به دستش نرسیده است. از همین رو، این سرگذشت ما نیز کوتاه است — چنان که خود شاهنامه خواسته است.</p>
@@ -7458,6 +7470,8 @@
           voiceDur21: "5:48",
           voiceDur22: "3:53",
           voiceDur23: "3:59",
+          voiceDur24: "4:18",
+          voiceDur25: "3:35",
           livingBadge: "Living painting · in motion",
           livingTitle: "The paintings are no longer still — they live and move",
           livingText: "The camera slowly drifts and draws closer, light slides across the scene, and where there is fire the flame flickers and sparks rise — like a living miniature. If your eyes tire, pause the motion with the button here.",
@@ -10241,6 +10255,8 @@
           voiceDur21: "5:48",
           voiceDur22: "3:53",
           voiceDur23: "3:59",
+          voiceDur24: "4:18",
+          voiceDur25: "3:35",
           livingBadge: "Miniature vivante · en mouvement",
           livingTitle: "Les miniatures ne sont plus fixes — elles vivent et bougent",
           livingText: "La caméra glisse lentement et se rapproche, la lumière traverse la scène, et là où il y a du feu, la flamme vacille et des étincelles s'élèvent — comme une miniature vivante. Si vos yeux se fatiguent, mettez le mouvement en pause avec le bouton ici.",
@@ -14289,6 +14305,28 @@
             fa: { play: "پخش خوانش سرگذشت بهمن و همای با صدای الناز", pause: "ایست خوانش سرگذشت بهمن و همای", stop: "توقف خوانش" },
             en: { play: "Play Elnaz's narration of the tale of Bahman and Homay", pause: "Pause the narration of the tale of Bahman and Homay", stop: "Stop the narration" },
             fr: { play: "Écouter la narration du conte de Bahman et Homay par Elnaz", pause: "Mettre en pause la narration du conte de Bahman et Homay", stop: "Arrêter la narration" }
+          }
+        });
+        /* Account Eighteen (Darab, Dara and Alexander) */
+        initVoice({
+          box: "voiceDarab", btn: "voicePlay24", stop: "voiceStop24", audio: "voiceAudio24",
+          prog: "voiceProg24", fill: "voiceFill24", time: "voiceTime24",
+          fallbackDur: 258,
+          labels: {
+            fa: { play: "پخش خوانش سرگذشت داراب و دارا و اسکندر با صدای الناز", pause: "ایست خوانش سرگذشت داراب و دارا و اسکندر", stop: "توقف خوانش" },
+            en: { play: "Play Elnaz's narration of the tale of Darab, Dara and Alexander", pause: "Pause the narration of the tale of Darab, Dara and Alexander", stop: "Stop the narration" },
+            fr: { play: "Écouter la narration du conte de Darab, Dara et Alexandre par Elnaz", pause: "Mettre en pause la narration du conte de Darab, Dara et Alexandre", stop: "Arrêter la narration" }
+          }
+        });
+        /* Account Nineteen (The Parthians) */
+        initVoice({
+          box: "voiceAshkanian", btn: "voicePlay25", stop: "voiceStop25", audio: "voiceAudio25",
+          prog: "voiceProg25", fill: "voiceFill25", time: "voiceTime25",
+          fallbackDur: 215,
+          labels: {
+            fa: { play: "پخش خوانش سرگذشت اشکانیان با صدای الناز", pause: "ایست خوانش سرگذشت اشکانیان", stop: "توقف خوانش" },
+            en: { play: "Play Elnaz's narration of the tale of the Parthians", pause: "Pause the narration of the tale of the Parthians", stop: "Stop the narration" },
+            fr: { play: "Écouter la narration du conte des Parthes par Elnaz", pause: "Mettre en pause la narration du conte des Parthes", stop: "Arrêter la narration" }
           }
         });
         /* Night One (Shahrazad and Shahriar) */
