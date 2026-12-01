@@ -560,6 +560,7 @@
       main > [data-view="peoples-customs"],
       main > [data-view="carpets"],
       main > [data-view="architecture"],
+      main > [data-view="govahgiri"],
       main > [data-view="inventions"],
       main > [data-view="creatures"],
       main > [data-view="heroes"],
@@ -621,6 +622,31 @@
         font-size: .76rem; font-weight: 800; margin-inline-end: .35rem;
       }
       .heritage-note { color: var(--ink-soft); font-size: .88rem; margin: 1rem 0 0; }
+
+      /* ---------- Govahgiri: the mobed's text in a double gold frame ---------- */
+      .gov-sub { color: var(--gold); font-weight: 800; }
+      .gov-fig { margin: 0 0 1.4rem; max-width: 54rem; }
+      .gov-fig img { aspect-ratio: 3 / 2; }
+      .gov-frame {
+        background: var(--surface); border: 1.5px solid var(--gold-bright); border-radius: 18px;
+        box-shadow: inset 0 0 0 1px var(--surface), inset 0 0 0 2.5px var(--gold);
+        padding: 1.6rem 1.7rem; margin: 0 0 1.6rem; max-width: 54rem;
+      }
+      .gov-frame p { margin: 0 0 1rem; font-size: 1rem; line-height: 2.1; }
+      .gov-frame p:last-child { margin-bottom: 0; }
+      .gov-frame .gov-open { color: var(--ink-soft); font-weight: 700; }
+      .gov-frame blockquote { margin: 0 0 1rem; font-weight: 800; font-size: 1.05rem; line-height: 2.15; }
+      .gov-frame .gov-note-line { color: var(--ink-soft); font-size: .9rem; }
+      .gov-frame .gov-prayer-label { color: var(--gold); font-weight: 800; margin-bottom: .4rem; }
+      .gov-h3 { font-size: 1.25rem; font-weight: 900; line-height: 1.6; margin: 1.8rem 0 .8rem; }
+      .gov-list { margin: 0 0 .4rem; padding-inline-start: 1.3rem; max-width: 46rem; }
+      .gov-list li { margin-bottom: .55rem; line-height: 2; color: var(--ink-soft); }
+      .gov-note {
+        border: 1px solid var(--gold-bright); border-radius: 16px; background: var(--surface);
+        padding: 1.3rem 1.5rem; margin: 1.8rem 0 0; max-width: 54rem;
+      }
+      .gov-note h3 { margin: 0 0 .5rem; font-size: 1.12rem; font-weight: 900; color: var(--gold); }
+      .gov-note p { margin: 0; color: var(--ink-soft); font-size: .95rem; line-height: 2; }
 
       /* ---------- Full story (ordered series) ---------- */
       .full-story {
@@ -1561,6 +1587,7 @@
         <a href="#gathas" class="has-new" data-view-link="gathas"><span data-i18n="navGathas">گات‌ها</span><span class="new-badge inline attn" data-new-for="gathas" data-i18n="newBadge">تازه</span></a>
         <a href="#shahnameh" data-view-link="shahnameh" data-i18n="navShahnameh">شاهنامه</a>
         <a href="#shahnameh-history" class="has-new" data-view-link="books"><svg class="nav-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h12a2 2 0 0 0 2-2v-2H10v2a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v3h4"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/></svg><span data-i18n="navShahnamehHistory">تاریخ شاهنامه</span><span class="new-badge inline attn" data-new-for="books" data-i18n="newBadge">تازه</span></a>
+        <a href="#govahgiri" class="has-new" data-view-link="govahgiri"><span data-i18n="navGovahgiri">گواه‌گیری</span><span class="new-badge inline attn" data-new-for="govahgiri" data-i18n="newBadge">تازه</span></a>
         <a href="#schools-subscription" class="has-new" data-view-link="schools"><svg class="nav-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span data-i18n="navSchools">برای مدرسه‌ها</span><span class="new-badge inline attn" data-new-for="schools" data-i18n="newBadge">تازه</span></a>
         <a href="#history" data-view-link="history" data-i18n="navHistory">ایران از ابتدا</a>
         <a href="#calendar" data-view-link="calendar" data-i18n="navCalendar">گاهشمار شاهنشاهی</a>
@@ -1915,6 +1942,92 @@
               <span class="book-open"><span data-i18n="bookOpen">گشودن کتاب</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg></span>
             </span>
           </a>
+        </div>
+      </section>
+
+      <section class="heritage" id="govahgiri" data-view="govahgiri" data-i18n-aria="govAria" aria-label="Govahgiri — the Zoroastrian wedding rite">
+        <div class="heritage-head">
+          <h2><span data-i18n="govTitle">گواه‌گیری</span> <span class="new-badge inline attn" data-new-key="govahgiri:main" data-i18n="newBadge">تازه</span></h2>
+          <p class="gov-sub" data-i18n="govSub">آیین پیوند زناشویی در دین زرتشتی</p>
+          <p data-i18n="govIntro">گواه‌گیری مهم‌ترین و رسمی‌ترین بخش پیوند زناشویی در دین زرتشتی است. در این آیین، موبد در پیشگاه اهورامزدا و به گواهی نیکانِ باشنده در جشن، از عروس و داماد می‌پرسد که آیا یکدیگر را به همسری می‌پذیرند؛ و پیوند آنان با پاسخ «بله» و نیایش موبد استوار می‌شود. عروس و داماد بر سفره‌ای سبز می‌نشینند و رنگ سبز — نشان امرداد، جاودانگی و سرسبزی زندگی — در سراسر این آیین دیده می‌شود.</p>
+        </div>
+        <figure class="section-fig gov-fig">
+          <img draggable="false" src="assets/govahgiri-ceremony.webp" data-i18n-alt="govCeremonyAlt" alt="نگاره‌ی مینیاتوری آیین گواه‌گیری: موبد در حال خواندن اوستا، عروس با تور سبز، داماد با کلاه سبز، بر سفره‌ی سبز گواه" loading="lazy" />
+          <figcaption data-i18n="govCeremonyCap">نگاره‌ی مینیاتوری آیین گواه‌گیری — موبد در حال خواندن اوستا، عروس با تور سبز و داماد با کلاه سبز، بر سفره‌ی سبز گواه</figcaption>
+        </figure>
+        <h3 class="gov-h3" data-i18n="govTextTitle">متن اصلی موبد</h3>
+        <div class="gov-frame">
+          <p class="gov-open" data-i18n="govTextOpen">آغاز: «اورمزد بخشاینده، بخشایشگر مهربان» — سپس موبد می‌خواند:</p>
+          <blockquote data-i18n="govTextMain">«در خجسته آیین زناشویی که به روش دین وَه مازدیسنی، در گاه فرخ‌سال و فرخ‌روز از ماه مازدیسنی در اینجا برپاست، به خشنودی دادار اهورامزدای رایومند و خردمند، به یاری امشاسپندان پیروزگر، به شادی و فرحی اشوزرتشت اسپنتمان، به همراهی مهر و سروش و رشن راست و به گواهی نیکان باشنده در این جشن باشکوه، من که موبد … هستم، از شما بهدین، دخت بهدینان، می‌پرسم: بهدین، پور بهدینان، را به داد و آیین دین وَه مازدیسنی، به هم‌تنی و هم‌روانی، به همسری خود می‌پذیرید؟»</blockquote>
+          <p class="gov-note-line" data-i18n="govTextNote">(در آیین، نام عروس و داماد و پدران آنان برده می‌شود.)</p>
+          <p data-i18n="govTextAsk">این پرسش سه بار از عروس پرسیده می‌شود و پس از «بله»ی او، موبد می‌گوید: «خجسته و پیروز باد.» سپس همین پرسش از داماد پرسیده می‌شود و با پذیرش او، بار دیگر: «خجسته و پیروز باد.»</p>
+          <p class="gov-prayer-label" data-i18n="govTextPrayerLabel">نیایش پایانی موبد:</p>
+          <blockquote data-i18n="govTextPrayer">«به خجستگی و فرخندگی، من و هماوهان باشنده در این جشن از اهورامزدای دانا و توانا آرزومندیم که به این پیوند زناشویی پویایی، پایندگی، مهر و شادکامی، همراه با افزونی فرزندان نامور و خواست فراوان شادی‌آور، دیرزیوشنی و سرانجام نیک ارزانی بدارد.»</blockquote>
+        </div>
+        <h3 class="gov-h3" data-i18n="govAttireTitle">پوشش عروس و داماد</h3>
+        <ul class="gov-list">
+          <li data-i18n="govAttire1">عروس بیشتر لباس سبز می‌پوشد، مکنای (مقنعه‌ی) سبز بر سر دارد و تور سبز صورتش را می‌پوشاند.</li>
+          <li data-i18n="govAttire2">داماد کلاه سبز دامادی بر سر دارد و دستمال سبز ابریشمی بر شانه‌ی راستش آویزان است و کشتی بر آن نهاده می‌شود.</li>
+          <li data-i18n="govAttire3">سبز در این آیین نشان امرداد است: جاودانگی، سرسبزی و بالندگی زندگی مشترک.</li>
+        </ul>
+        <h3 class="gov-h3" data-i18n="govSofrehTitle">سفره‌ی گواه‌گیری</h3>
+        <figure class="section-fig gov-fig">
+          <img draggable="false" src="assets/govahgiri-sofreh.webp" data-i18n-alt="govSofrehAlt" alt="نگاره‌ی مینیاتوری سفره‌ی گواه‌گیری: سفره‌ی سبز با آینه و شمع و انار و قند سبز و کتاب اوستا و لورک" loading="lazy" />
+          <figcaption data-i18n="govSofrehCap">نگاره‌ی مینیاتوری سفره‌ی گواه‌گیری — سفره‌ی سبز با آینه و شمع، انار، قند سبز، کتاب اوستا و لورک</figcaption>
+        </figure>
+        <div class="story-grid">
+          <article class="story-card">
+            <h3 data-i18n="govS1Name">سفره‌ی سبز</h3>
+            <p data-i18n="govS1Text">نشان سرسبزی و زندگی</p>
+          </article>
+          <article class="story-card">
+            <h3 data-i18n="govS2Name">کتاب اوستا و کشتی بازنشده</h3>
+            <p data-i18n="govS2Text">نشان باور و پایبندی به دین</p>
+          </article>
+          <article class="story-card">
+            <h3 data-i18n="govS3Name">نگاره‌ی اشو زرتشت</h3>
+            <p data-i18n="govS3Text">به یاد پیام‌آور راستی</p>
+          </article>
+          <article class="story-card">
+            <h3 data-i18n="govS4Name">شمع یا چراغ روشن</h3>
+            <p data-i18n="govS4Text">نشان فروغ و روشنایی دل و جان</p>
+          </article>
+          <article class="story-card">
+            <h3 data-i18n="govS5Name">آینه و گلاب</h3>
+            <p data-i18n="govS5Text">آینه نشان روشنایی و راستی</p>
+          </article>
+          <article class="story-card">
+            <h3 data-i18n="govS6Name">قند سبز</h3>
+            <p data-i18n="govS6Text">نشان شیرین‌کامی و سبزبختی؛ پس از آیین به موبد پیشکش می‌شود</p>
+          </article>
+          <article class="story-card">
+            <h3 data-i18n="govS7Name">انار شیرین</h3>
+            <p data-i18n="govS7Text">نشان سود بی‌کران و فرزندان نیکو</p>
+          </article>
+          <article class="story-card">
+            <h3 data-i18n="govS8Name">تخم‌مرغ</h3>
+            <p data-i18n="govS8Text">نشان باروری</p>
+          </article>
+          <article class="story-card">
+            <h3 data-i18n="govS9Name">قیچی</h3>
+            <p data-i18n="govS9Text">دو تیغه‌اش نشان عروس و داماد است که با همدلی کارها را پیش می‌برند</p>
+          </article>
+          <article class="story-card">
+            <h3 data-i18n="govS10Name">نخ و سوزن سبز</h3>
+            <p data-i18n="govS10Text">نشان پیوند همیشگی عشق و مهربانی</p>
+          </article>
+          <article class="story-card">
+            <h3 data-i18n="govS11Name">آویشن خشک با برنج و سنجد</h3>
+            <p data-i18n="govS11Text">برای آرزوی تندرستی</p>
+          </article>
+          <article class="story-card">
+            <h3 data-i18n="govS12Name">لورک (هفت گونه آجیل شیرین) با نقل و شیرینی</h3>
+            <p data-i18n="govS12Text">نشان شیرین‌کامی زندگی مشترک</p>
+          </article>
+        </div>
+        <div class="gov-note">
+          <h3 data-i18n="govNoteTitle">یک نکته‌ی مهم</h3>
+          <p data-i18n="govNoteText">آنچه امروز به نام «عقد آریایی» خوانده می‌شود، متن کهن زرتشتی نیست؛ نثری منظوم از فریدون مشیری است که در سال ۱۳۷۴ در کتاب «همنوایی با باران» منتشر شد. متن راستین گواه‌گیری همان است که در این صفحه خواندید: پیمانی در پیشگاه اهورامزدا و گواهان.</p>
         </div>
       </section>
 
@@ -8357,6 +8470,7 @@
           navPeoplesCustoms: "Ancient customs of Iran's peoples",
           navCarpets: "Carpets of Iran",
           navArchitecture: "The Distinctive Architecture of Iran",
+          navGovahgiri: "Govahgiri — the Zoroastrian Wedding",
           navInventions: "Inventions of Ancient Iran",
           navCreatures: "Mythical Creatures",
           navHeroes: "Heroes & Warriors",
@@ -9589,6 +9703,52 @@
           arch36Text: "Tehran's Milad Tower is among the tallest towers in the world; and beside it, Iran's architects today still draw inspiration from the iwan, the courtyard and the windcatcher in new buildings.",
           arch36Firsts: "Milad Tower opened in 2008; at 435 m it is Iran's tallest tower.",
           arch36Photo: "The Milad Tower, Tehran, at night",
+          govAria: "Govahgiri — the Zoroastrian wedding rite",
+          govTitle: "Govahgiri",
+          govSub: "The wedding rite of the Zoroastrian faith",
+          govIntro: "Govahgiri is the most important and most formal part of a wedding in the Zoroastrian faith. In this rite, before Ahura Mazda and with the righteous people present at the celebration as witnesses, the mobed asks the bride and the groom whether they accept one another as husband and wife; and their bond is sealed by their “yes” and by the mobed's prayer. The bride and groom sit at a green sofreh, and the colour green — the sign of Amordad, of immortality and of life's greenness — is seen throughout this rite.",
+          govCeremonyAlt: "Miniature painting of the Govahgiri rite: the mobed reading the Avesta, the bride with a green veil, the groom with a green cap, at the green wedding sofreh",
+          govCeremonyCap: "A miniature of the Govahgiri rite — the mobed reading the Avesta, the bride in her green veil and the groom in his green cap, seated at the green sofreh",
+          govTextTitle: "The mobed's own words",
+          govTextOpen: "It begins: “Ohrmazd, the bountiful, the forgiving, the merciful” — then the mobed recites:",
+          govTextMain: "“In the blessed wedding rite, held here in the manner of the good Mazdayasni religion, in the auspicious hour of the auspicious day of the auspicious month of the Mazdayasni year, for the pleasure of the Creator Ahura Mazda, the radiant and wise, with the help of the victorious Amesha Spentas, in the joy and gladness of Asho Zoroaster Spitaman, accompanied by Mehr, Srosh and righteous Rashn, and witnessed by the righteous ones present at this glorious celebration, I, the mobed …, ask you, O Behdin, daughter of Behdins: do you accept Behdin, son of Behdins, in accordance with the law and rite of the good Mazdayasni religion, in oneness of body and oneness of soul, as your husband?”",
+          govTextNote: "(In the rite, the names of the bride and groom and of their fathers are spoken.)",
+          govTextAsk: "This question is asked of the bride three times, and after her “yes” the mobed says: “May it be blessed and victorious.” The same question is then asked of the groom, and with his acceptance, once more: “May it be blessed and victorious.”",
+          govTextPrayerLabel: "The mobed's closing prayer:",
+          govTextPrayer: "“With blessing and auspiciousness, I and all those present at this celebration ask of Ahura Mazda, the wise and mighty, that He grant this marriage vitality, endurance, love and joy, together with an increase of renowned children and abundant joy-bringing fortune, a long life and a good end.”",
+          govAttireTitle: "What the bride and groom wear",
+          govAttire1: "The bride mostly wears green; she has a green maknā (headscarf) on her head, and a green veil covers her face.",
+          govAttire2: "The groom wears the green groom's cap, and a green silk scarf hangs over his right shoulder, on which the kusti is placed.",
+          govAttire3: "Green in this rite is the sign of Amordad: immortality, greenness and the flourishing of the life the couple will share.",
+          govSofrehTitle: "The Govahgiri sofreh",
+          govSofrehAlt: "Miniature painting of the Govahgiri sofreh: a green cloth with a mirror, candles, pomegranate, green sugar cones, the Avesta and lorak",
+          govSofrehCap: "A miniature of the Govahgiri sofreh — the green cloth with mirror and candles, pomegranate, green sugar, the Avesta and lorak",
+          govS1Name: "The green cloth",
+          govS1Text: "The sign of greenness and life",
+          govS2Name: "The Avesta and an unopened kusti",
+          govS2Text: "The sign of faith and devotion to the religion",
+          govS3Name: "The image of Asho Zoroaster",
+          govS3Text: "In memory of the prophet of righteousness",
+          govS4Name: "A lit candle or lamp",
+          govS4Text: "The sign of radiance and the brightness of heart and soul",
+          govS5Name: "Mirror and rosewater",
+          govS5Text: "The mirror is the sign of light and truth",
+          govS6Name: "Green sugar",
+          govS6Text: "The sign of sweet fortune and green luck; after the rite it is presented to the mobed",
+          govS7Name: "Sweet pomegranate",
+          govS7Text: "The sign of boundless benefit and good children",
+          govS8Name: "Egg",
+          govS8Text: "The sign of fertility",
+          govS9Name: "Scissors",
+          govS9Text: "Its two blades are the bride and groom, who carry their work forward together in harmony",
+          govS10Name: "Green thread and needle",
+          govS10Text: "The sign of the everlasting bond of love and kindness",
+          govS11Name: "Dried thyme with rice and senjed (oleaster)",
+          govS11Text: "For the wish of good health",
+          govS12Name: "Lorak (seven kinds of sweet nuts) with noghl and sweets",
+          govS12Text: "The sign of the sweetness of the life the couple will share",
+          govNoteTitle: "One important point",
+          govNoteText: "What is recited today under the name “Aryan wedding” (Aghd-e Ariayi) is not an ancient Zoroastrian text; it is versified prose by Fereydoun Moshiri, published in 1374 (1995) in his book “Hamnavāyi bā Bārān” (In Harmony with the Rain). The true Govahgiri text is the one you read on this page: a covenant made before Ahura Mazda and witnesses.",
           cp1Tag: "The world's oldest carpet · about 2,500 years ago",
           cp1Name: "The Pazyryk Carpet",
           cp1Alt: "Miniature painting of the ancient Pazyryk carpet with a red ground and rows of deer and horsemen along its border, in a frozen tomb in the mountains",
@@ -11093,6 +11253,7 @@
           navPeoplesCustoms: "Coutumes anciennes des peuples d'Iran",
           navCarpets: "Les tapis d'Iran",
           navArchitecture: "L'architecture propre à l'Iran",
+          navGovahgiri: "Govahgiri — le mariage zoroastrien",
           navInventions: "Inventions de l'Iran antique",
           navCreatures: "Créatures légendaires",
           navHeroes: "Héros et guerriers",
@@ -12325,6 +12486,52 @@
           arch36Text: "La tour Milad de Téhéran est parmi les plus hautes tours du monde ; et à côté d'elle, les architectes iraniens d'aujourd'hui s'inspirent encore de l'iwan, de la cour et du badgir dans les édifices nouveaux.",
           arch36Firsts: "la tour Milad ouvrit en 2008 ; avec 435 m, c'est la plus haute tour d'Iran.",
           arch36Photo: "La tour Milad, à Téhéran, la nuit",
+          govAria: "Govahgiri — le rite de mariage zoroastrien",
+          govTitle: "Govahgiri",
+          govSub: "Le rite du mariage dans la foi zoroastrienne",
+          govIntro: "Le Govahgiri est la partie la plus importante et la plus solennelle du mariage dans la foi zoroastrienne. Dans ce rite, devant Ahura Mazda et avec pour témoins les justes présents à la fête, le mobed demande à la mariée et au marié s'ils s'acceptent l'un l'autre pour époux ; et leur union est scellée par leur « oui » et par la prière du mobed. La mariée et le marié s'asseyent devant un sofreh vert, et la couleur verte — signe d'Amordad, de l'immortalité et de la verdure de la vie — se voit dans tout ce rite.",
+          govCeremonyAlt: "Peinture miniature du rite du Govahgiri : le mobed lisant l'Avesta, la mariée au voile vert, le marié au bonnet vert, devant le sofreh vert",
+          govCeremonyCap: "Miniature du rite du Govahgiri — le mobed lisant l'Avesta, la mariée sous son voile vert et le marié avec son bonnet vert, assis devant le sofreh vert",
+          govTextTitle: "Le texte même du mobed",
+          govTextOpen: "Il commence ainsi : « Ohrmazd, le généreux, le pardonnant, le miséricordieux » — puis le mobed récite :",
+          govTextMain: "« Dans ce rite béni du mariage, célébré ici selon la bonne religion mazdéenne, à l'heure fortunée du jour fortuné du mois mazdéen fortuné, pour la satisfaction du Créateur Ahura Mazda, rayonnant et sage, avec l'aide des Amesha Spentas victorieux, dans la joie et l'allégresse d'Asho Zoroastre Spitaman, accompagné de Mehr, de Srosh et du juste Rashn, et devant les justes présents à cette fête glorieuse pris à témoins, moi, le mobed …, je vous demande, ô Behdin, fille de Behdins : acceptez-vous Behdin, fils de Behdins, selon la loi et le rite de la bonne religion mazdéenne, dans l'unité du corps et l'unité de l'âme, pour époux ? »",
+          govTextNote: "(Dans le rite, les noms de la mariée et du marié et ceux de leurs pères sont prononcés.)",
+          govTextAsk: "Cette question est posée trois fois à la mariée et, après son « oui », le mobed dit : « Qu'il soit béni et victorieux. » La même question est ensuite posée au marié et, avec son acceptation, une fois encore : « Qu'il soit béni et victorieux. »",
+          govTextPrayerLabel: "La prière finale du mobed :",
+          govTextPrayer: "« Avec bénédiction et bon augure, moi et tous ceux qui sont présents à cette fête demandons à Ahura Mazda, le sage et le puissant, d'accorder à ce mariage la vitalité, la durée, l'amour et la joie, avec l'accroissement d'enfants renommés et une fortune abondante porteuse de joie, une longue vie et une fin heureuse. »",
+          govAttireTitle: "La tenue de la mariée et du marié",
+          govAttire1: "La mariée porte le plus souvent du vert ; elle a un maknā (foulard) vert sur la tête, et un voile vert couvre son visage.",
+          govAttire2: "Le marié porte le bonnet vert du marié, et un foulard de soie vert pend sur son épaule droite, sur lequel on pose le kusti.",
+          govAttire3: "Le vert, dans ce rite, est le signe d'Amordad : l'immortalité, la verdure et l'épanouissement de la vie commune.",
+          govSofrehTitle: "Le sofreh du Govahgiri",
+          govSofrehAlt: "Peinture miniature du sofreh du Govahgiri : nappe verte avec miroir, bougies, grenade, pains de sucre verts, l'Avesta et le lorak",
+          govSofrehCap: "Miniature du sofreh du Govahgiri — la nappe verte avec le miroir et les bougies, la grenade, le sucre vert, l'Avesta et le lorak",
+          govS1Name: "La nappe verte",
+          govS1Text: "Signe de verdure et de vie",
+          govS2Name: "L'Avesta et un kusti non ouvert",
+          govS2Text: "Signe de la foi et de la fidélité à la religion",
+          govS3Name: "L'image d'Asho Zoroastre",
+          govS3Text: "En mémoire du prophète de la vérité",
+          govS4Name: "Une bougie ou une lampe allumée",
+          govS4Text: "Signe de l'éclat et de la lumière du cœur et de l'âme",
+          govS5Name: "Miroir et eau de rose",
+          govS5Text: "Le miroir est le signe de la lumière et de la vérité",
+          govS6Name: "Le sucre vert",
+          govS6Text: "Signe de la douce fortune et du bonheur vert ; après le rite, il est offert au mobed",
+          govS7Name: "La grenade douce",
+          govS7Text: "Signe d'un bien sans limites et de bons enfants",
+          govS8Name: "L'œuf",
+          govS8Text: "Signe de la fécondité",
+          govS9Name: "Les ciseaux",
+          govS9Text: "Ses deux lames sont la mariée et le marié, qui font avancer les choses ensemble, en harmonie",
+          govS10Name: "Fil et aiguille verts",
+          govS10Text: "Signe du lien éternel de l'amour et de la bonté",
+          govS11Name: "Thym séché avec riz et senjed (jujube sauvage)",
+          govS11Text: "Pour souhaiter la santé",
+          govS12Name: "Le lorak (sept sortes de fruits secs sucrés) avec noghl et douceurs",
+          govS12Text: "Signe de la douceur de la vie commune",
+          govNoteTitle: "Un point important",
+          govNoteText: "Ce qui est récité aujourd'hui sous le nom de « mariage aryen » (Aghd-e Ariayi) n'est pas un texte zoroastrien ancien ; c'est une prose versifiée de Fereydoun Moshiri, publiée en 1374 (1995) dans son livre « Hamnavāyi bā Bārān » (En harmonie avec la pluie). Le vrai texte du Govahgiri est celui que vous avez lu sur cette page : une alliance conclue devant Ahura Mazda et des témoins.",
           cp1Tag: "Le plus vieux tapis du monde · il y a environ 2 500 ans",
           cp1Name: "Le tapis de Pazyryk",
           cp1Alt: "Peinture miniature du tapis ancien de Pazyryk, au fond rouge et aux rangées de cerfs et de cavaliers sur sa bordure, dans une tombe gelée en montagne",
@@ -13321,7 +13528,7 @@
     <script>
       /* ---------- Separate pages: show one section at a time ---------- */
       (function () {
-        var VIEWS = ["avesta", "gathas", "shahnameh", "history", "calendar", "nights", "festivals", "festivals-guide", "monuments", "peoples", "peoples-customs", "carpets", "architecture", "inventions", "creatures", "heroes", "schools", "films", "ideas", "app", "home", "support", "contact", "privacy", "books"];
+        var VIEWS = ["avesta", "gathas", "shahnameh", "history", "calendar", "nights", "festivals", "festivals-guide", "monuments", "peoples", "peoples-customs", "carpets", "architecture", "govahgiri", "inventions", "creatures", "heroes", "schools", "films", "ideas", "app", "home", "support", "contact", "privacy", "books"];
         var panels = document.querySelectorAll("[data-view]");
         var navLinks = document.querySelectorAll("[data-view-link]");
         var current = "home";
