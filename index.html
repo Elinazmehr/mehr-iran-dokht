@@ -5840,17 +5840,23 @@
           <span class="new-badge" data-new-key="shahnameh:s20Title" data-i18n="newBadge">تازه</span>
           <span class="tag" data-i18n="s20Tag">سرگذشت بیستم · به‌ترتیب شاهنامه</span>
           <h3 data-i18n="s20Title">ساسانیان</h3>
-          <!-- Voice narration: Elnaz's own recording of Account Twenty (The Sasanians) goes here (assets/voice-shahnameh-20.*) once she sends it. -->
-          <div class="voice-box" role="group" data-i18n-aria="voiceAria" aria-label="خوانش صوتی">
-            <span class="voice-play" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
-            </span>
+          <!-- Voice narration: Elnaz's own recording of Account Twenty (The Sasanians) — recorded by her, added 2026-12-01. -->
+          <div class="voice-box live" id="voiceSasanian" role="group" data-i18n-aria="voiceAria" aria-label="خوانش صوتی">
+            <button type="button" class="voice-play" id="voicePlay26" aria-label="پخش خوانش سرگذشت ساسانیان با صدای الناز" aria-pressed="false">
+              <svg class="ic-play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+              <svg class="ic-pause" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+            </button>
+            <button type="button" class="voice-stop" id="voiceStop26" aria-label="توقف خوانش"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></button>
             <div class="voice-meta">
               <b data-i18n="voiceTitle">با صدای خودم بشنو</b>
-              <span data-i18n="voiceText">این بخش را با صدای خودم می‌خوانم و ضبطش را همین‌جا می‌گذارم تا با صدای من گوش بدهی.</span>
+              <span data-i18n="voiceTextLive">این بخش را با صدای خودم خوانده‌ام؛ دکمه‌ی پخش را بزن و با صدای من گوش بده.</span>
+              <span data-i18n="voiceNarrator">خواننده: الناز (مهرناز) مقدم</span>
               <span class="voice-wave" aria-hidden="true"><i style="height:8px"></i><i style="height:14px"></i><i style="height:20px"></i><i style="height:12px"></i><i style="height:18px"></i><i style="height:9px"></i><i style="height:16px"></i><i style="height:22px"></i><i style="height:11px"></i><i style="height:17px"></i><i style="height:7px"></i><i style="height:15px"></i><i style="height:21px"></i><i style="height:10px"></i><i style="height:19px"></i><i style="height:13px"></i><i style="height:8px"></i><i style="height:16px"></i><i style="height:20px"></i><i style="height:12px"></i><i style="height:9px"></i><i style="height:15px"></i></span>
+              <span class="voice-progress" id="voiceProg26" aria-hidden="true"><i id="voiceFill26"></i></span>
+              <span class="voice-time" id="voiceTime26" dir="ltr">0:00 / 3:44</span>
             </div>
-            <span class="voice-badge" data-i18n="voiceSoon">به‌زودی</span>
+            <span class="voice-badge voice-badge-live" data-i18n="voiceDur26">۳:۴۴</span>
+            <audio id="voiceAudio26" src="assets/voice-shahnameh-20.m4a" preload="metadata"></audio>
           </div>
           <figure class="card-fig story-fig living-fig" data-motion="pan"><span class="living-frame"><img draggable="false" src="assets/shahnameh-sasanian.webp" data-i18n-alt="s20ImgAlt" alt="نگاره‌ی دربار شاهان ساسانی، از اردشیر بابکان تا خسرو پرویز، از سرگذشت بیستم شاهنامه" loading="lazy" /><span class="living-glow" aria-hidden="true"></span><span class="living-badge" data-i18n="livingBadge">نگاره‌ی زنده · در حرکت</span></span><figcaption data-i18n="s20ImgCap">ساسانیان — از اردشیر بابکان تا شکوه خسرو پرویز.</figcaption></figure>
           <p data-i18n="s20P1">اردشیر بابکان بر تخت نشست و ایران پراکنده را یکپارچه کرد. او شهرها بنیاد نهاد، آیین کشورداری را نو کرد و دربار و سپاه و آتشکده‌ها را سامان داد. از اردشیر، اندرزها و نامه‌هایی نام‌آور بر جای مانده است که در آنها از داد و اندازه‌داری در فرمانروایی سخن می‌رود. او پسرش شاپور را ولیعهد خویش کرد و پس از روزگاری دراز از فرمانروایی، تاج را به او سپرد. دودمان ساسانی آغاز شده بود و چهار سده بر ایران فرمان راند.</p>
@@ -5863,17 +5869,23 @@
           <span class="new-badge" data-new-key="shahnameh:s21Title" data-i18n="newBadge">تازه</span>
           <span class="tag" data-i18n="s21Tag">سرگذشت بیست و یکم · به‌ترتیب شاهنامه</span>
           <h3 data-i18n="s21Title">یزدگرد و پایان شاهنامه</h3>
-          <!-- Voice narration: Elnaz's own recording of Account Twenty-One (Yazdegerd and the End of the Shahnameh) goes here (assets/voice-shahnameh-21.*) once she sends it. -->
-          <div class="voice-box" role="group" data-i18n-aria="voiceAria" aria-label="خوانش صوتی">
-            <span class="voice-play" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
-            </span>
+          <!-- Voice narration: Elnaz's own recording of Account Twenty-One (Yazdegerd and the End of the Shahnameh) — recorded by her, added 2026-12-01. -->
+          <div class="voice-box live" id="voiceYazdegerd" role="group" data-i18n-aria="voiceAria" aria-label="خوانش صوتی">
+            <button type="button" class="voice-play" id="voicePlay27" aria-label="پخش خوانش سرگذشت یزدگرد و پایان شاهنامه با صدای الناز" aria-pressed="false">
+              <svg class="ic-play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+              <svg class="ic-pause" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+            </button>
+            <button type="button" class="voice-stop" id="voiceStop27" aria-label="توقف خوانش"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></button>
             <div class="voice-meta">
               <b data-i18n="voiceTitle">با صدای خودم بشنو</b>
-              <span data-i18n="voiceText">این بخش را با صدای خودم می‌خوانم و ضبطش را همین‌جا می‌گذارم تا با صدای من گوش بدهی.</span>
+              <span data-i18n="voiceTextLive">این بخش را با صدای خودم خوانده‌ام؛ دکمه‌ی پخش را بزن و با صدای من گوش بده.</span>
+              <span data-i18n="voiceNarrator">خواننده: الناز (مهرناز) مقدم</span>
               <span class="voice-wave" aria-hidden="true"><i style="height:8px"></i><i style="height:14px"></i><i style="height:20px"></i><i style="height:12px"></i><i style="height:18px"></i><i style="height:9px"></i><i style="height:16px"></i><i style="height:22px"></i><i style="height:11px"></i><i style="height:17px"></i><i style="height:7px"></i><i style="height:15px"></i><i style="height:21px"></i><i style="height:10px"></i><i style="height:19px"></i><i style="height:13px"></i><i style="height:8px"></i><i style="height:16px"></i><i style="height:20px"></i><i style="height:12px"></i><i style="height:9px"></i><i style="height:15px"></i></span>
+              <span class="voice-progress" id="voiceProg27" aria-hidden="true"><i id="voiceFill27"></i></span>
+              <span class="voice-time" id="voiceTime27" dir="ltr">0:00 / 3:43</span>
             </div>
-            <span class="voice-badge" data-i18n="voiceSoon">به‌زودی</span>
+            <span class="voice-badge voice-badge-live" data-i18n="voiceDur27">۳:۴۳</span>
+            <audio id="voiceAudio27" src="assets/voice-shahnameh-21.m4a" preload="metadata"></audio>
           </div>
           <figure class="card-fig story-fig living-fig" data-motion="pan"><span class="living-frame"><img draggable="false" src="assets/shahnameh-yazdegerd.webp" data-i18n-alt="s21ImgAlt" alt="نگاره‌ی یزدگرد سوم، واپسین شاه ساسانی، در واپسین روزهای پادشاهی ساسانیان، از سرگذشت بیست و یکم و پایانی شاهنامه" loading="lazy" /><span class="living-glow" aria-hidden="true"></span><span class="living-badge" data-i18n="livingBadge">نگاره‌ی زنده · در حرکت</span></span><figcaption data-i18n="s21ImgCap">یزدگرد و پایان شاهنامه — واپسین شاه و پایان کتاب کهن ایران.</figcaption></figure>
           <p data-i18n="s21P1">یزدگرد سوم، واپسین شاه ساسانی، جوانی کم‌سال بود که بر ویرانه‌های سال‌ها کشمکش و آشوب بر تخت نشست. خزانه تهی بود، سپاه پراکنده و بزرگان از یکدیگر گسسته. در همان روزگار، از جنوب غربی، سپاه تازیان — که سرزمین‌های عرب را یکپارچه کرده بودند — به مرزهای ایران رسیده بود و شهرهای مرزی یکی‌یکی زیر فشار می‌رفتند. ایران خسته بود و دشمن، تازه‌نفس و یکدل.</p>
@@ -7472,6 +7484,8 @@
           voiceDur23: "3:59",
           voiceDur24: "4:18",
           voiceDur25: "3:35",
+          voiceDur26: "3:44",
+          voiceDur27: "3:43",
           livingBadge: "Living painting · in motion",
           livingTitle: "The paintings are no longer still — they live and move",
           livingText: "The camera slowly drifts and draws closer, light slides across the scene, and where there is fire the flame flickers and sparks rise — like a living miniature. If your eyes tire, pause the motion with the button here.",
@@ -10257,6 +10271,8 @@
           voiceDur23: "3:59",
           voiceDur24: "4:18",
           voiceDur25: "3:35",
+          voiceDur26: "3:44",
+          voiceDur27: "3:43",
           livingBadge: "Miniature vivante · en mouvement",
           livingTitle: "Les miniatures ne sont plus fixes — elles vivent et bougent",
           livingText: "La caméra glisse lentement et se rapproche, la lumière traverse la scène, et là où il y a du feu, la flamme vacille et des étincelles s'élèvent — comme une miniature vivante. Si vos yeux se fatiguent, mettez le mouvement en pause avec le bouton ici.",
@@ -14327,6 +14343,28 @@
             fa: { play: "پخش خوانش سرگذشت اشکانیان با صدای الناز", pause: "ایست خوانش سرگذشت اشکانیان", stop: "توقف خوانش" },
             en: { play: "Play Elnaz's narration of the tale of the Parthians", pause: "Pause the narration of the tale of the Parthians", stop: "Stop the narration" },
             fr: { play: "Écouter la narration du conte des Parthes par Elnaz", pause: "Mettre en pause la narration du conte des Parthes", stop: "Arrêter la narration" }
+          }
+        });
+        /* Account Twenty (The Sasanians) */
+        initVoice({
+          box: "voiceSasanian", btn: "voicePlay26", stop: "voiceStop26", audio: "voiceAudio26",
+          prog: "voiceProg26", fill: "voiceFill26", time: "voiceTime26",
+          fallbackDur: 224,
+          labels: {
+            fa: { play: "پخش خوانش سرگذشت ساسانیان با صدای الناز", pause: "ایست خوانش سرگذشت ساسانیان", stop: "توقف خوانش" },
+            en: { play: "Play Elnaz's narration of the tale of the Sasanians", pause: "Pause the narration of the tale of the Sasanians", stop: "Stop the narration" },
+            fr: { play: "Écouter la narration du conte des Sassanides par Elnaz", pause: "Mettre en pause la narration du conte des Sassanides", stop: "Arrêter la narration" }
+          }
+        });
+        /* Account Twenty-One (Yazdegerd and the End of the Shahnameh) */
+        initVoice({
+          box: "voiceYazdegerd", btn: "voicePlay27", stop: "voiceStop27", audio: "voiceAudio27",
+          prog: "voiceProg27", fill: "voiceFill27", time: "voiceTime27",
+          fallbackDur: 223,
+          labels: {
+            fa: { play: "پخش خوانش سرگذشت یزدگرد و پایان شاهنامه با صدای الناز", pause: "ایست خوانش سرگذشت یزدگرد و پایان شاهنامه", stop: "توقف خوانش" },
+            en: { play: "Play Elnaz's narration of the tale of Yazdegerd and the End of the Shahnameh", pause: "Pause the narration of the tale of Yazdegerd and the End of the Shahnameh", stop: "Stop the narration" },
+            fr: { play: "Écouter la narration du conte de Yazdegerd et la fin du Shahnameh par Elnaz", pause: "Mettre en pause la narration du conte de Yazdegerd et la fin du Shahnameh", stop: "Arrêter la narration" }
           }
         });
         /* Night One (Shahrazad and Shahriar) */
