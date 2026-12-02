@@ -1329,13 +1329,23 @@
       .section-fig .living-frame { box-shadow: var(--shadow); }
       .section-fig.portrait .living-frame { aspect-ratio: 4 / 4.4; }
       .section-fig:not(.portrait) .living-frame { aspect-ratio: 4 / 3; }
+      .section-fig.wide .living-frame { aspect-ratio: 3 / 2; }
+      /* Creatures hero video: centred above the heading, in a double gold درباری frame */
+      .hero-video { width: min(680px, 100%); margin: 0 auto 1.4rem; }
+      .hero-video .living-frame { border: 1.5px solid var(--gold-bright); box-shadow: inset 0 0 0 1px var(--surface), inset 0 0 0 2.5px var(--gold), var(--shadow); }
+      .hero-video figcaption { text-align: center; }
       .card-fig .living-frame { border-radius: 12px; aspect-ratio: 16 / 10; }
       .living-frame img {
         width: 100% !important; height: 100% !important; max-width: none;
         object-fit: cover; border: none !important; border-radius: 0 !important; box-shadow: none !important;
         aspect-ratio: auto !important; will-change: transform, filter;
       }
-      .section-fig .living-frame img, .card-fig .living-frame img { position: absolute; inset: 0; }
+      .section-fig .living-frame img, .card-fig .living-frame img, .living-frame video { position: absolute; inset: 0; }
+      /* The animated Simurgh: a real video clip inside the living frame, not a CSS pan */
+      .living-frame video {
+        width: 100%; height: 100%; object-fit: cover;
+        border: none; border-radius: 0; background: var(--surface-2);
+      }
       /* the frame keeps the layout height before the absolute image */
       .living-frame::before { content: ""; display: block; width: 100%; height: 100%; }
       .section-fig .living-frame::before, .card-fig .living-frame::before { position: absolute; inset: 0; }
@@ -4704,10 +4714,19 @@
       </section>
 
       <section class="heritage" id="creatures" data-view="creatures" aria-label="Mythical creatures of Iran">
+        <figure class="section-fig wide living-fig hero-video" data-motion="drift">
+          <span class="living-frame"><video class="living-video" autoplay muted loop playsinline preload="metadata" poster="assets/creature-simurgh.webp" data-i18n-aria="crtHeroAlt" aria-label="نگاره‌ی متحرک سیمرغ با دم بلند طاووس‌گون، نشسته بر درخت همه‌دانه در میان دریا، با کوه البرز در پس‌زمینه"><source src="assets/creature-simurgh-animated.mp4" type="video/mp4" /></video><span class="living-glow" aria-hidden="true"></span><span class="living-badge" data-i18n="livingBadge">نگاره‌ی زنده · در حرکت</span></span>
+          <figcaption data-i18n="crtHeroCap">سیمرغ بر درخت همه‌دانه، در میان دریای فراخکرت — بال می‌گشاید و دانه‌ی همه‌ی گیاهان را در جهان می‌پراکند.</figcaption>
+        </figure>
         <div class="heritage-head">
           <span class="kicker" data-i18n="crtKicker">از شاهنامه و اوستا تا افسانه‌های مردمی</span>
           <h2 data-i18n="crtTitle">موجودات افسانه‌ای ایران — <em>از سیمرغ تا عنقا</em></h2>
           <p data-i18n="crtIntro">در این بخش با هشتادوهفت موجود افسانه‌ای ایران آشنا می‌شوی؛ از سیمرغ خردمند و همای سعادت تا دیو و پری و عنقای دست‌نیافتنی. همه‌ی این بازگوها بر پایه‌ی روایت‌های کهن و فرهنگ عامه‌ی ایران است و با زبان ساده و به سخن خودمان نوشته شده‌اند.</p>
+        </div>
+        <div class="living-bar" role="group" aria-label="نگاره‌های زنده">
+          <span class="living-bar-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+          <div class="living-bar-text"><b data-i18n="livingTitle">نگاره‌ها دیگه عکسِ ثابت نیستن — زنده و در حرکتن</b><span data-i18n="livingTextCreatures">سیمرغ بال می‌گشاید، دمش در باد می‌لغزد و نور روی دریا و درخت همه‌دانه می‌رقصد؛ درست مثل یه مینیاتورِ زنده. اگه چشمت خسته شد، با دکمه‌ی روبه‌رو حرکت رو نگه دار.</span></div>
+          <button type="button" class="living-toggle" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><span data-i18n="livingPause">ایستِ حرکت</span></button>
         </div>
                 <h3 class="creature-cat" data-i18n="crtCat1">جهان‌زادان</h3>
         <div class="story-grid">
@@ -8809,6 +8828,7 @@
           nHeroAlt: "A Persian miniature of Shahrazad the storyteller telling a tale at night in the palace hall for King Shahriar, with her sister Dunyazad beside her, hanging lamps, and the moon at the palace window",
           nHeroCap: "Shahrazad at the palace evening gathering, telling a tale for Shahriar, with her sister Dunyazad beside her — the beginning of a thousand and one nights of storytelling.",
           livingTextNights: "The palace lamps flicker, the moon shows at the window, and light slowly slides across the scene — just like the night Shahrazad told her tale. If your eyes tire, pause the motion with the button here.",
+          livingTextCreatures: "The Simurgh spreads her wings, her tail ripples in the wind, and light dances over the sea and the Tree of All Seeds — like a living miniature. If your eyes tire, pause the motion with the button here.",
           n1Tag: "Night One · The book's frame tale, in order",
           n1Title: "Shahrazad and Shahriar",
           n1ImgAlt: "A Persian miniature of Shahrazad, hand on her heart, bravely speaking with her father the vizier and asking him to send her to King Shahriar, from the first tale of One Thousand and One Nights",
@@ -9746,6 +9766,8 @@
           crt1Tag: "The wise bird of Alborz",
           crt1Name: "Simurgh",
           crt1Alt: "Miniature painting of the Simurgh with a long peacock-like tail, perched on the Tree of All Seeds in the middle of the sea, with Mount Alborz behind",
+          crtHeroAlt: "Animated miniature of the Simurgh with a long peacock-like tail, perched on the Tree of All Seeds in the middle of the sea, with Mount Alborz behind",
+          crtHeroCap: "The Simurgh on the Tree of All Seeds, in the middle of the Frakhkart sea — spreading her wings and scattering the seeds of all plants across the world.",
           crt1Text: "The Simurgh is a legendary bird of great wisdom that lives in the Alborz mountains and, in the Shahnameh, is the guardian and helper of the house of Zal and Rostam. When the infant Zal was abandoned in the mountains by his father Sam, the Simurgh found him, carried him to her nest and raised him; and years later she came to this family's aid once more, at the birth of Rostam and in Rostam's battle with Esfandiar. Zal kept one of the Simurgh's feathers: whenever he cast it into the fire, the Simurgh would appear. In older tales, the Simurgh nests in the Tree of All Seeds in the middle of the vast Frakhkart sea, and by beating her wings she scatters the seeds of all plants across the world.",
           crt2Tag: "The bird of happiness",
           crt2Name: "Homa",
@@ -11911,6 +11933,7 @@
           nHeroAlt: "Une miniature persane de Shahrazad la conteuse racontant un conte la nuit dans la salle du palais pour le roi Shahriar, avec sa sœur Dunyazad à ses côtés, des lampes suspendues et la lune à la fenêtre du palais",
           nHeroCap: "Shahrazad à la veillée du palais, racontant un conte pour Shahriar, avec sa sœur Dunyazad à ses côtés — le début de mille et une nuits de contes.",
           livingTextNights: "Les lampes du palais vacillent, la lune paraît à la fenêtre et la lumière glisse lentement sur la scène — comme la nuit où Shahrazad racontait son conte. Si vos yeux se fatiguent, mettez le mouvement en pause avec le bouton ici.",
+          livingTextCreatures: "Le Simorgh déploie ses ailes, sa queue ondule dans le vent et la lumière danse sur la mer et l'Arbre de toutes les graines — comme une miniature vivante. Si vos yeux se fatiguent, mettez le mouvement en pause avec le bouton ici.",
           n1Tag: "Première nuit · Le conte-cadre du livre, dans l'ordre",
           n1Title: "Shahrazad et Shahriar",
           n1ImgAlt: "Une miniature persane de Shahrazad, la main sur le cœur, parlant courageusement à son père le vizir et lui demandant de l'envoyer auprès du roi Shahriar, tirée du premier conte des Mille et Une Nuits",
@@ -12848,6 +12871,8 @@
           crt1Tag: "L'oiseau sage de l'Alborz",
           crt1Name: "Simorgh",
           crt1Alt: "Peinture miniature du Simorgh à la longue queue de paon, perché sur l'Arbre de toutes les graines au milieu de la mer, avec les monts Alborz derrière",
+          crtHeroAlt: "Miniature animée du Simorgh à la longue queue de paon, perché sur l'Arbre de toutes les graines au milieu de la mer, avec les monts Alborz derrière",
+          crtHeroCap: "Le Simorgh sur l'Arbre de toutes les graines, au milieu de la mer Frakhkart — il déploie ses ailes et répand les graines de toutes les plantes dans le monde.",
           crt1Text: "Le Simorgh est un oiseau légendaire d'une grande sagesse qui vit dans les monts Alborz et qui, dans le Shâhnâmeh, est le gardien et le protecteur de la maison de Zâl et de Rostam. Lorsque le nourrisson Zâl fut abandonné dans la montagne par son père Sâm, le Simorgh le trouva, l'emporta dans son nid et l'éleva ; des années plus tard, il vint de nouveau en aide à cette famille, à la naissance de Rostam et lors du combat de Rostam contre Esfandiyâr. Zâl gardait une plume du Simorgh : chaque fois qu'il la jetait au feu, le Simorgh apparaissait. Dans les récits plus anciens, le Simorgh niche dans l'Arbre de toutes les graines, au milieu de la vaste mer de Frâkhkart, et en battant des ailes, il répand les graines de toutes les plantes à travers le monde.",
           crt2Tag: "L'oiseau du bonheur",
           crt2Name: "Homa",
@@ -14818,6 +14843,27 @@
             }
           }
         }
+        /* Animated-video figures (the Simurgh): play only while on screen, and
+           honour the same pause switch / reduced-motion setting as the CSS motion. */
+        var vids = document.querySelectorAll(".living-video");
+        function playVid(vid) { var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {}); }
+        function syncVideos() {
+          var paused = document.body.classList.contains("motion-paused");
+          for (var v = 0; v < vids.length; v++) {
+            if (paused || vids[v].offsetParent === null) vids[v].pause();
+            else playVid(vids[v]);
+          }
+        }
+        if ("IntersectionObserver" in window) {
+          var vidObs = new IntersectionObserver(function (entries) {
+            for (var n = 0; n < entries.length; n++) {
+              var vid = entries[n].target;
+              if (entries[n].isIntersecting && !document.body.classList.contains("motion-paused")) playVid(vid);
+              else vid.pause();
+            }
+          }, { threshold: 0.15 });
+          for (var q = 0; q < vids.length; q++) vidObs.observe(vids[q]);
+        }
         var toggles = document.querySelectorAll(".living-toggle");
         function syncToggles() {
           var paused = document.body.classList.contains("motion-paused");
@@ -14833,6 +14879,7 @@
           toggles[b].addEventListener("click", function () {
             document.body.classList.toggle("motion-paused");
             syncToggles();
+            syncVideos();
           });
         }
         var langBtns2 = document.querySelectorAll("[data-lang-btn]");
@@ -14842,6 +14889,7 @@
         if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
           document.body.classList.add("motion-paused");
           syncToggles();
+          syncVideos();
         }
       })();
     </script>
