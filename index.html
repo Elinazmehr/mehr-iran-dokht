@@ -4755,10 +4755,29 @@
             </div>
           </article>
           <article class="story-card">
+            <span class="new-badge" data-new-key="creatures:crt13Name" data-i18n="newBadge">تازه</span>
             <figure class="card-fig"><img draggable="false" src="assets/creature-vasi.webp" data-i18n-alt="crt13Alt" alt="نگاره‌ی مینیاتوری واسی، بزرگ‌ترین ماهی دریای فراخکرت، در میان موج‌ها و ماهی‌های کوچک‌تر" loading="lazy" /></figure>
             <span class="tag" data-i18n="crt13Tag">بزرگ‌ترین ماهی فراخکرت</span>
             <h3 data-i18n="crt13Name">واسی — Vāsi</h3>
             <p data-i18n="crt13Text">در بندهشن، واسی بزرگ‌ترین ماهی دریای فراخکرت است؛ چندان بزرگ که پیمودن درازای بدنش سال‌ها به درازا می‌کشد. او سرور آبزیان و نشانی از فراوانی و زندگی در دریای اسطوره‌ای ایران است؛ دریایی که درخت زندگی و ماهی کَر نیز در آن جای دارند و همه‌ی آب‌های جهان از آن سرچشمه می‌گیرند.</p>
+            <!-- Voice narration: Elnaz's own recording of the Vasi creature story — recorded by her, added 2026-12-02. -->
+            <div class="voice-box live" id="voiceVasi" role="group" data-i18n-aria="voiceAria" aria-label="خوانش صوتی">
+              <button type="button" class="voice-play" id="voicePlay30" aria-label="پخش خوانش واسی با صدای الناز" aria-pressed="false">
+                <svg class="ic-play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+                <svg class="ic-pause" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+              </button>
+              <button type="button" class="voice-stop" id="voiceStop30" aria-label="توقف خوانش"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></button>
+              <div class="voice-meta">
+                <b data-i18n="voiceTitle">با صدای خودم بشنو</b>
+                <span data-i18n="voiceTextLive">این بخش را با صدای خودم خوانده‌ام؛ دکمه‌ی پخش را بزن و با صدای من گوش بده.</span>
+                <span data-i18n="voiceNarrator">خواننده: الناز (مهرناز) مقدم</span>
+                <span class="voice-wave" aria-hidden="true"><i style="height:8px"></i><i style="height:14px"></i><i style="height:20px"></i><i style="height:12px"></i><i style="height:18px"></i><i style="height:9px"></i><i style="height:16px"></i><i style="height:22px"></i><i style="height:11px"></i><i style="height:17px"></i><i style="height:7px"></i><i style="height:15px"></i><i style="height:21px"></i><i style="height:10px"></i><i style="height:19px"></i><i style="height:13px"></i><i style="height:8px"></i><i style="height:16px"></i><i style="height:20px"></i><i style="height:12px"></i><i style="height:9px"></i><i style="height:15px"></i></span>
+                <span class="voice-progress" id="voiceProg30" aria-hidden="true"><i id="voiceFill30"></i></span>
+                <span class="voice-time" id="voiceTime30" dir="ltr">0:00 / 0:30</span>
+              </div>
+              <span class="voice-badge voice-badge-live" data-i18n="voiceDur30">۰:۳۰</span>
+              <audio id="voiceAudio30" src="assets/voice-creature-vasi.m4a" preload="metadata"></audio>
+            </div>
           </article>
           <article class="story-card">
             <figure class="card-fig"><img draggable="false" src="assets/creature-kharsepa.webp" data-i18n-alt="crt14Alt" alt="نگاره‌ی مینیاتوری خر سه‌پا، خری سپید با سه پا و یک شاخ زرین، ایستاده در میان دریای فراخکرت" loading="lazy" /></figure>
@@ -8026,6 +8045,7 @@
           voiceDur27: "3:43",
           voiceDur28: "0:37",
           voiceDur29: "1:14",
+          voiceDur30: "0:30",
           livingBadge: "Living painting · in motion",
           livingTitle: "The paintings are no longer still — they live and move",
           livingText: "The camera slowly drifts and draws closer, light slides across the scene, and where there is fire the flame flickers and sparks rise — like a living miniature. If your eyes tire, pause the motion with the button here.",
@@ -11131,6 +11151,7 @@
           voiceDur27: "3:43",
           voiceDur28: "0:37",
           voiceDur29: "1:14",
+          voiceDur30: "0:30",
           livingBadge: "Miniature vivante · en mouvement",
           livingTitle: "Les miniatures ne sont plus fixes — elles vivent et bougent",
           livingText: "La caméra glisse lentement et se rapproche, la lumière traverse la scène, et là où il y a du feu, la flamme vacille et des étincelles s'élèvent — comme une miniature vivante. Si vos yeux se fatiguent, mettez le mouvement en pause avec le bouton ici.",
@@ -15650,6 +15671,17 @@
             fa: { play: "پخش خوانش بابا دریا با صدای الناز", pause: "ایست خوانش بابا دریا", stop: "توقف خوانش" },
             en: { play: "Play Elnaz's narration of Baba Darya", pause: "Pause the narration of Baba Darya", stop: "Stop the narration" },
             fr: { play: "Écouter la narration de Baba Darya par Elnaz", pause: "Mettre en pause la narration de Baba Darya", stop: "Arrêter la narration" }
+          }
+        });
+        /* Creature: Vasi */
+        initVoice({
+          box: "voiceVasi", btn: "voicePlay30", stop: "voiceStop30", audio: "voiceAudio30",
+          prog: "voiceProg30", fill: "voiceFill30", time: "voiceTime30",
+          fallbackDur: 30,
+          labels: {
+            fa: { play: "پخش خوانش واسی با صدای الناز", pause: "ایست خوانش واسی", stop: "توقف خوانش" },
+            en: { play: "Play Elnaz's narration of Vasi", pause: "Pause the narration of Vasi", stop: "Stop the narration" },
+            fr: { play: "Écouter la narration de Vasi par Elnaz", pause: "Mettre en pause la narration de Vasi", stop: "Arrêter la narration" }
           }
         });
         window.addEventListener("hashchange", function () {
