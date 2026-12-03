@@ -10,11 +10,11 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="مهر ایران دخت" />
-    <meta name="description" content="مهر ایران دخت — فروشگاه برخط الناز؛ هم به‌صورت وب‌سایت و هم اپلیکیشن نصب‌شدنی روی گوشی، با شاهنامه، اوستا، گاهشمار شاهنشاهی و یادگارهای باستانی ایران." />
+    <meta name="description" content="مهر ایران دخت — دو بخش جدا: بخش فرهنگی و تاریخی (شاهنامه، اوستا، گاهشمار شاهنشاهی و یادگارهای باستانی ایران) و فروشگاه مهر ایران دخت؛ هم به‌صورت وب‌سایت و هم اپلیکیشن نصب‌شدنی روی گوشی." />
     <link rel="manifest" href="assets/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="assets/icon-180.png" />
     <link rel="icon" type="image/png" href="assets/icon-192.png" />
-    <title>مهر ایران دخت — به‌زودی</title>
+    <title>مهر ایران دخت — بخش فرهنگی و تاریخی و فروشگاه</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
@@ -1620,16 +1620,86 @@
         font-weight: 700;
         letter-spacing: .01em;
       }
+
+      /* ---------- Two separate sites: gateway, cultural & historical, shop ---------- */
+      .site-switcher {
+        max-width: 1080px; margin: 0 auto; padding: 0 1rem .9rem;
+        display: flex; gap: .55rem; flex-wrap: wrap;
+      }
+      .site-switcher a {
+        flex: 1 1 180px; text-align: center; text-decoration: none;
+        border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+        border-radius: 999px; padding: .5rem 1rem; font-size: .98rem; font-weight: 900; line-height: 1.7;
+      }
+      .site-switcher a[data-site-link="shop"] { border-color: var(--gold-bright); color: var(--gold); }
+      .site-switcher a.site-on { background: var(--royal); color: var(--royal-ink); border-color: var(--royal); }
+      .site-switcher a[data-site-link="shop"].site-on { background: var(--court); color: var(--gold-bright); border-color: var(--gold-bright); }
+      body[data-site="gateway"] .site-nav { display: none; }
+      body[data-site="shop"] .site-nav[data-nav-for="culture"] { display: none; }
+      body[data-site="culture"] .site-nav[data-nav-for="shop"] { display: none; }
+
+      .gateway { max-width: 1080px; margin: 0 auto; padding: 2.6rem 1rem 1rem; text-align: center; }
+      .gateway .hero-emblem { margin-bottom: 1rem; }
+      .gateway h1 { font-size: clamp(2.1rem, 6vw, 3.4rem); font-weight: 900; line-height: 1.3; margin: .4rem 0 .7rem; }
+      .gateway .lead { color: var(--ink-soft); font-size: 1.08rem; margin: 0 auto 2rem; max-width: 36rem; }
+      .door-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; text-align: start; }
+      @media (max-width: 700px) { .door-grid { grid-template-columns: 1fr; } }
+      .door {
+        display: flex; flex-direction: column; gap: .55rem; text-decoration: none;
+        border-radius: 22px; padding: 1.7rem 1.5rem 1.8rem; box-shadow: var(--shadow);
+      }
+      .door-culture { background: var(--surface); border: 1.5px solid var(--gold); color: var(--ink); }
+      .door-shop {
+        background: linear-gradient(155deg, var(--court) 0%, var(--court-2) 100%);
+        border: 1.5px solid var(--gold-bright); color: var(--court-ink);
+      }
+      .door-kicker { font-size: .82rem; font-weight: 800; color: var(--gold); }
+      .door b { font-size: 1.45rem; font-weight: 900; line-height: 1.5; }
+      .door-shop b { color: var(--gold-bright); }
+      .door-text { color: var(--ink-soft); font-size: .97rem; line-height: 1.9; flex: 1; }
+      .door-shop .door-text { color: var(--court-soft); }
+      .door-btn { font-weight: 900; font-size: 1rem; color: var(--accent); margin-top: .4rem; }
+      .door-shop .door-btn { color: var(--gold-bright); }
+
+      .culture-index { max-width: 1080px; margin: 0 auto; padding: 0 1rem 1rem; }
+      .culture-index h2 { font-size: 1.4rem; font-weight: 900; line-height: 1.5; margin: 0 0 1rem; }
+      .culture-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; }
+      @media (max-width: 700px) { .culture-grid { grid-template-columns: 1fr 1fr; } }
+      @media (max-width: 460px) { .culture-grid { grid-template-columns: 1fr; } }
+      .culture-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+        padding: 1rem 1.1rem; text-decoration: none; font-weight: 800; font-size: 1rem; line-height: 1.7;
+        display: flex; align-items: center; justify-content: space-between; gap: .6rem;
+      }
+      .culture-card:hover { border-color: var(--gold-bright); color: var(--accent); }
+      .culture-card::after { content: "←"; color: var(--gold); font-weight: 900; }
+      [dir="ltr"] .culture-card::after { content: "→"; }
+
+      .cross-banner {
+        max-width: 1080px; margin: 1.6rem auto 0; padding: 0 1rem 1rem;
+      }
+      .cross-banner-in {
+        display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+        border-radius: 20px; padding: 1.3rem 1.4rem; box-shadow: var(--shadow);
+      }
+      .cross-banner p { margin: 0; flex: 1; min-width: 220px; font-size: 1rem; font-weight: 700; line-height: 1.9; }
+      .cross-to-shop .cross-banner-in { background: linear-gradient(155deg, var(--court) 0%, var(--court-2) 100%); border: 1.5px solid var(--gold-bright); color: var(--court-ink); }
+      .cross-to-culture .cross-banner-in { background: var(--surface); border: 1.5px solid var(--gold); color: var(--ink); }
+
+      .shop-hero { max-width: 1080px; margin: 0 auto; padding: 2.4rem 1rem 0; }
+      .shop-hero h1 { font-size: clamp(1.9rem, 5vw, 2.8rem); font-weight: 900; line-height: 1.35; margin: 0 0 .6rem; color: var(--court); }
+      @media (prefers-color-scheme: dark) { .shop-hero h1 { color: var(--ink); } }
+      .shop-hero .lead { color: var(--ink-soft); font-size: 1.05rem; margin: 0; max-width: 40rem; }
     </style>
   </head>
-  <body oncontextmenu="return false">
+  <body oncontextmenu="return false" data-site="gateway">
     <header>
       <div class="header-in">
         <a class="brand" href="#">
           <span class="brand-mark" aria-hidden="true">
             <img draggable="false" src="assets/icon-192.png" alt="" />
           </span>
-          <span><b data-i18n="brandName">مهر ایران دخت</b><small data-i18n="brandSub">فروشگاه برخط الناز</small></span>
+          <span><b data-i18n="brandName">مهر ایران دخت</b><small data-i18n="brandSub">بخش فرهنگی و تاریخی • فروشگاه</small></span>
         </a>
         <span class="soon-pill" data-i18n="soonPill">به‌زودی گشوده می‌شود</span>
         <div class="lang-switch" role="group" aria-label="Language / زبان / Langue">
@@ -1638,7 +1708,12 @@
           <button type="button" data-lang-btn="fr" aria-pressed="false">Français</button>
         </div>
       </div>
-      <nav class="site-nav" data-i18n-aria="navAria" aria-label="بخش‌های صفحه">
+      <div class="site-switcher" role="navigation" aria-label="دو بخش مهر ایران دخت">
+        <a href="#gateway" data-view-link="gateway" data-site-link="gateway" data-i18n="siteGateway">درگاه اصلی</a>
+        <a href="#home" data-view-link="home" data-site-link="culture" data-i18n="siteCulture">بخش فرهنگی و تاریخی</a>
+        <a href="#shop" data-view-link="shop" data-site-link="shop" data-i18n="siteShop">فروشگاه مهر ایران دخت</a>
+      </div>
+      <nav class="site-nav" data-nav-for="culture" data-i18n-aria="navAria" aria-label="بخش‌های فرهنگی و تاریخی">
         <a href="#avesta" data-view-link="avesta" data-i18n="navAvesta">اوستا</a>
         <a href="#gathas" class="has-new" data-view-link="gathas"><span data-i18n="navGathas">گات‌ها</span><span class="new-badge inline attn" data-new-for="gathas" data-i18n="newBadge">تازه</span></a>
         <a href="#shahnameh" data-view-link="shahnameh" data-i18n="navShahnameh">شاهنامه</a>
@@ -1659,16 +1734,48 @@
         <a href="#creatures" class="has-new" data-view-link="creatures"><span data-i18n="navCreatures">موجودات افسانه‌ای</span><span class="new-badge inline attn" data-new-for="creatures" data-i18n="newBadge">تازه</span></a>
         <a href="#heroes" class="has-new" data-view-link="heroes"><span data-i18n="navHeroes">دلیران و جنگاوران</span><span class="new-badge inline attn" data-new-for="heroes" data-i18n="newBadge">تازه</span></a>
         <a href="#films" class="has-new" data-view-link="films"><span data-i18n="navFilms">فیلم‌ها</span><span class="new-badge inline attn" data-new-for="films" data-i18n="newBadge">تازه</span></a>
-        <a href="#ideas" class="has-new" data-view-link="ideas"><span data-i18n="navIdeas">محصولات</span><span class="new-badge inline attn" data-new-for="ideas" data-i18n="newBadge">تازه</span></a>
         <a href="#app" data-view-link="app" data-i18n="navApp">اپلیکیشن</a>
         <a href="#home" data-view-link="home" data-i18n="navHome">خانه</a>
         <a href="#support" data-view-link="support" data-i18n="navSupport">حمایت مالی</a>
         <a href="#contact" data-view-link="contact" data-i18n="navContact">پیوند با من</a>
         <a href="#privacy" data-view-link="privacy" data-i18n="navPrivacy">حریم خصوصی</a>
+        <a href="#shop" data-view-link="shop" data-i18n="siteShop">فروشگاه مهر ایران دخت</a>
+        <a href="#gateway" data-view-link="gateway" data-i18n="siteGateway">درگاه اصلی</a>
+      </nav>
+      <nav class="site-nav" data-nav-for="shop" aria-label="بخش‌های فروشگاه">
+        <a href="#shop" data-view-link="shop" data-i18n="navShopHome">صفحه‌ی فروشگاه</a>
+        <a href="#ideas" class="has-new" data-view-link="ideas"><span data-i18n="navIdeas">محصولات</span><span class="new-badge inline attn" data-new-for="ideas" data-i18n="newBadge">تازه</span></a>
+        <a href="#contact" data-view-link="contact" data-i18n="navContact">پیوند با من</a>
+        <a href="#support" data-view-link="support" data-i18n="navSupport">حمایت مالی</a>
+        <a href="#home" data-view-link="home" data-i18n="siteCulture">بخش فرهنگی و تاریخی</a>
+        <a href="#gateway" data-view-link="gateway" data-i18n="siteGateway">درگاه اصلی</a>
       </nav>
     </header>
 
     <main>
+      <section class="gateway" data-view="gateway" aria-label="درگاه اصلی مهر ایران دخت">
+        <figure class="hero-emblem">
+          <img draggable="false" src="assets/lion-sun.png" data-i18n-alt="lionSunAlt" alt="نشان تاریخی شیر و خورشید، همان نشان پرچم کهن ایران: شیر طلایی ایستاده که شمشیری در پنجه دارد و خورشید تابان پشت او می‌درخشد" />
+        </figure>
+        <span class="hero-greeting" data-i18n="heroGreeting">درود بر شما</span>
+        <h1 data-i18n="brandName">مهر ایران دخت</h1>
+        <p class="lead" data-i18n="gwLead">مهر ایران دخت از این پس دو بخش جدا دارد. برگزین به کدام بخش می‌روی:</p>
+        <div class="door-grid">
+          <a class="door door-culture" href="#home" data-view-link="home">
+            <span class="door-kicker" data-i18n="gwCultureKicker">بخش نخست</span>
+            <b data-i18n="siteCulture">بخش فرهنگی و تاریخی</b>
+            <span class="door-text" data-i18n="gwCultureText">شاهنامه، اوستا، گات‌ها و هزار و یک شب؛ گاهشمار شاهنشاهی، جشن‌های کهن، یادگارهای باستانی، فرش‌ها و موجودات افسانه‌ای ایران — برای خواندن و شنیدن، با صدای خودم.</span>
+            <span class="door-btn" data-i18n="gwCultureBtn">ورود به بخش فرهنگی و تاریخی</span>
+          </a>
+          <a class="door door-shop" href="#shop" data-view-link="shop">
+            <span class="door-kicker" data-i18n="gwShopKicker">بخش دوم</span>
+            <b data-i18n="siteShop">فروشگاه مهر ایران دخت</b>
+            <span class="door-text" data-i18n="gwShopText">کلاه‌های پیل‌باکس شیر و خورشید، جلیقه‌ها و بج‌های فلزی ایران کهن، و یادگارهای همکاران ما — برای دیدن و خریدن.</span>
+            <span class="door-btn" data-i18n="gwShopBtn">ورود به فروشگاه</span>
+          </a>
+        </div>
+      </section>
+
       <section class="coming" data-view="home">
         <figure class="hero-emblem">
           <img draggable="false" src="assets/lion-sun.png" data-i18n-alt="lionSunAlt" alt="نشان تاریخی شیر و خورشید، همان نشان پرچم کهن ایران: شیر طلایی ایستاده که شمشیری در پنجه دارد و خورشید تابان پشت او می‌درخشد" />
@@ -1679,6 +1786,34 @@
           <span class="kicker" data-i18n="heroKicker">کتاب‌های کهن و اسطوره‌ای ایران</span>
           <h1 data-i18n="heroTitle">گنجینه‌هایی از دل <em>ایران کهن</em></h1>
           <p class="lead" data-i18n="heroLead">اینجا شاهنامه، اوستا و هزار و یک شب را با هم می‌خوانیم و می‌شنویم؛ هر سه کتاب را از آغاز و به‌ترتیب، با صدای خودم برایتان روایت می‌کنم.</p>
+        </div>
+      </section>
+
+
+      <section class="culture-index" data-view="home" aria-label="بخش فرهنگی و تاریخی">
+        <h2 data-i18n="cultureIndexTitle">بخش فرهنگی و تاریخی — از کجا آغاز کنیم؟</h2>
+        <div class="culture-grid">
+          <a class="culture-card" href="#books" data-view-link="books"><span data-i18n="navBooks">کتاب‌های کهن</span></a>
+          <a class="culture-card" href="#shahnameh" data-view-link="shahnameh"><span data-i18n="navShahnameh">شاهنامه</span></a>
+          <a class="culture-card" href="#avesta" data-view-link="avesta"><span data-i18n="navAvesta">اوستا</span></a>
+          <a class="culture-card" href="#gathas" data-view-link="gathas"><span data-i18n="navGathas">گات‌ها</span></a>
+          <a class="culture-card" href="#nights" data-view-link="nights"><span data-i18n="navNights">هزار و یک شب</span></a>
+          <a class="culture-card" href="#history" data-view-link="history"><span data-i18n="navHistory">ایران از ابتدا</span></a>
+          <a class="culture-card" href="#calendar" data-view-link="calendar"><span data-i18n="navCalendar">گاهشمار شاهنشاهی</span></a>
+          <a class="culture-card" href="#festivals-guide" data-view-link="festivals-guide"><span data-i18n="navFestivalsGuide">جشن‌های کهن ایرانی</span></a>
+          <a class="culture-card" href="#monuments" data-view-link="monuments"><span data-i18n="navMonuments">یادگارهای باستانی ایران</span></a>
+          <a class="culture-card" href="#carpets" data-view-link="carpets"><span data-i18n="navCarpets">فرش‌های ایران</span></a>
+          <a class="culture-card" href="#architecture" data-view-link="architecture"><span data-i18n="navArchitecture">معماری ویژه‌ی ایران</span></a>
+          <a class="culture-card" href="#creatures" data-view-link="creatures"><span data-i18n="navCreatures">موجودات افسانه‌ای</span></a>
+          <a class="culture-card" href="#heroes" data-view-link="heroes"><span data-i18n="navHeroes">دلیران و جنگاوران</span></a>
+          <a class="culture-card" href="#films" data-view-link="films"><span data-i18n="navFilms">فیلم‌ها</span></a>
+          <a class="culture-card" href="#app" data-view-link="app"><span data-i18n="navApp">اپلیکیشن</span></a>
+        </div>
+      </section>
+      <section class="cross-banner cross-to-shop" data-view="home">
+        <div class="cross-banner-in">
+          <p data-i18n="crossToShop">برای دیدن و خریدن یادگارهای ایران کهن، به فروشگاه مهر ایران دخت سر بزن.</p>
+          <a class="shop-banner-btn" href="#shop" data-view-link="shop" data-i18n="gwShopBtn">ورود به فروشگاه</a>
         </div>
       </section>
 
@@ -1733,7 +1868,13 @@
         </article>
       </section>
 
-      <section class="ideas" id="ideas" data-view="home" data-i18n-aria="ideasAria" aria-label="محصولات">
+            <section class="shop-hero" data-view="shop" aria-label="فروشگاه مهر ایران دخت">
+        <span class="kicker" data-i18n="gwShopKicker">بخش دوم</span>
+        <h1 data-i18n="shopBannerTitle">فروشگاه مهر ایران دخت</h1>
+        <p class="lead" data-i18n="shopHeroLead">اینجا خودِ فروشگاه است و بس: کلاه‌های پیل‌باکس، جلیقه‌ها و بج‌های ایران کهن و یادگارهای همکاران ما. سفارش با دکمه‌ی «خرید با PayPal» زیر هر محصول انجام می‌شود.</p>
+      </section>
+
+<section class="ideas" id="ideas" data-view="shop" data-i18n-aria="ideasAria" aria-label="محصولات">
         <div class="shop-banner">
           <div class="shop-banner-frame">
             <span class="shop-orn" aria-hidden="true"><i></i><i class="big"></i><i></i></span>
@@ -2212,7 +2353,7 @@
         </div>
       </section>
 
-      <section class="steps" data-view="home" data-i18n-aria="stepsAria" aria-label="چگونه سفارش بدهیم">
+      <section class="steps" data-view="shop" data-i18n-aria="stepsAria" aria-label="چگونه سفارش بدهیم">
         <div class="step">
           <span class="num" data-i18n="num1">۱</span>
           <b data-i18n="step1Title">برگزیدن محصول</b>
@@ -2227,6 +2368,14 @@
           <span class="num" data-i18n="num3">۳</span>
           <b data-i18n="step3Title">نشانی‌ات را بفرست</b>
           <span data-i18n="step3Text">بعد از پرداخت، از راه صفحه‌ی «پیوند با من» نام محصول و نشانی پستی‌ات را بفرست تا سفارشت را برایت بفرستم.</span>
+        </div>
+      </section>
+
+
+      <section class="cross-banner cross-to-culture" data-view="shop">
+        <div class="cross-banner-in">
+          <p data-i18n="crossToCulture">برای خواندن و شنیدن کتاب‌ها و تاریخ ایران کهن، به بخش فرهنگی و تاریخی سر بزن.</p>
+          <a class="btn btn-accent" href="#home" data-view-link="home" data-i18n="gwCultureBtn">ورود به بخش فرهنگی و تاریخی</a>
         </div>
       </section>
 
@@ -9000,7 +9149,24 @@
         en: {
           docTitle: "Mehr Iran Dokht — Coming Soon",
           brandName: "Mehr Iran Dokht",
-          brandSub: "Elnaz's online shop",
+          brandSub: "Cultural & historical section \u2022 Shop",
+          docTitle: "Mehr Iran Dokht \u2014 Cultural & Historical Section and Shop",
+          siteGateway: "Main entrance",
+          siteCulture: "Cultural & Historical Section",
+          siteShop: "Mehr Iran Dokht Shop",
+          navShopHome: "Shop home",
+          navBooks: "Ancient Books",
+          gwLead: "Mehr Iran Dokht now has two separate sections. Choose where you would like to go:",
+          gwCultureKicker: "First section",
+          gwShopKicker: "Second section",
+          gwCultureText: "Shahnameh, Avesta, the Gathas and One Thousand and One Nights; the imperial calendar, ancient festivals, monuments, carpets and legendary creatures of Iran \u2014 to read and to listen, in my own voice.",
+          gwCultureBtn: "Enter the Cultural & Historical Section",
+          gwShopText: "Lion-and-Sun pillbox hats, vests and metal pins of ancient Iran, together with keepsakes from our partners \u2014 to browse and to buy.",
+          gwShopBtn: "Enter the Shop",
+          cultureIndexTitle: "The Cultural & Historical Section \u2014 where to begin?",
+          shopHeroLead: "This is the shop on its own: pillbox hats, vests and pins of ancient Iran, and our partners' keepsakes. Order with the \u201cBuy with PayPal\u201d button under each product.",
+          crossToShop: "To browse and buy keepsakes of ancient Iran, visit the Mehr Iran Dokht Shop.",
+          crossToCulture: "To read and listen to the books and history of ancient Iran, visit the Cultural & Historical Section.",
           soonPill: "Opening soon",
           navAria: "Page sections",
           navHome: "Home",
@@ -12177,7 +12343,24 @@
         fr: {
           docTitle: "Mehr Iran Dokht — Bientôt",
           brandName: "Mehr Iran Dokht",
-          brandSub: "La boutique en ligne d'Elnaz",
+          brandSub: "Section culturelle et historique \u2022 Boutique",
+          docTitle: "Mehr Iran Dokht \u2014 Section culturelle et historique et boutique",
+          siteGateway: "Entr\u00e9e principale",
+          siteCulture: "Section culturelle et historique",
+          siteShop: "Boutique Mehr Iran Dokht",
+          navShopHome: "Accueil de la boutique",
+          navBooks: "Livres anciens",
+          gwLead: "Mehr Iran Dokht a d\u00e9sormais deux sections distinctes. Choisissez o\u00f9 vous voulez aller :",
+          gwCultureKicker: "Premi\u00e8re section",
+          gwShopKicker: "Deuxi\u00e8me section",
+          gwCultureText: "Shahnameh, Avesta, les Gathas et Les Mille et Une Nuits ; le calendrier imp\u00e9rial, les f\u00eates anciennes, les monuments, les tapis et les cr\u00e9atures l\u00e9gendaires d'Iran \u2014 \u00e0 lire et \u00e0 \u00e9couter, de ma propre voix.",
+          gwCultureBtn: "Entrer dans la section culturelle et historique",
+          gwShopText: "Chapeaux pillbox Lion-et-Soleil, gilets et \u00e9pinglettes en m\u00e9tal de l'Iran ancien, ainsi que les souvenirs de nos partenaires \u2014 \u00e0 d\u00e9couvrir et \u00e0 acheter.",
+          gwShopBtn: "Entrer dans la boutique",
+          cultureIndexTitle: "La section culturelle et historique \u2014 par o\u00f9 commencer ?",
+          shopHeroLead: "Voici la boutique \u00e0 elle seule : chapeaux pillbox, gilets et \u00e9pinglettes de l'Iran ancien, et les souvenirs de nos partenaires. Commandez avec le bouton \u00ab Acheter avec PayPal \u00bb sous chaque produit.",
+          crossToShop: "Pour d\u00e9couvrir et acheter des souvenirs de l'Iran ancien, visitez la boutique Mehr Iran Dokht.",
+          crossToCulture: "Pour lire et \u00e9couter les livres et l'histoire de l'Iran ancien, visitez la section culturelle et historique.",
           soonPill: "Ouverture bientôt",
           navAria: "Sections de la page",
           navHome: "Accueil",
@@ -16132,17 +16315,17 @@
     <script>
       /* ---------- Separate pages: show one section at a time ---------- */
       (function () {
-        var VIEWS = ["avesta", "gathas", "shahnameh", "history", "calendar", "nights", "festivals", "festivals-guide", "monuments", "peoples", "peoples-customs", "carpets", "architecture", "govahgiri", "inventions", "creatures", "heroes", "schools", "films", "ideas", "app", "home", "support", "contact", "privacy", "books"];
+        var VIEWS = ["avesta", "gathas", "shahnameh", "history", "calendar", "nights", "festivals", "festivals-guide", "monuments", "peoples", "peoples-customs", "carpets", "architecture", "govahgiri", "inventions", "creatures", "heroes", "schools", "films", "ideas", "app", "home", "support", "contact", "privacy", "books", "gateway", "shop"];
         var panels = document.querySelectorAll("[data-view]");
         var navLinks = document.querySelectorAll("[data-view-link]");
-        var current = "home";
+        var current = "gateway";
 
         function viewOf(hash) {
           var name = (hash || "").replace(/^#/, "");
           for (var i = 0; i < VIEWS.length; i++) if (VIEWS[i] === name) return name;
-          return "home";
+          return "gateway";
         }
-        function pageOf(view) { return view === "ideas" ? "home" : view; }
+        function pageOf(view) { return view === "ideas" ? "shop" : view; }
 
         function show(view, scrollTarget) {
           current = view;
@@ -16156,6 +16339,15 @@
             navLinks[j].classList.toggle("active", on);
             if (on) navLinks[j].setAttribute("aria-current", "page");
             else navLinks[j].removeAttribute("aria-current");
+          }
+          var site = page === "shop" ? "shop" : page === "gateway" ? "gateway" : "culture";
+          document.body.setAttribute("data-site", site);
+          var siteLinks = document.querySelectorAll("[data-site-link]");
+          for (var sIdx = 0; sIdx < siteLinks.length; sIdx++) {
+            var sOn = siteLinks[sIdx].getAttribute("data-site-link") === site;
+            siteLinks[sIdx].classList.toggle("site-on", sOn);
+            if (sOn) siteLinks[sIdx].setAttribute("aria-current", "page");
+            else if (siteLinks[sIdx].getAttribute("data-view-link") !== view) siteLinks[sIdx].removeAttribute("aria-current");
           }
           var target = null;
           if (scrollTarget) target = document.getElementById(scrollTarget);
@@ -16183,7 +16375,7 @@
           if (anchors[a].hasAttribute("data-view-link")) continue;
           anchors[a].addEventListener("click", function (e) {
             var id = (this.getAttribute("href") || "").replace(/^#/, "");
-            if (!id) { e.preventDefault(); go("home", true); return; }
+            if (!id) { e.preventDefault(); go("gateway", true); return; }
             for (var v = 0; v < VIEWS.length; v++) {
               if (VIEWS[v] === id) { e.preventDefault(); go(id, true); return; }
             }
