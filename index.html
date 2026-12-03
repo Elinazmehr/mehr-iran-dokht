@@ -1003,13 +1003,18 @@
       .variant-btn.active { border-color: var(--gold-bright); background: color-mix(in srgb, var(--gold-bright) 20%, transparent); }
       @media (max-width: 900px) { .product-grid.tiles-ready { grid-template-columns: repeat(3, 1fr); } }
       @media (max-width: 700px) { .product-grid.tiles-ready { grid-template-columns: repeat(2, 1fr); gap: .6rem; } }
-      /* Full product details overlay */
+      /* Full product details overlay — laid out like a product page:
+         the product's photos on top (beside the details on wide
+         screens), then title, a prominent price, the colour options,
+         one big buy button, a «جزئیات» box, the full description,
+         «ارسال و شرایط» and a «فروشنده / سازنده» card. On phones the
+         overlay becomes a full-screen sheet. */
       .product-modal { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 1rem; }
       .product-modal-backdrop { position: absolute; inset: 0; background: rgba(10, 21, 44, .62); }
       .product-modal-panel {
-        position: relative; width: 100%; max-width: 620px; max-height: 88vh; overflow-y: auto;
+        position: relative; width: 100%; max-width: 640px; max-height: 88vh; overflow-y: auto;
         background: var(--surface); color: var(--ink); border: 1.5px solid var(--gold-bright);
-        border-radius: 20px; padding: 1.1rem 1.2rem 1.4rem; box-shadow: var(--shadow);
+        border-radius: 20px; padding: 1.1rem 1.2rem 1.5rem; box-shadow: var(--shadow);
       }
       .product-modal-close {
         position: sticky; top: 0; z-index: 2; margin-inline-start: auto; width: fit-content;
@@ -1018,19 +1023,58 @@
         border-radius: 999px; padding: .1rem .9rem; font-size: .88rem; font-weight: 800; line-height: 1.9;
       }
       .product-modal-close:hover { background: var(--gold-bright); color: #1e3570; }
+      .pd-tpl[hidden] { display: none !important; }
       .product-modal-media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 42%; border-radius: 14px; border: 1px solid var(--line); }
       .product-modal-media .product-ph { border-radius: 14px; border: 1px solid var(--line); }
+      /* The extra detail photos join the main photo as a gallery strip */
+      .product-modal-media .vest-extra-photos { margin-top: .6rem; }
       .product-modal-body { display: flex; flex-direction: column; gap: .55rem; margin-top: 1rem; }
-      .product-modal-body h3 { margin: 0; font-size: 1.25rem; font-weight: 900; line-height: 1.6; }
+      .product-modal-body h3 { margin: 0; font-size: 1.4rem; font-weight: 900; line-height: 1.6; }
       .product-modal-body p { margin: 0; font-size: .95rem; line-height: 1.9; color: var(--ink-soft); }
-      .product-modal-body .product-price { font-size: 1.2rem; }
+      .product-modal-body .product-price { font-size: 1.65rem; line-height: 1.45; }
       .product-modal-body .vest-sizes-label { color: var(--accent); }
       .product-modal-body .product-ship { color: var(--ink); }
       .product-modal-body .product-msg { color: var(--gold); }
-      /* The repeated buy button under the price spans the overlay width
-         so it is unmissable and easy to tap, especially on phones. */
-      .product-modal-body .product-order-top { align-self: stretch; justify-content: center; margin-top: 0; }
+      /* Colour options as generous, easy-to-tap chips */
+      .product-modal-body .variant-picker { gap: .5rem; margin-top: .2rem; }
+      .product-modal-body .variant-btn { padding: .3rem .95rem; font-size: .92rem; }
+      /* One big buy button under the price, spanning the full width so
+         it is unmissable and easy to tap, especially on phones. */
+      .product-modal-body .product-order-top { align-self: stretch; justify-content: center; margin-top: .4rem; min-height: 3.3rem; padding: .55rem 1.3rem; font-size: 1.06rem; border-radius: 999px; }
+      /* Product-page sections: «جزئیات», description, «ارسال و شرایط»,
+         «فروشنده / سازنده» */
+      .pd-section { margin-top: 1.25rem; border-top: 1px solid var(--line); padding-top: .95rem; display: flex; flex-direction: column; gap: .55rem; }
+      .pd-title { margin: 0; font-size: 1.12rem; font-weight: 900; line-height: 1.7; color: var(--ink); }
+      .pd-details-box {
+        border: 1.5px solid color-mix(in srgb, var(--gold-bright) 55%, transparent);
+        background: var(--surface-2); border-radius: 14px; padding: .85rem .95rem;
+        display: flex; flex-direction: column; gap: .55rem;
+      }
+      .pd-details-box .vest-size-table { background: var(--surface); border-radius: 8px; }
+      .product-facts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .4rem; }
+      .product-facts li { position: relative; font-size: .93rem; font-weight: 700; line-height: 1.85; color: var(--ink); padding-inline-start: 1.05rem; }
+      .product-facts li::before { content: ""; position: absolute; inset-inline-start: .12rem; top: .68em; width: .42rem; height: .42rem; background: var(--gold-bright); transform: rotate(45deg); }
+      .pd-seller-card {
+        background: linear-gradient(160deg, var(--court), var(--court-2));
+        border: 1.5px solid var(--gold-bright); border-radius: 14px;
+        padding: 1.05rem 1.1rem; text-align: center;
+        display: flex; flex-direction: column; align-items: center; gap: .35rem;
+      }
+      .pd-seller-name { color: var(--gold-bright); font-size: 1.3rem; font-weight: 900; line-height: 1.7; }
+      .pd-seller-card .product-msg { color: var(--court-soft); }
       body.modal-open { overflow: hidden; }
+      /* Wide screens: photos and details side by side, like a shop page */
+      @media (min-width: 920px) {
+        .product-modal-panel { max-width: 1060px; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); column-gap: 1.7rem; align-items: start; }
+        .product-modal-close { grid-column: 1 / -1; }
+        .product-modal-media { position: sticky; top: 3.2rem; }
+        .product-modal-body { margin-top: 0; }
+      }
+      /* Phones: the product page fills the whole screen */
+      @media (max-width: 700px) {
+        .product-modal { padding: 0; }
+        .product-modal-panel { max-width: none; max-height: 100dvh; height: 100dvh; border-radius: 0; border-inline: 0; padding: 1rem 1rem 1.7rem; }
+      }
 
       /* ---------- Full-screen photo viewer ----------
          Every photo inside the product overlay (the main photo and the
@@ -1745,6 +1789,9 @@
               <div class="product-imgwrap"><img data-variant="blue" draggable="false" src="assets/hat-blue.jpg" data-i18n-alt="hatBlueAlt" alt="کلاه پیل‌باکس نمدی آبی درباری با آرم طلایی شیر و خورشید بر پهلوی آن، روی زمینه‌ی کرم روشن" loading="lazy" /><img data-variant="red" draggable="false" src="assets/hat-red.jpg" data-i18n-alt="hatRedAlt" alt="کلاه پیل‌باکس نمدی قرمز زرشکی با آرم طلایی شیر و خورشید بر پهلوی آن، روی زمینه‌ی کرم روشن" loading="lazy" hidden /><img data-variant="pink" draggable="false" src="assets/hat-pink.jpg" data-i18n-alt="hatPinkAlt" alt="کلاه پیل‌باکس نمدی صورتی ملیح با آرم طلایی شیر و خورشید بر پهلوی آن، روی زمینه‌ی کرم روشن" loading="lazy" hidden /><span class="product-preorder" data-i18n="hatPreorder">موجود</span></div>
               <div class="product-body">
                 <h3 data-i18n="hatTitle">کلاه پیل‌باکس نمدی — شیر و خورشید</h3>
+                <ul class="product-facts">
+                  <li data-i18n="hatFact">جنس: نمد</li>
+                </ul>
                 <div class="variant-picker" role="group" data-i18n-aria="colorAria" aria-label="برگزیدن رنگ">
                   <span class="variant-label" data-i18n="colorLabel">رنگ</span>
                   <button type="button" class="variant-btn active" data-variant-btn="blue" aria-pressed="true"><i class="variant-dot" style="background:#24407c" aria-hidden="true"></i><span data-i18n="colorRoyalBlue">آبی درباری</span></button>
@@ -1765,6 +1812,9 @@
               <div class="product-imgwrap"><img data-variant="blue" draggable="false" src="assets/vest-blue.jpg" data-i18n-alt="vestBlueAlt" alt="جلیقه مخمل زنانه به رنگ آبی درباری با نوار ساتن و سه دکمه، در برابر فرش ایرانی" loading="lazy" /><img data-variant="red" draggable="false" src="assets/vest-red.jpg" data-i18n-alt="vestRedAlt" alt="جلیقه مخمل زنانه به رنگ قرمز زرشکی با نوار ساتن و سه دکمه، در برابر فرش ایرانی" loading="lazy" hidden /><span class="product-preorder" data-i18n="vestPreorder">پیش‌فروش</span></div>
               <div class="product-body">
                 <h3 data-i18n="vestTitle">جلیقه مخمل</h3>
+                <ul class="product-facts">
+                  <li data-i18n="vestFact">جنس: مخمل، با نوار ساتن هم‌رنگ</li>
+                </ul>
                 <div class="variant-picker" role="group" data-i18n-aria="colorAria" aria-label="برگزیدن رنگ">
                   <span class="variant-label" data-i18n="colorLabel">رنگ</span>
                   <button type="button" class="variant-btn active" data-variant-btn="blue" aria-pressed="true"><i class="variant-dot" style="background:#24407c" aria-hidden="true"></i><span data-i18n="colorRoyalBlue">آبی درباری</span></button>
@@ -1804,6 +1854,9 @@
                   <img draggable="false" src="assets/vest-jacquard-fabric.jpg" data-i18n-alt="vestJacqFabricAlt" alt="نمای نزدیک پارچه‌ی ژاکارد گل‌دار کرم با نقش‌های طلایی" loading="lazy" />
                 </div>
                 <h3 data-i18n="vestJacqTitle">جلیقه ژاکارد کرم طلایی</h3>
+                <ul class="product-facts">
+                  <li data-i18n="jacqFact">جنس: پارچه‌ی ژاکارد گل‌دار</li>
+                </ul>
                 <p data-i18n="vestJacqText">جلیقه‌ای از پارچه‌ی ژاکارد گل‌دار کرم با نقش‌های طلایی؛ یقه‌ی هفت، چهار دکمه و یک جیب روی سینه — سبکی شیک و کلاسیک.</p>
                 <p class="vest-sizes-label" data-i18n="vestSizesTitle">سایزها</p>
                 <table class="vest-size-table">
@@ -1833,9 +1886,12 @@
                   <img draggable="false" src="assets/vest-mehrgol-back.webp" data-i18n-alt="vestMehrBackAlt" alt="نمای پشت جلیقه مهر و گل از پارچه‌ی سفید ژاکارد، روی فرش آبی ایرانی" loading="lazy" />
                 </div>
                 <h3 data-i18n="vestMehrTitle">جلیقه مهر و گل</h3>
+                <ul class="product-facts">
+                  <li data-i18n="mehrFact">جنس: ۱۰۰٪ پلی‌استر — آستردار و قابل شستشو با ماشین</li>
+                </ul>
                 <p data-i18n="vestMehrText">جلیقه‌ی کوتاهِ جلو باز با گلدوزی‌های رنگی روی زمینه‌ی سفید ژاکارد. طرح‌های این جلیقه دوخته‌شده (گلدوزی واقعی) هستند. قد جلیقه کوتاه است و تا روی کمر می‌رسد: قد سایز مدیوم ۴۴ سانتی‌متر. جنس: ۱۰۰٪ پلی‌استر، آستردار، قابل شستشو با ماشین.</p>
                 <p class="vest-sizes-label" data-i18n="vestSizesTitle">سایزها</p>
-                <p data-i18n="vestMehrSizes">سایزبندی: XS تا XXL — اندازه‌ی مدیوم: دور سینه ۱۰۱ سانتی‌متر، قد ۴۴ سانتی‌متر.</p>
+                <p class="product-sizes-note" data-i18n="vestMehrSizes">سایزبندی: XS تا XXL — اندازه‌ی مدیوم: دور سینه ۱۰۱ سانتی‌متر، قد ۴۴ سانتی‌متر.</p>
                 <span class="product-price" data-i18n="vestMehrPrice">۲۲ دلار کانادا</span>
                 <a class="btn btn-accent product-order gold" href="https://paypal.me/mehrnazmoghaddam/22CAD" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg><span data-i18n="orderBtn">خرید با PayPal</span></a>
                 <p class="product-ship" data-i18n="shipNote">بعد از پرداخت، اسم و آدرس پستی‌تون رو از صفحه‌ی «پیوند با من» بفرستید تا سفارشتون ارسال بشه.</p>
@@ -1847,6 +1903,9 @@
               <img draggable="false" src="assets/pin-shahbaz.jpg" data-i18n-alt="prod1Alt" alt="بج فلزی طلایی شهباز روی میز چوبی قدیمی؛ بج چهارگوش طلایی با نقش عقاب بال‌گشوده‌ی درفش شهبازی هخامنشی و حاشیه‌ی مثلثی" loading="lazy" />
               <div class="product-body">
                 <h3 data-i18n="prod1Title">بج فلزی طلایی «شهباز — درفش شهبازی»</h3>
+                <ul class="product-facts">
+                  <li data-i18n="pinFact">جنس: فلز</li>
+                </ul>
                 <p data-i18n="prod1Text">شهباز، عقاب طلایی بال‌گشوده، درفش شاهنشاهی هخامنشیان بود؛ نشانی که بر فراز چوبی بلند پیشاپیش شاه و سپاه ایران برافراشته می‌شد و نماد فرّ و شکوه پادشاهی، قدرت و پیروزی بود. این نشان از کهن‌ترین نمادهای ایران‌زمین است و بر آثار و سکه‌های باستانی دیده می‌شود. این بج فلزی طلایی، همان شهباز باستانی را در قاب چهارگوش با حاشیه‌ی مثلثی نشان می‌دهد.</p>
                 <span class="product-price" data-i18n="prodPrice">۷ دلار کانادا</span>
                 <span class="product-avail"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span data-i18n="prodAvailOut">موجود در خارج از ایران</span></span>
@@ -1861,6 +1920,9 @@
               <img draggable="false" src="assets/pin-bull.jpg" data-i18n-alt="prod2Alt" alt="بج فلزی نقره‌ای گاو دوسر تخت جمشید روی میز چوبی قدیمی؛ نقش سرستون سنگی گاو دوسر تالار آپادانای تخت جمشید" loading="lazy" />
               <div class="product-body">
                 <h3 data-i18n="prod2Title">بج فلزی نقره‌ای «گاو دوسر تخت جمشید»</h3>
+                <ul class="product-facts">
+                  <li data-i18n="pinFact">جنس: فلز</li>
+                </ul>
                 <p data-i18n="prod2Text">این گاو دوسر، سرستون سنگی تالار آپادانای تخت جمشید است؛ دو گاو زانو‌زده و پشت‌به‌پشت که ستون‌های چوبی سقف تالار بر سر آن‌ها تکیه داشت. گاو در ایران باستان نماد قدرت و نگهبانی بود و این سرستون از نمادین‌ترین یادگارهای تخت جمشید است. این بج فلزی نقره‌ای، همان سرستون باشکوه را در اندازه‌ای کوچک بازسازی کرده است.</p>
                 <span class="product-price" data-i18n="prodPrice">۷ دلار کانادا</span>
                 <span class="product-avail"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span data-i18n="prodAvailOut">موجود در خارج از ایران</span></span>
@@ -1884,6 +1946,9 @@
                 <div class="product-imgwrap"><img draggable="false" src="assets/persis-giftset.webp" data-i18n-alt="persisGiftAlt" alt="بسته‌ی یادگار شاهنامه برای کودکان پرسیس کالکشن؛ دو کتاب دوزبانه‌ی شاهنامه، پازل، تندیسک استوانه‌ی کوروش و دستبند" loading="lazy" /><span class="product-preorder" data-i18n="persisBadge">همکار ما</span></div>
                 <div class="product-body">
                   <h3 data-i18n="persisGiftTitle">بسته‌ی یادگار شاهنامه برای کودکان — پرسیس کالکشن</h3>
+                  <ul class="product-facts">
+                    <li data-i18n="giftFact">مناسب برای کودکان پنج سال به بالا</li>
+                  </ul>
                   <p data-i18n="persisGiftText">دو کتاب دوزبانه‌ی پارسی و انگلیسی از شاهنامه (داستان‌های جمشید)، یک پازل ۲۷۰ تکه، تندیسک استوانه‌ی کوروش و دستبندی با رنگ‌های پرچم ایران؛ در جعبه‌ای آماده‌ی پیشکش، برای کودکان پنج سال به بالا.</p>
                   <span class="product-price" data-i18n="persisGiftPrice">۵۴ پوند</span>
                   <a class="btn btn-accent product-order gold" href="https://www.persiscollection.com/product/persian-heritage-gift-set-for-kids-2-shahnameh-books-puzzle-cyrus-cylinder-iran-flag-bracelet/" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg><span data-i18n="persisBuyBtn">خرید از پرسیس کالکشن</span></a>
@@ -1894,6 +1959,10 @@
                 <div class="product-imgwrap"><img draggable="false" src="assets/persis-scarf.webp" data-i18n-alt="persisScarfAlt" alt="روسری نخی شاهنامه پرسیس کالکشن با نگاره‌های سیمرغ و نبرد قارن و برمان" loading="lazy" /><span class="product-preorder" data-i18n="persisBadge">همکار ما</span></div>
                 <div class="product-body">
                   <h3 data-i18n="persisScarfTitle">روسری شاهنامه با نگاره‌ی سیمرغ — پرسیس کالکشن</h3>
+                  <ul class="product-facts">
+                    <li data-i18n="scarfFactMat">جنس: نخی</li>
+                    <li data-i18n="scarfFactSize">اندازه: ۷۲ سانتی‌متر</li>
+                  </ul>
                   <p data-i18n="persisScarfText">روسری کوچک نخی، ۷۲ سانتی‌متر، با دو نگاره از شاهنامه: سیمرغ و نبرد قارن و برمان؛ پوشیدنی‌ای از دل کتاب‌های کهن ایران.</p>
                   <span class="product-price" data-i18n="persisScarfPrice">۲۵ پوند</span>
                   <a class="btn btn-accent product-order gold" href="https://www.persiscollection.com/product/shahnameh-persian-scarf-cotton-mini-scarf-with-epic-persian-artwork/" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg><span data-i18n="persisBuyBtn">خرید از پرسیس کالکشن</span></a>
@@ -1904,6 +1973,9 @@
                 <div class="product-imgwrap"><img draggable="false" src="assets/persis-encyclopedia.webp" data-i18n-alt="persisEncycAlt" alt="جلد دایرةالمعارف مصور شاهنامه با نگاره‌ی سوارکار پهلوان و نشان‌های طلایی" loading="lazy" /><span class="product-preorder" data-i18n="persisBadge">همکار ما</span></div>
                 <div class="product-body">
                   <h3 data-i18n="persisEncycTitle">دایرةالمعارف مصور شاهنامه — پرسیس کالکشن</h3>
+                  <ul class="product-facts">
+                    <li data-i18n="encycFact">۳۷۶ صفحه، ۸۹۳ نگاره و ۱۱ نقشه</li>
+                  </ul>
                   <p data-i18n="persisEncycText">کتابی مرجع و نگاره‌مند درباره‌ی جهان شاهنامه: ۳۷۶ صفحه، ۸۹۳ نگاره و ۱۱ نقشه، نوشته‌ی یاسر مالی با راهنمایی علمی دکتر سجاد آیدنلو؛ یاری‌رسان خواندن شاهنامه برای دوستداران و گردآورندگان.</p>
                   <span class="product-price" data-i18n="persisEncycPrice">۱۸۰ پوند</span>
                   <a class="btn btn-accent product-order gold" href="https://www.persiscollection.com/product/shahnameh-illustrated-encyclopedia-book/" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg><span data-i18n="persisBuyBtn">خرید از پرسیس کالکشن</span></a>
@@ -8527,6 +8599,14 @@
       <div class="product-modal-backdrop" data-product-close></div>
       <div class="product-modal-panel">
         <button type="button" class="product-modal-close" data-product-close><span aria-hidden="true">✕</span><span data-i18n="productClose">بستن</span></button>
+        <div class="pd-tpl" hidden aria-hidden="true">
+          <h4 class="pd-title" data-i18n="pdDetails">جزئیات</h4>
+          <h4 class="pd-title" data-i18n="pdDesc">توضیحات</h4>
+          <h4 class="pd-title" data-i18n="pdShipping">ارسال و شرایط</h4>
+          <h4 class="pd-title" data-i18n="pdSeller">فروشنده / سازنده</h4>
+          <span class="pd-seller-name" data-i18n="sellerOwnName">مهر ایران دخت</span>
+          <span class="pd-seller-name" data-i18n="sellerPersisName">پرسیس کالکشن</span>
+        </div>
         <div class="product-modal-media" id="productModalMedia"></div>
         <div class="product-modal-body" id="productModalBody"></div>
       </div>
@@ -8670,23 +8750,82 @@
             if (title) bodyBox.appendChild(title.cloneNode(true));
             if (price) bodyBox.appendChild(price.cloneNode(true));
           }
-          /* The buy button is repeated once at the very top of the
-             details, right under the price, so it is seen without
-             scrolling the overlay; the original button stays further
-             down as well. The clone uses the card's own order link —
-             the one link shared by all of a product's colour variants. */
+          /* The stored details are laid out as a full product page:
+             the extra photos join the main photo as a gallery, then the
+             colour options, one big buy button under the price (the
+             card's own order link, unchanged), a «جزئیات» box with the
+             product's facts and sizes, the full description, the
+             «ارسال و شرایط» notes and a «فروشنده / سازنده» card.
+             Every piece is the product's own existing content — only
+             re-ordered and grouped, nothing added or rewritten. */
+          var tpl = modal.querySelector(".pd-tpl");
+          function tplClone(key) {
+            var el = tpl ? tpl.querySelector('[data-i18n="' + key + '"]') : null;
+            return el ? el.cloneNode(true) : null;
+          }
+          function pdSection(key) {
+            var sec = document.createElement("section");
+            sec.className = "pd-section";
+            var h = tplClone(key);
+            if (h) sec.appendChild(h);
+            return sec;
+          }
+          var options = null, buyBtn = null, isPersis = false;
+          var galleryItems = [], detailItems = [], descItems = [], shipItems = [], sellerItems = [];
           if (store) {
-            var orderBtn = store.querySelector(".product-order");
-            if (orderBtn) {
-              var topBtn = orderBtn.cloneNode(true);
-              topBtn.classList.add("product-order-top");
-              bodyBox.appendChild(topBtn);
+            var sk = store.children;
+            for (var i = 0; i < sk.length; i++) {
+              var el = sk[i], cl = el.classList;
+              if (cl.contains("product-order")) {
+                if (!buyBtn) buyBtn = el.cloneNode(true);
+                if ((el.getAttribute("href") || "").indexOf("persiscollection.com") !== -1) isPersis = true;
+              } else if (cl.contains("variant-picker")) {
+                options = el.cloneNode(true);
+              } else if (cl.contains("vest-extra-photos")) {
+                galleryItems.push(el.cloneNode(true));
+              } else if (cl.contains("product-facts") || cl.contains("vest-sizes-label") || cl.contains("vest-size-table") || cl.contains("product-sizes-note") || cl.contains("product-avail")) {
+                detailItems.push(el.cloneNode(true));
+              } else if (cl.contains("product-ship") || cl.contains("product-note")) {
+                shipItems.push(el.cloneNode(true));
+              } else if (cl.contains("product-msg")) {
+                sellerItems.push(el.cloneNode(true));
+              } else {
+                descItems.push(el.cloneNode(true));
+              }
             }
           }
-          if (store) {
-            var kids = store.children;
-            for (var i = 0; i < kids.length; i++) bodyBox.appendChild(kids[i].cloneNode(true));
+          for (var g = 0; g < galleryItems.length; g++) mediaBox.appendChild(galleryItems[g]);
+          if (options) bodyBox.appendChild(options);
+          if (buyBtn) {
+            buyBtn.classList.add("product-order-top");
+            bodyBox.appendChild(buyBtn);
           }
+          if (detailItems.length) {
+            var dsec = pdSection("pdDetails");
+            var dbox = document.createElement("div");
+            dbox.className = "pd-details-box";
+            for (var d = 0; d < detailItems.length; d++) dbox.appendChild(detailItems[d]);
+            dsec.appendChild(dbox);
+            bodyBox.appendChild(dsec);
+          }
+          if (descItems.length) {
+            var xsec = pdSection("pdDesc");
+            for (var x = 0; x < descItems.length; x++) xsec.appendChild(descItems[x]);
+            bodyBox.appendChild(xsec);
+          }
+          if (shipItems.length) {
+            var ssec = pdSection("pdShipping");
+            for (var s = 0; s < shipItems.length; s++) ssec.appendChild(shipItems[s]);
+            bodyBox.appendChild(ssec);
+          }
+          var sellerSec = pdSection("pdSeller");
+          var sellerCard = document.createElement("div");
+          sellerCard.className = "pd-seller-card";
+          var sellerName = tplClone(isPersis ? "sellerPersisName" : "sellerOwnName");
+          if (sellerName) sellerCard.appendChild(sellerName);
+          for (var m = 0; m < sellerItems.length; m++) sellerCard.appendChild(sellerItems[m]);
+          sellerSec.appendChild(sellerCard);
+          bodyBox.appendChild(sellerSec);
           var activeBtn = bodyBox.querySelector("[data-variant-btn].active") || bodyBox.querySelector("[data-variant-btn]");
           if (activeBtn) selectVariant(activeBtn.getAttribute("data-variant-btn"));
           /* The overlay's photos open in the photo viewer, so make them
@@ -8867,6 +9006,21 @@
           photoPrev: "Previous photo",
           photoNext: "Next photo",
           photoZoomHint: "Tap the photo to zoom in and see the details",
+          pdDetails: "Details",
+          pdDesc: "Description",
+          pdShipping: "Shipping & terms",
+          pdSeller: "Seller / maker",
+          sellerOwnName: "Mehr Iran Dokht",
+          sellerPersisName: "Persis Collection",
+          hatFact: "Material: felt",
+          vestFact: "Material: velvet, with matching satin trim",
+          jacqFact: "Material: floral jacquard fabric",
+          mehrFact: "Material: 100% polyester — lined and machine washable",
+          pinFact: "Material: metal",
+          giftFact: "For children aged five and up",
+          scarfFactMat: "Material: cotton",
+          scarfFactSize: "Size: 72 cm",
+          encycFact: "376 pages, 893 illustrations and 11 maps",
           buyNoteLabel: "Buying note:",
           buyNote: "Payment is made on PayPal's official page, with each product's price already filled in: CA$30 for each hat and CA$7 for each pin. After paying, send the product's name, your name and your mailing address through the Contact page so I can send your order.",
           prodSoon: "Coming soon",
@@ -11978,6 +12132,21 @@
           photoPrev: "Photo précédente",
           photoNext: "Photo suivante",
           photoZoomHint: "Touchez la photo pour l'agrandir et voir les détails",
+          pdDetails: "Détails",
+          pdDesc: "Description",
+          pdShipping: "Livraison et conditions",
+          pdSeller: "Vendeur / créateur",
+          sellerOwnName: "Mehr Iran Dokht",
+          sellerPersisName: "Persis Collection",
+          hatFact: "Matériau : feutre",
+          vestFact: "Matériau : velours, avec bordure en satin assortie",
+          jacqFact: "Matériau : tissu jacquard floral",
+          mehrFact: "Matériau : 100 % polyester — doublé et lavable en machine",
+          pinFact: "Matériau : métal",
+          giftFact: "Pour les enfants dès cinq ans",
+          scarfFactMat: "Matériau : coton",
+          scarfFactSize: "Taille : 72 cm",
+          encycFact: "376 pages, 893 illustrations et 11 cartes",
           buyNoteLabel: "Note d'achat : ",
           buyNote: "Le paiement se fait sur la page officielle de PayPal, avec le prix de chaque produit déjà inscrit : 30 $ CA pour chaque chapeau et 7 $ CA pour chaque broche. Après le paiement, envoyez le nom du produit, votre nom et votre adresse postale via la page Contact pour que je puisse envoyer votre commande.",
           prodSoon: "Bientôt",
