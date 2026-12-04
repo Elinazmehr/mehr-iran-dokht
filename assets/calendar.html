@@ -231,6 +231,61 @@
       .device-card ol { margin: 0; padding-inline-start: 1.25rem; color: var(--ink-soft); font-size: .9rem; }
       .device-card ol li { padding: .12rem 0; }
       .back-row { margin-top: 1.6rem; text-align: center; }
+      /* ---------- Calendar install flow: gold install button + smart steps panel ---------- */
+      .cal-install-row { text-align: center; margin: 0 0 1.2rem; }
+      .cal-guide .cal-install-row { margin: .9rem 0 0; }
+      .cal-install-btn {
+        font-family: inherit; cursor: pointer;
+        background: var(--gold-bright); color: #221a04;
+        border: 1.5px solid var(--gold); border-radius: 999px;
+        padding: .35rem 1.9rem; min-height: 3.3rem;
+        font-size: 1.12rem; font-weight: 700; line-height: 1.7;
+        display: inline-flex; align-items: center; gap: .55rem;
+        box-shadow: 0 10px 24px rgba(143, 107, 20, .35);
+      }
+      .cal-install-btn:hover { filter: brightness(1.06); }
+      .cal-install-btn .ci-ico-a, .cal-install-btn .ci-ico-b { display: inline-flex; flex: none; }
+      .cal-install-btn.is-installed { background: var(--surface-2); color: var(--accent); border-color: var(--accent); box-shadow: none; cursor: default; }
+      body.ci-open { overflow: hidden; }
+      .ci-modal { position: fixed; inset: 0; z-index: 130; display: grid; place-items: center; padding: 1rem; }
+      .ci-backdrop { position: absolute; inset: 0; background: rgba(10, 21, 44, .62); }
+      .ci-card {
+        position: relative; width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto;
+        background: var(--surface); color: var(--ink); border: 1.5px solid var(--gold-bright);
+        border-radius: 20px; padding: 1.1rem 1.2rem 1.4rem; box-shadow: var(--shadow);
+      }
+      .ci-head { display: flex; align-items: flex-start; gap: .8rem; }
+      .ci-head h3 { margin: 0; flex: 1; font-size: 1.25rem; font-weight: 700; line-height: 1.6; color: var(--ink); }
+      .ci-x {
+        font-family: inherit; cursor: pointer; flex: none;
+        width: 2.3rem; height: 2.3rem; border-radius: 999px; display: grid; place-items: center;
+        background: var(--surface); color: var(--gold); border: 1.5px solid var(--gold-bright);
+      }
+      .ci-x:hover { background: var(--gold-bright); color: #1e3570; }
+      .ci-warn {
+        margin-top: 1rem; border: 1.5px solid var(--gold-bright); border-radius: 14px;
+        background: color-mix(in srgb, var(--gold-bright) 16%, var(--surface));
+        padding: .85rem 1rem;
+      }
+      .ci-warn b { display: block; font-size: 1.02rem; line-height: 1.7; color: var(--ink); }
+      .ci-warn p { margin: .25rem 0 0; font-size: .93rem; color: var(--ink-soft); }
+      .ci-note { margin: 1rem 0 0; color: var(--ink-soft); font-size: .95rem; }
+      .ci-sub { margin: 1.1rem 0 0; font-size: 1rem; font-weight: 700; line-height: 1.6; color: var(--accent); }
+      .ci-steps { list-style: none; margin: .8rem 0 0; padding: 0; display: flex; flex-direction: column; gap: .55rem; }
+      .ci-steps li {
+        display: flex; align-items: flex-start; gap: .6rem;
+        background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: .6rem .75rem;
+      }
+      .ci-num {
+        flex: none; width: 1.7rem; height: 1.7rem; border-radius: 999px; margin-top: .15rem;
+        background: var(--royal); color: var(--royal-ink); box-shadow: inset 0 0 0 1.5px var(--gold-bright);
+        display: grid; place-items: center; font-size: .95rem; font-weight: 700; line-height: 1;
+      }
+      .ci-ico { flex: none; width: 1.55rem; height: 1.55rem; margin-top: .2rem; color: var(--gold); display: grid; place-items: center; }
+      .ci-ico svg { width: 100%; height: 100%; }
+      .ci-txt { flex: 1; font-size: .96rem; line-height: 1.85; }
+      .ci-txt b { color: var(--accent); }
+      .ci-open-link { margin-top: .55rem; }
       footer { margin-top: 2.5rem; background: var(--court); border-top: 3px solid var(--gold-bright); }
       .foot-in { max-width: 880px; margin: 0 auto; padding: 1.2rem 1rem 1.4rem; text-align: center; color: var(--court-soft); font-size: .88rem; }
       .foot-in b { color: var(--gold-bright); display: block; font-size: 1rem; margin-bottom: .2rem; }
@@ -263,6 +318,14 @@
       <span class="kicker" data-t="kicker">گاهشمار کهن ایران</span>
       <h1 data-t="title">گاهشمار شاهنشاهی ایران — <em>با مناسبت‌های آیینی زرتشتی</em></h1>
       <p class="lead" data-t="intro">این گاهشمار، سال‌ها را از تاج‌گذاری کوروش بزرگ در سال ۵۵۹ پیش از میلاد می‌شمارد؛ سالش با نوروز آغاز می‌شود و همیشه ۱۱۸۰ سال از سال خورشیدی پیش‌تر است: سال ۱۴۰۵ خورشیدی، همان ۲۵۸۵ شاهنشاهی است. جشن‌های کهن، شش گاهنبار، روزهای نبر و مناسبت‌های ویژه‌ی زرتشتی، همه روی روزهای این گاهشمار نشسته‌اند.</p>
+
+      <div class="cal-install-row">
+        <button type="button" class="cal-install-btn" data-cal-install>
+          <span class="ci-ico-a"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M12 7.5v6"/><path d="M9.2 10.8 12 13.6l2.8-2.8"/></svg></span>
+          <span class="ci-ico-b" hidden><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.3 12.4 11 15l4.7-5.6"/></svg></span>
+          <span class="ci-label">نصب گاهشمار</span>
+        </button>
+      </div>
 
       <div class="cal-today">
         <span class="cal-day" id="calDayNum" aria-hidden="true">۱</span>
@@ -318,23 +381,12 @@
 
       <div class="cal-guide">
         <h3 data-t="soloGuideTitle">گاهشمار را روی گوشی‌ات بگذار</h3>
-        <div class="device-grid">
-          <div class="device-card">
-            <h4 data-t="soloIosTitle">آیفون (سافاری)</h4>
-            <ol>
-              <li data-t="soloIos1">همین صفحه را در سافاری باز کن</li>
-              <li data-t="soloIos2">دکمه‌ی اشتراک‌گذاری را بزن</li>
-              <li data-t="soloIos3">«افزودن به صفحه اصلی» را انتخاب کن</li>
-            </ol>
-          </div>
-          <div class="device-card">
-            <h4 data-t="soloAndTitle">اندروید (کروم)</h4>
-            <ol>
-              <li data-t="soloAnd1">همین صفحه را در کروم باز کن</li>
-              <li data-t="soloAnd2">منوی سه‌نقطه را بزن</li>
-              <li data-t="soloAnd3">«افزودن به صفحه اصلی» را انتخاب کن</li>
-            </ol>
-          </div>
+        <div class="cal-install-row">
+          <button type="button" class="cal-install-btn" data-cal-install>
+            <span class="ci-ico-a"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M12 7.5v6"/><path d="M9.2 10.8 12 13.6l2.8-2.8"/></svg></span>
+            <span class="ci-ico-b" hidden><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.3 12.4 11 15l4.7-5.6"/></svg></span>
+            <span class="ci-label">نصب گاهشمار</span>
+          </button>
         </div>
       </div>
 
@@ -345,6 +397,16 @@
     <footer>
       <div class="foot-in"><b data-t="brand">مهر ایران دخت</b><span data-t="footLine">گاهشمار شاهنشاهی ایران — جشن‌های کهن و مناسبت‌های زرتشتی</span></div>
     </footer>
+    <div class="ci-modal" id="calInstallModal" hidden role="dialog" aria-modal="true" aria-labelledby="calInstallTitle">
+      <div class="ci-backdrop" data-ci-close></div>
+      <div class="ci-card">
+        <div class="ci-head">
+          <h3 id="calInstallTitle" data-t="calInstallTitle">نصب گاهشمار روی گوشی</h3>
+          <button type="button" class="ci-x" data-ci-close aria-label="بستن"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+        </div>
+        <div id="calInstallBody"></div>
+      </div>
+    </div>
     <script>
       var MONTHS = {
         fa: ["فروردین", "اردیبهشت", "خرداد", "تیر", "امرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"],
@@ -369,6 +431,22 @@
           soloGuideTitle: "گاهشمار را روی گوشی‌ات بگذار",
           soloIosTitle: "آیفون (سافاری)", soloIos1: "همین صفحه را در سافاری باز کن", soloIos2: "دکمه‌ی اشتراک‌گذاری را بزن", soloIos3: "«افزودن به صفحه اصلی» را انتخاب کن",
           soloAndTitle: "اندروید (کروم)", soloAnd1: "همین صفحه را در کروم باز کن", soloAnd2: "منوی سه‌نقطه را بزن", soloAnd3: "«افزودن به صفحه اصلی» را انتخاب کن",
+          calInstallBtn: "نصب گاهشمار", calInstallTitle: "نصب گاهشمار روی گوشی", calInstallClose: "بستن", calInstalled: "گاهشمار نصب شده است",
+          ciWarnInAppTitle: "توجه: داخل این برنامه، نصب ممکن نیست",
+          ciWarnInApp: "این صفحه را داخل یک برنامه — مثل اینستاگرام، تلگرام یا واتس‌اپ — باز کرده‌ای. گزینه‌ی «افزودن به صفحه‌ی اصلی» آنجا اصلاً وجود ندارد؛ نخست باید صفحه را در مرورگر گوشی‌ات باز کنی:",
+          ciStepOpenBrowser: "از منوی سه‌نقطه (یا سه‌خط) گزینه‌ی «باز کردن در مرورگر» را بزن؛ در آیفون صفحه در سافاری و در اندروید در کروم باز می‌شود. بعد گام‌های پایین را انجام بده.",
+          ciWarnSafariTitle: "توجه: نصب فقط در سافاری ممکن است",
+          ciWarnSafari: "در آیفون و آیپد، گزینه‌ی «افزودن به صفحه‌ی اصلی» فقط در مرورگر سافاری هست؛ در کروم و مرورگرهای دیگر این گزینه اصلاً دیده نمی‌شود. نخست صفحه را در سافاری باز کن:",
+          ciStepOpenSafari: "از دکمه‌ی اشتراک‌گذاری یا منوی مرورگر، «باز کردن در سافاری» را بزن؛ بعد گام‌های پایین را انجام بده.",
+          ciShare: "دکمه‌ی اشتراک‌گذاری را در پایین سافاری بزن (چهارگوش با پیکان رو به بالا).",
+          ciScroll: "در فهرستی که باز می‌شود، <b>کمی به پایین بکش</b> — گزینه‌ی نصب پایین‌تر است و تا اسکرول نکنی دیده نمی‌شود.",
+          ciAddHome: "«افزودن به صفحه‌ی اصلی» را بزن.",
+          ciAdd: "بالا سمت راست، «افزودن» را بزن — تمام شد! گاهشمار روی صفحه‌ی اصلی گوشی‌ات است.",
+          ciDots: "منوی سه‌نقطه را در بالای کروم بزن.",
+          ciInstallApp: "«نصب برنامه» یا «افزودن به صفحه‌ی اصلی» را بزن.",
+          ciInstall: "«نصب» را بزن — تمام شد! گاهشمار روی صفحه‌ی اصلی گوشی‌ات است.",
+          ciDeskNote: "نصب روی گوشی انجام می‌شود: این صفحه را روی گوشی‌ات باز کن و دکمه‌ی «نصب گاهشمار» را بزن. گام‌ها برای هر گوشی این‌هاست:",
+          ciIosHead: "آیفون (سافاری)", ciAndHead: "اندروید (کروم)",
           backBtn: "بازگشت به سایت مهر ایران دخت",
           footLine: "گاهشمار شاهنشاهی ایران — جشن‌های کهن و مناسبت‌های زرتشتی",
           reminder: "یادآوری", impSuffix: " شاهنشاهی", daysWord: "روز", esfandSmall: "۲۹ روز · کبیسه ۳۰ روز",
@@ -441,6 +519,22 @@
           soloGuideTitle: "Put the calendar on your phone",
           soloIosTitle: "iPhone (Safari)", soloIos1: "Open this page in Safari", soloIos2: "Tap the Share button", soloIos3: "Choose “Add to Home Screen”",
           soloAndTitle: "Android (Chrome)", soloAnd1: "Open this page in Chrome", soloAnd2: "Tap the three-dot menu", soloAnd3: "Choose “Add to Home screen”",
+          calInstallBtn: "Install the calendar", calInstallTitle: "Put the calendar on your phone", calInstallClose: "Close", calInstalled: "The calendar is installed",
+          ciWarnInAppTitle: "Heads up: you can't install from inside this app",
+          ciWarnInApp: "You opened this page inside an app — such as Instagram, Telegram or WhatsApp. The “Add to Home Screen” option does not exist there at all; first you need to open the page in your phone's browser:",
+          ciStepOpenBrowser: "From the three-dot menu (or the three-line menu), choose “Open in browser” — on iPhone the page opens in Safari, on Android in Chrome. Then follow the steps below.",
+          ciWarnSafariTitle: "Heads up: installing works only in Safari",
+          ciWarnSafari: "On iPhone and iPad, “Add to Home Screen” exists only in the Safari browser; in Chrome and other browsers the option never appears. First open the page in Safari:",
+          ciStepOpenSafari: "From the Share button or the browser menu, choose “Open in Safari”; then follow the steps below.",
+          ciShare: "Tap the Share button at the bottom of Safari (the square with an arrow pointing up).",
+          ciScroll: "In the list that opens, <b>scroll down a little</b> — the install option is further down and stays hidden until you scroll.",
+          ciAddHome: "Tap “Add to Home Screen”.",
+          ciAdd: "Tap “Add” at the top right — done! The calendar is on your home screen.",
+          ciDots: "Tap the three-dot menu at the top of Chrome.",
+          ciInstallApp: "Tap “Install app” or “Add to Home screen”.",
+          ciInstall: "Tap “Install” — done! The calendar is on your home screen.",
+          ciDeskNote: "Installing is done on a phone: open this page on your phone and tap “Install the calendar”. The steps for each phone are:",
+          ciIosHead: "iPhone (Safari)", ciAndHead: "Android (Chrome)",
           backBtn: "Back to the Mehr Iran Dokht website",
           footLine: "The Imperial Calendar of Iran — ancient festivals and Zoroastrian observances",
           reminder: "Reminder", impSuffix: " Imperial", daysWord: "days", esfandSmall: "29 days · 30 in a leap year",
@@ -513,6 +607,22 @@
           soloGuideTitle: "Mettez le calendrier sur votre téléphone",
           soloIosTitle: "iPhone (Safari)", soloIos1: "Ouvrez cette page dans Safari", soloIos2: "Touchez le bouton Partager", soloIos3: "Choisissez « Ajouter à l'écran d'accueil »",
           soloAndTitle: "Android (Chrome)", soloAnd1: "Ouvrez cette page dans Chrome", soloAnd2: "Touchez le menu à trois points", soloAnd3: "Choisissez « Ajouter à l'écran d'accueil »",
+          calInstallBtn: "Installer le calendrier", calInstallTitle: "Mettre le calendrier sur votre téléphone", calInstallClose: "Fermer", calInstalled: "Le calendrier est installé",
+          ciWarnInAppTitle: "Attention : impossible d'installer depuis cette application",
+          ciWarnInApp: "Vous avez ouvert cette page dans une application — comme Instagram, Telegram ou WhatsApp. L'option « Ajouter à l'écran d'accueil » n'y existe tout simplement pas ; il faut d'abord ouvrir la page dans le navigateur de votre téléphone :",
+          ciStepOpenBrowser: "Dans le menu à trois points (ou à trois lignes), choisissez « Ouvrir dans le navigateur » — sur iPhone, la page s'ouvre dans Safari, sur Android dans Chrome. Suivez ensuite les étapes ci-dessous.",
+          ciWarnSafariTitle: "Attention : l'installation ne marche que dans Safari",
+          ciWarnSafari: "Sur iPhone et iPad, « Ajouter à l'écran d'accueil » n'existe que dans le navigateur Safari ; dans Chrome et les autres navigateurs, cette option n'apparaît jamais. Ouvrez d'abord la page dans Safari :",
+          ciStepOpenSafari: "Depuis le bouton Partager ou le menu du navigateur, choisissez « Ouvrir dans Safari » ; suivez ensuite les étapes ci-dessous.",
+          ciShare: "Touchez le bouton Partager en bas de Safari (le carré avec une flèche vers le haut).",
+          ciScroll: "Dans la liste qui s'ouvre, <b>faites défiler un peu vers le bas</b> — l'option d'installation est plus bas et reste cachée tant que vous ne faites pas défiler.",
+          ciAddHome: "Touchez « Ajouter à l'écran d'accueil ».",
+          ciAdd: "Touchez « Ajouter » en haut à droite — c'est fait ! Le calendrier est sur votre écran d'accueil.",
+          ciDots: "Touchez le menu à trois points en haut de Chrome.",
+          ciInstallApp: "Touchez « Installer l'application » ou « Ajouter à l'écran d'accueil ».",
+          ciInstall: "Touchez « Installer » — c'est fait ! Le calendrier est sur votre écran d'accueil.",
+          ciDeskNote: "L'installation se fait sur un téléphone : ouvrez cette page sur votre téléphone et touchez « Installer le calendrier ». Les étapes pour chaque téléphone :",
+          ciIosHead: "iPhone (Safari)", ciAndHead: "Android (Chrome)",
           backBtn: "Retour au site Mehr Iran Dokht",
           footLine: "Le calendrier impérial de l'Iran — fêtes anciennes et observances zoroastriennes",
           reminder: "Rappel", impSuffix: " impérial", daysWord: "jours", esfandSmall: "29 jours · 30 les années bissextiles",
@@ -998,6 +1108,164 @@
           renderAll();
         });
       }
+      /* ---------- Calendar install flow: native prompt on Android Chrome,
+         otherwise a steps panel that adapts to the visitor's browser.
+         Inside an in-app browser (Instagram, Telegram…) or a non-Safari
+         browser on iPhone, «Add to Home Screen» does not exist at all, so
+         those visitors get a prominent warning and «open in the right
+         browser» as step one. ---------- */
+      var CI_ICONS = {
+        share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="M8 6.8 12 3l4 3.8"/><path d="M5 12.5V19a1.6 1.6 0 0 0 1.6 1.6h10.8A1.6 1.6 0 0 0 19 19v-6.5"/></svg>',
+        open: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 11.5 12.5"/><path d="M20 14.5V19a1.6 1.6 0 0 1-1.6 1.6H5.6A1.6 1.6 0 0 1 4 19V6.6A1.6 1.6 0 0 1 5.6 5H10"/></svg>',
+        scroll: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13"/><path d="M6.5 11 12 16.5 17.5 11"/><path d="M5 21h14"/></svg>',
+        addHome: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8.5v7M8.5 12h7"/></svg>',
+        dots: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg>',
+        check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.3 12.4 11 15l4.7-5.6"/></svg>'
+      };
+      function ciEnv() {
+        var ua = navigator.userAgent || "";
+        var inApp = /Instagram|FBAN|FBAV|FB_IAB|FBIOS|Telegram|WhatsApp|MicroMessenger|Snapchat|TikTok|musical_ly|\bLine\//i.test(ua);
+        var ios = /iPhone|iPad|iPod/i.test(ua);
+        var android = /Android/i.test(ua);
+        var otherIosBrowser = /CriOS|FxiOS|EdgiOS|OPiOS/i.test(ua);
+        var safari = ios && !otherIosBrowser && /Safari/i.test(ua);
+        return { inApp: inApp, ios: ios, android: android, iosSafari: safari, iosNonSafari: ios && !safari };
+      }
+      function ciStep(n, icon, html) {
+        return '<li><span class="ci-num">' + num(n) + '</span><span class="ci-ico">' + CI_ICONS[icon] + '</span><span class="ci-txt">' + html + "</span></li>";
+      }
+      function ciSafariSteps(start) {
+        return ciStep(start, "share", T("ciShare")) + ciStep(start + 1, "scroll", T("ciScroll")) +
+          ciStep(start + 2, "addHome", T("ciAddHome")) + ciStep(start + 3, "check", T("ciAdd"));
+      }
+      function ciAndroidSteps(start) {
+        return ciStep(start, "dots", T("ciDots")) + ciStep(start + 1, "addHome", T("ciInstallApp")) + ciStep(start + 2, "check", T("ciInstall"));
+      }
+      function ciWarnHtml(titleKey, bodyKey) {
+        return '<div class="ci-warn" role="alert"><b>' + T(titleKey) + "</b><p>" + T(bodyKey) + "</p></div>";
+      }
+      function renderInstallBody() {
+        var body = document.getElementById("calInstallBody");
+        if (!body) return;
+        var env = ciEnv();
+        var h = "";
+        if (env.inApp) {
+          h += ciWarnHtml("ciWarnInAppTitle", "ciWarnInApp");
+          var steps = ciStep(1, "open", T("ciStepOpenBrowser"));
+          if (env.ios) steps += ciSafariSteps(2);
+          else if (env.android) steps += ciAndroidSteps(2);
+          h += '<ol class="ci-steps">' + steps + "</ol>";
+          if (!env.ios && !env.android) {
+            h += '<h4 class="ci-sub">' + T("ciIosHead") + '</h4><ol class="ci-steps">' + ciSafariSteps(2) + "</ol>";
+            h += '<h4 class="ci-sub">' + T("ciAndHead") + '</h4><ol class="ci-steps">' + ciAndroidSteps(2) + "</ol>";
+          }
+        } else if (env.iosNonSafari) {
+          h += ciWarnHtml("ciWarnSafariTitle", "ciWarnSafari");
+          h += '<ol class="ci-steps">' + ciStep(1, "open", T("ciStepOpenSafari")) + ciSafariSteps(2) + "</ol>";
+        } else if (env.iosSafari) {
+          h += '<ol class="ci-steps">' + ciSafariSteps(1) + "</ol>";
+        } else if (env.android) {
+          h += '<ol class="ci-steps">' + ciAndroidSteps(1) + "</ol>";
+        } else {
+          h += '<p class="ci-note">' + T("ciDeskNote") + "</p>";
+          h += '<h4 class="ci-sub">' + T("ciIosHead") + '</h4><ol class="ci-steps">' + ciSafariSteps(1) + "</ol>";
+          h += '<h4 class="ci-sub">' + T("ciAndHead") + '</h4><ol class="ci-steps">' + ciAndroidSteps(1) + "</ol>";
+        }
+        body.innerHTML = h;
+      }
+      var calModal = document.getElementById("calInstallModal");
+      function openInstallPanel() {
+        renderInstallBody();
+        if (!calModal) return;
+        calModal.hidden = false;
+        document.body.classList.add("ci-open");
+        var x = calModal.querySelector(".ci-x");
+        if (x && x.focus) x.focus();
+      }
+      function closeInstallPanel() {
+        if (!calModal) return;
+        calModal.hidden = true;
+        document.body.classList.remove("ci-open");
+      }
+      if (calModal) {
+        calModal.addEventListener("click", function (e) {
+          var t = e.target;
+          while (t && t !== calModal && !(t.getAttribute && t.getAttribute("data-ci-close"))) t = t.parentNode;
+          if (t && t.getAttribute && t.getAttribute("data-ci-close")) closeInstallPanel();
+        });
+      }
+      document.addEventListener("keydown", function (e) {
+        if ((e.key === "Escape" || e.keyCode === 27) && calModal && !calModal.hidden) closeInstallPanel();
+      });
+      var calDeferred = null;
+      var calIsInstalled = false;
+      try {
+        calIsInstalled = !!((window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true);
+      } catch (e) {}
+      window.addEventListener("beforeinstallprompt", function (e) {
+        e.preventDefault();
+        calDeferred = e;
+      });
+      window.addEventListener("appinstalled", function () {
+        calDeferred = null;
+        calIsInstalled = true;
+        syncInstallUi();
+        closeInstallPanel();
+      });
+      function syncInstallUi() {
+        var btns = document.querySelectorAll("[data-cal-install]");
+        for (var i = 0; i < btns.length; i++) {
+          var b = btns[i];
+          var label = b.querySelector(".ci-label");
+          var icoA = b.querySelector(".ci-ico-a");
+          var icoB = b.querySelector(".ci-ico-b");
+          if (calIsInstalled) {
+            b.classList.add("is-installed");
+            b.disabled = true;
+            if (label) label.textContent = T("calInstalled");
+            if (icoA) icoA.hidden = true;
+            if (icoB) icoB.hidden = false;
+          } else {
+            b.classList.remove("is-installed");
+            b.disabled = false;
+            if (label) label.textContent = T("calInstallBtn");
+            if (icoA) icoA.hidden = false;
+            if (icoB) icoB.hidden = true;
+          }
+        }
+        var x = document.querySelector(".ci-x");
+        if (x) x.setAttribute("aria-label", T("calInstallClose"));
+      }
+      var calInstallBtns = document.querySelectorAll("[data-cal-install]");
+      for (var cb = 0; cb < calInstallBtns.length; cb++) {
+        calInstallBtns[cb].addEventListener("click", function () {
+          if (calIsInstalled) return;
+          if (calDeferred) {
+            var p = calDeferred;
+            calDeferred = null;
+            p.prompt();
+            if (p.userChoice && p.userChoice.then) {
+              p.userChoice.then(function (choice) {
+                if (choice && choice.outcome === "accepted") {
+                  calIsInstalled = true;
+                  syncInstallUi();
+                }
+              });
+            }
+            return;
+          }
+          openInstallPanel();
+        });
+      }
+      var ciLangBtns = document.querySelectorAll("[data-lang-btn]");
+      for (var cl = 0; cl < ciLangBtns.length; cl++) {
+        ciLangBtns[cl].addEventListener("click", function () {
+          syncInstallUi();
+          if (calModal && !calModal.hidden) renderInstallBody();
+        });
+      }
+      syncInstallUi();
+
       selectedMonth = calBase().today.m;
       renderAll();
     </script>
