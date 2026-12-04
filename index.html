@@ -616,6 +616,8 @@
       main > [data-view="inventions"],
       main > [data-view="creatures"],
       main > [data-view="heroes"],
+      main > [data-view="kings"],
+      main > [data-view="queens"],
       main > [data-view="schools"],
       main > [data-view="support"],
       main > [data-view="films"], main > [data-view="books"],
@@ -656,6 +658,10 @@
       .verse small { display: block; color: var(--ink-soft); font-weight: 500; font-size: .83rem; margin-top: .2rem; }
       .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
       .creature-cat { margin: 1.7rem .15rem .85rem; font-size: 1.32rem; font-weight: 900; color: var(--accent); border-bottom: 2px solid color-mix(in srgb, var(--gold) 55%, transparent); padding-bottom: .45rem; }
+      .dynasty-cat { margin: 1.7rem .15rem .85rem; font-size: 1.32rem; font-weight: 900; color: var(--accent); border-bottom: 2px solid color-mix(in srgb, var(--gold) 55%, transparent); padding-bottom: .45rem; }
+      .dynasty-cat:first-of-type { margin-top: .4rem; }
+      .story-card .person-dates { color: var(--gold); font-weight: 800; font-size: .86rem; margin: 0 0 .45rem; }
+      .card-fig.face img { object-position: center 16%; }
       .creature-cat:first-of-type { margin-top: .4rem; }
       .story-card {
         background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
@@ -1785,6 +1791,8 @@
         <a href="#inventions" class="has-new" data-view-link="inventions"><span data-i18n="navInventions">اختراعات ایران باستان</span><span class="new-badge inline attn" data-new-for="inventions" data-i18n="newBadge">تازه</span></a>
         <a href="#creatures" class="has-new" data-view-link="creatures"><span data-i18n="navCreatures">موجودات افسانه‌ای</span><span class="new-badge inline attn" data-new-for="creatures" data-i18n="newBadge">تازه</span></a>
         <a href="#heroes" class="has-new" data-view-link="heroes"><span data-i18n="navHeroes">دلیران و جنگاوران</span><span class="new-badge inline attn" data-new-for="heroes" data-i18n="newBadge">تازه</span></a>
+        <a href="#kings" class="has-new" data-view-link="kings"><span data-i18n="navKings">شاهان بزرگ ایران</span><span class="new-badge inline attn" data-new-for="kings" data-i18n="newBadge">تازه</span></a>
+        <a href="#queens" class="has-new" data-view-link="queens"><span data-i18n="navQueens">بانوان نام‌آور پیش از اسلام</span><span class="new-badge inline attn" data-new-for="queens" data-i18n="newBadge">تازه</span></a>
         <a href="#films" class="has-new" data-view-link="films"><span data-i18n="navFilms">فیلم‌ها</span><span class="new-badge inline attn" data-new-for="films" data-i18n="newBadge">تازه</span></a>
         <a href="#app" data-view-link="app" data-i18n="navApp">اپلیکیشن</a>
         <a href="#home" data-view-link="home" data-i18n="navHome">خانه</a>
@@ -1858,6 +1866,8 @@
           <a class="culture-card" href="#architecture" data-view-link="architecture"><span data-i18n="navArchitecture">معماری ویژه‌ی ایران</span></a>
           <a class="culture-card" href="#creatures" data-view-link="creatures"><span data-i18n="navCreatures">موجودات افسانه‌ای</span></a>
           <a class="culture-card" href="#heroes" data-view-link="heroes"><span data-i18n="navHeroes">دلیران و جنگاوران</span></a>
+          <a class="culture-card" href="#kings" data-view-link="kings"><span data-i18n="navKings">شاهان بزرگ ایران</span></a>
+          <a class="culture-card" href="#queens" data-view-link="queens"><span data-i18n="navQueens">بانوان نام‌آور پیش از اسلام</span></a>
           <a class="culture-card" href="#films" data-view-link="films"><span data-i18n="navFilms">فیلم‌ها</span></a>
           <a class="culture-card" href="#app" data-view-link="app"><span data-i18n="navApp">اپلیکیشن</span></a>
         </div>
@@ -6000,6 +6010,270 @@
           </article>
         </div>
         <p class="heritage-note" data-i18n="hrCredits">نگاره‌های این بخش، نقاشی‌های مینیاتوری به سبک نگارگری ایرانی‌اند که برای همین سایت ساخته شده‌اند.</p>
+      </section>
+
+      <section class="heritage" id="kings" data-view="kings" aria-label="Great kings of Iran">
+        <div class="heritage-head">
+          <span class="kicker" data-i18n="kgKicker">از هخامنشیان تا زندیه</span>
+          <h2 data-i18n="kgTitle">شاهان بزرگ ایران — <em>آنان که کاری ماندگار کردند</em></h2>
+          <p data-i18n="kgIntro">در این بخش با شاهانی از تاریخ ایران آشنا می‌شوی که هر یک کاری بسیار خاص و ماندگار کرده‌اند: نخستین‌ها را بنیان گذاشته‌اند، سرزمین‌ها را گشوده‌اند، یا رسم و نهادی بر جا نهاده‌اند که نامشان هنوز با آن زنده است. از هر دودمان، نه یک شاه، که هر شاهی که چنین کاری کرده است آمده؛ هر یک با روزگار پادشاهی‌اش و یک خط طلایی که کار ویژه‌ی او را می‌گوید. همه‌ی این بازگوها بر پایه‌ی روایت‌های تاریخی ایران است و با زبان ساده و به سخن خودمان نوشته شده‌اند.</p>
+        </div>
+        <h3 class="dynasty-cat" data-i18n="kgDyn1">هخامنشیان</h3>
+        <div class="story-grid">
+          <article class="story-card gold">
+            <figure class="card-fig"><img draggable="false" src="assets/king-cyrus.jpg" data-i18n-alt="kg1Alt" alt="نقش‌برجسته‌ی بالدار پاسارگاد از روزگار کوروش بزرگ، بنیان‌گذار شاهنشاهی هخامنشی" loading="lazy" /></figure>
+            <span class="tag" data-i18n="kg1Tag">بنیان‌گذار شاهنشاهی ایران و گوینده‌ی منشور کوروش</span>
+            <h3 data-i18n="kg1Name">کوروش بزرگ</h3>
+            <p class="person-dates" data-i18n="kg1Dates">پادشاهی: ۵۵۹ تا ۵۳۰ پیش از میلاد</p>
+            <p data-i18n="kg1Text">کوروش بزرگ بنیان‌گذار شاهنشاهی هخامنشی است؛ در چند سال ماد، لیدیه و بابل را گرفت و بزرگ‌ترین شاهنشاهی جهان آن روز را ساخت. شیوه‌ی او با شاهان پیشین فرق داشت: با مردمان سرزمین‌های گرفته‌شده به داد و نرمی رفتار می‌کرد، آیین‌هایشان را ارج می‌نهاد و اسیران را به خانه‌هایشان بازمی‌گرداند. پس از گرفتن بابل، فرمان او بر استوانه‌ای گلی نوشته شد که امروز «منشور کوروش» خوانده می‌شود و از کهن‌ترین سندهای ارج نهادن به حقوق مردمان دانسته می‌شود. آرامگاه ساده‌اش در پاسارگاد است و این عکس، نقش‌برجسته‌ی بالدار پاسارگاد از روزگار اوست.</p>
+          </article>
+          <article class="story-card gold">
+            <figure class="card-fig"><img draggable="false" src="assets/king-cambyses.webp" data-i18n-alt="kg2Alt" alt="نگاره‌ی مینیاتوری کمبوجیه دوم، شاه هخامنشی و نخستین فرعون ایرانی، بر تخت مصر با نمادهای فرعونی" loading="lazy" /></figure>
+            <span class="tag" data-i18n="kg2Tag">نخستین فرعون ایرانی؛ گشاینده‌ی مصر</span>
+            <h3 data-i18n="kg2Name">کمبوجیه دوم</h3>
+            <p class="person-dates" data-i18n="kg2Dates">پادشاهی: ۵۳۰ تا ۵۲۲ پیش از میلاد</p>
+            <p data-i18n="kg2Text">کمبوجیه، پسر و جانشین کوروش بزرگ، کاری را به پایان رساند که پدرش فرصت آن را نیافته بود: در سال ۵۲۵ پیش از میلاد مصر، کهن‌ترین و ثروتمندترین سرزمین آن روزگار، را گرفت و خود تاج فرعون‌های مصر را بر سر گذاشت؛ او نخستین شاه ایرانی است که فرعون مصر شد. با این پیروزی، شاهنشاهی ایران به سه قاره رسید و از رود سند تا دریای مدیترانه و مصر گسترده شد. کمبوجیه در مصر با آیین‌ها و خدایان آن سرزمین به احترام رفتار کرد و خود را چون فرعونی از مصر نشان داد.</p>
+          </article>
+          <article class="story-card gold">
+            <figure class="card-fig"><img draggable="false" src="assets/king-darius.jpg" data-i18n-alt="kg3Alt" alt="نقش‌برجسته‌ی داریوش بزرگ بر تخت، در تخت جمشید" loading="lazy" /></figure>
+            <span class="tag" data-i18n="kg3Tag">سازنده‌ی تخت جمشید، راه شاهی و کانال نیل؛ پدرِ سامان شاهنشاهی</span>
+            <h3 data-i18n="kg3Name">داریوش بزرگ</h3>
+            <p class="person-dates" data-i18n="kg3Dates">پادشاهی: ۵۲۲ تا ۴۸۶ پیش از میلاد</p>
+            <p data-i18n="kg3Text">داریوش بزرگ شاهنشاهی پهناور کوروش را به کشوری سامان‌یافته بدل کرد: آن را به استان‌هایی با ساتراپ‌های پاسخ‌گو بخش کرد، «راه شاهی» را از شوش تا سارد ساخت که پیک‌های تندرویش آوازه شدند، سکه‌ی زرین «دریک» را رواج داد و یک قانون را بر همه‌ی سرزمین‌ها حاکم کرد. او ساختن تخت جمشید را آغاز کرد، سرگذشت به شاهی رسیدنش را بر سنگ بیستون به سه زبان کند، و کانالی از نیل تا دریای سرخ گشود که نیای کانال سوئز دانسته می‌شود.</p>
+          </article>
+          <article class="story-card gold">
+            <figure class="card-fig"><img draggable="false" src="assets/king-xerxes.jpg" data-i18n-alt="kg4Alt" alt="نقش‌برجسته‌ی خشایارشا در تخت جمشید" loading="lazy" /></figure>
+            <span class="tag" data-i18n="kg4Tag">سازنده‌ی دروازه‌ی ملل تخت جمشید و پل شناور داردانل</span>
+            <h3 data-i18n="kg4Name">خشایارشا</h3>
+            <p class="person-dates" data-i18n="kg4Dates">پادشاهی: ۴۸۶ تا ۴۶۵ پیش از میلاد</p>
+            <p data-i18n="kg4Text">خشایارشا، پسر داریوش بزرگ و آتوسا، دختر کوروش، ساختن تخت جمشید را ادامه داد؛ «دروازه‌ی همه‌ی ملل» و تالارهای بزرگ آن از یادگارهای اوست. نام او بیش از همه با لشکرکشی بزرگش به یونان گره خورده است؛ برای گذر سپاهش از تنگه‌ی داردانل، پلی شناور از صدها کشتی ساخت که از شگفتی‌های مهندسی آن روزگار بود. نبردهای ترموپیل و سالامیس در روزگار او رخ داد و داستانشان تا امروز در کتاب‌های جهان بازگو می‌شود.</p>
+          </article>
+        </div>
+        <h3 class="dynasty-cat" data-i18n="kgDyn2">اشکانیان</h3>
+        <div class="story-grid">
+          <article class="story-card gold">
+            <figure class="card-fig"><img draggable="false" src="assets/king-phraates1.webp" data-i18n-alt="kg5Alt" alt="نگاره‌ی مینیاتوری فرهاد یکم، شاه اشکانی، در کوهستان‌های شمال ایران" loading="lazy" /></figure>
+            <span class="tag" data-i18n="kg5Tag">گشاینده‌ی راه ماد؛ آغازگر گسترش بزرگ اشکانیان</span>
+            <h3 data-i18n="kg5Name">فرهاد یکم</h3>
+            <p class="person-dates" data-i18n="kg5Dates">پادشاهی: ۱۷۶ تا ۱۷۱ پیش از میلاد</p>
+            <p data-i18n="kg5Text">فرهاد یکم از نخستین شاهان اشکانی بود که دودمان جوان اشکانی را از سرزمین پارت فراتر برد. او آماردها، مردمان کوهستان‌های جنوب دریای کاسپین، را شکست داد و راه را به سوی ماد و ری گشود؛ گسترشی که پایه‌ی قدرت آینده‌ی اشکانیان شد. فرهاد جوان درگذشت و تخت را به برادرش مهرداد سپرد؛ برادری که کار او را به اوج رساند.</p>
+          </article>
+          <article class="story-card gold">
+            <figure class="card-fig"><img draggable="false" src="assets/king-mithridates1.jpg" data-i18n-alt="kg6Alt" alt="سکه‌ی مهرداد یکم اشکانی با چهره‌ی او" loading="lazy" /></figure>
+            <span class="tag" data-i18n="kg6Tag">بدل‌کننده‌ی اشکانیان به شاهنشاهی بزرگ؛ گشاینده‌ی بابل و میان‌رودان</span>
+            <h3 data-i18n="kg6Name">مهرداد یکم</h3>
+            <p class="person-dates" data-i18n="kg6Dates">پادشاهی: ۱۷۱ تا ۱۳۲ پیش از میلاد</p>
+            <p data-i18n="kg6Text">مهرداد یکم بزرگ‌ترین شاه نخستین اشکانیان است. در روزگار او، قلمرو اشکانی از فرمانروایی‌ای کوچک در خاور ایران به شاهنشاهی‌ای بزرگ بدل شد: ماد، خوزستان و سرانجام بابل و میان‌رودان، قلب جهان کهن، به دست او افتاد و شاه سلوکی را اسیر کرد. او خود را دوستدار فرهنگ یونانی می‌خواند و با مردمان سرزمین‌های گرفته‌شده به نرمی رفتار می‌کرد. این عکس، سکه‌ی اوست که چهره‌اش بر آن ضرب شده است.</p>
+          </article>
+          <article class="story-card gold">
+            <figure class="card-fig"><img draggable="false" src="assets/king-phraates2.webp" data-i18n-alt="kg7Alt" alt="نگاره‌ی مینیاتوری فرهاد دوم، شاه اشکانی، در نبرد با سپاه سلوکی" loading="lazy" /></figure>
+            <span class="tag" data-i18n="kg7Tag">درهم‌شکننده‌ی واپسین لشکرکشی بزرگ سلوکیان به ایران</span>
+            <h3 data-i18n="kg7Name">فرهاد دوم</h3>
+            <p class="person-dates" data-i18n="kg7Dates">پادشاهی: ۱۳۲ تا ۱۲۷ پیش از میلاد</p>
+            <p data-i18n="kg7Text">فرهاد دوم، پسر مهرداد یکم، در جوانی با بزرگ‌ترین خطر روبه‌رو شد: آنتیوخوس هفتم، شاه سلوکی، با سپاهی بزرگ برای بازپس‌گیری میان‌رودان و ایران به خاور تاخت و آغاز کار پیروز بود. اما فرهاد در سال ۱۲۹ پیش از میلاد او را در نبردی سرنوشت‌ساز شکست داد و آنتیوخوس کشته شد؛ از آن پس سلوکیان هرگز نتوانستند به ایران بازگردند. فرهاد چندی بعد، در جنگ با سکاهای خاوری، کشته شد.</p>
+          </article>
+          <article class="story-card gold">
+            <figure class="card-fig"><img draggable="false" src="assets/king-mithridates2.jpg" data-i18n-alt="kg8Alt" alt="سکه‌ی مهرداد دوم اشکانی با لقب شاهنشاه" loading="lazy" /></figure>
+            <span class="tag" data-i18n="kg8Tag">نخستین «شاهنشاه» بر سکه‌ها؛ گشاینده‌ی راه ابریشم و پیوند ایران با چین و روم</span>
+            <h3 data-i18n="kg8Name">مهرداد دوم</h3>
+            <p class="person-dates" data-i18n="kg8Dates">پادشاهی: ۱۲۴ تا ۹۱ پیش از میلاد</p>
+            <p data-i18n="kg8Text">مهرداد دوم را «بزرگ» خوانده‌اند. او نخستین شاه اشکانی بود که بر سکه‌هایش لقب «شاهنشاه» (شاه شاهان) نشست. در روزگار او سفیران امپراتور چین به دربار ایران آمدند و راه ابریشم، که کالای چین را از راه ایران به باختر می‌رساند، گشوده شد؛ و با روم نیز نخستین پیمان بسته شد و رود فرات مرز دو قدرت بزرگ جهان شد. مهرداد در باختر تا رود سند پیش رفت و در خاور سکاها را واپس راند؛ شاهنشاهی اشکانی در روزگار او به اوج نخستین خود رسید. این عکس، سکه‌ی اوست.</p>
+          </article>
+          <article class="story-card gold">
+            <figure class="card-fig"><img draggable="false" src="assets/king-orodes2.webp" data-i18n-alt="kg9Alt" alt="نگاره‌ی مینیاتوری ارد دوم، شاه اشکانی، در دربار خود با سرداران ایران" loading="lazy" /></figure>
+            <span class="tag" data-i18n="kg9Tag">شاهِ پیروزی حران؛ روزی که لژیون‌های روم درهم شکستند</span>
+            <h3 data-i18n="kg9Name">اُرُد دوم</h3>
+            <p class="person-dates" data-i18n="kg9Dates">پادشاهی: ۵۷ تا ۳۸ پیش از میلاد</p>
+            <p data-i18n="kg9Text">در روزگار ارد دوم بود که یکی از نام‌آورترین پیروزی‌های تاریخ ایران رخ داد: در سال ۵۳ پیش از میلاد، سپهسالار او سورنا در نبرد حران سپاه کراسوس، یکی از سه فرمانروای روم، را با کمانداران سوار ایران درهم شکست و کراسوس کشته شد. درفش‌های عقاب‌نشان لژیون‌های روم به دست ایرانیان افتاد و روم تا سال‌ها از این شکست سخن می‌گفت. نام ارد دوم با این پیروزی بزرگ در تاریخ ماند.</p>
+          </article>
+          <article class="story-card gold">
+            <figure class="card-fig"><img draggable="false" src="assets/king-phraates4.webp" data-i18n-alt="kg10Alt" alt="نگاره‌ی مینیاتوری فرهاد چهارم، شاه اشکانی، که سفیران روم را در دربار خود می‌پذیرد" loading="lazy" /></figure>
+            <span class="tag" data-i18n="kg10Tag">استوارکننده‌ی مرز فرات با پیمان؛ آشتی‌دهنده‌ی دو شاهنشاهی بزرگ</span>
+            <h3 data-i18n="kg10Name">فرهاد چهارم</h3>
+            <p class="person-dates" data-i18n="kg10Dates">پادشاهی: ۳۸ تا ۲ پیش از میلاد</p>
+            <p data-i18n="kg10Text">فرهاد چهارم در سال ۲۰ پیش از میلاد با آگوستوس، امپراتور روم، پیمانی بست که سرنوشت دو شاهنشاهی را دگرگون کرد: درفش‌های لژیون‌های روم، که از نبرد حران در ایران مانده بود، به روم بازگردانده شد و در برابر آن، روم مرز فرات را به رسمیت شناخت و صلحی پایدار میان دو قدرت بزرگ جهان برقرار شد؛ رومیان بازگشت درفش‌ها را چون پیروزی‌ای بزرگ جشن گرفتند. در روزگار او ارمنستان نیز در مدار ایران ماند و مرزهای اشکانی استوار شد.</p>
+          </article>
+          <article class="story-card gold">
+            <figure class="card-fig"><img draggable="false" src="assets/king-vologases1.webp" data-i18n-alt="kg11Alt" alt="نگاره‌ی مینیاتوری بلاش یکم، شاه اشکانی، در آتشکده‌ای که موبدان نوشته‌های اوستا را به او می‌سپارند" loading="lazy" /></figure>
+            <span class="tag" data-i18n="kg11Tag">گردآورنده‌ی اوستا؛ نگهبان میراث دینی ایران</span>
+            <h3 data-i18n="kg11Name">بلاش یکم</h3>
+            <p class="person-dates" data-i18n="kg11Dates">پادشاهی: ۵۱ تا ۷۸ میلادی</p>
+            <p data-i18n="kg11Text">بلاش یکم در میان شاهان اشکانی کاری یگانه کرد: فرمان داد نوشته‌ها و روایت‌های پراکنده‌ی اوستا، کتاب دینی ایرانیان، از سراسر کشور گردآوری و نگه‌داری شود؛ کاری که سده‌ها بعد در روزگار ساسانیان به انجام نهایی رسید و اوستای امروز یادگار آن است. او همچنین شهر بلاش‌گرد را در میان‌رودان بنیان گذاشت و در جنگ‌های ارمنستان، برادرش تیرداد را بر تخت آن سرزمین نشاند و خاندانی اشکانی در ارمنستان برپا کرد که سده‌ها ماند.</p>
+          </article>
+        </div>
+
+        <h3 class="dynasty-cat" data-i18n="kgDyn3">ساسانیان</h3>
+        <div class="story-grid">
+          <article class="story-card gold">
+            <figure class="card-fig"><img draggable="false" src="assets/king-ardashir.jpg" data-i18n-alt="kg12Alt" alt="سکه‌ی اردشیر بابکان با چهره‌ی او" loading="lazy" /></figure>
+            <span class="tag" data-i18n="kg12Tag">بنیان‌گذار شاهنشاهی ساسانی؛ یکپارچه‌کننده‌ی دوباره‌ی ایران</span>
+            <h3 data-i18n="kg12Name">اردشیر بابکان</h3>
+            <p class="person-dates" data-i18n="kg12Dates">پادشاهی: ۲۲۴ تا ۲۴۱ میلادی</p>
+            <p data-i18n="kg12Text">اردشیر بابکان از فارس برخاست و در سال ۲۲۴ میلادی، در نبرد هرمزدگان، اردوان چهارم، واپسین شاه اشکانی، را شکست داد و به چهار سده فرمانروایی اشکانی پایان داد. او دودمان ساسانی را بنیان گذاشت و ایرانِ چندپاره را دوباره زیر یک تاج یکپارچه کرد؛ از همین رو او را «یکپارچه‌کننده‌ی ایران» می‌دانند. شهرهای تازه‌ای چون اردشیرخوره (فیروزآباد) ساخت و نقش‌برجسته‌های پیروزی‌اش بر سنگ‌های فارس هنوز پابرجاست. این عکس، چهره‌ی او بر سکه‌هایش است.</p>
+          </article>
+          <article class="story-card gold">
+            <figure class="card-fig"><img draggable="false" src="assets/king-shapur1.webp" data-i18n-alt="kg13Alt" alt="نگاره‌ی مینیاتوری شاپور یکم سوار بر اسب و والرین، امپراتور روم، زانو زده در برابر او در پای کوه نقش رستم" loading="lazy" /></figure>
+            <span class="tag" data-i18n="kg13Tag">گرفتارکننده‌ی امپراتور روم؛ کاری که در تاریخ جهان یگانه ماند</span>
+            <h3 data-i18n="kg13Name">شاپور یکم</h3>
+            <p class="person-dates" data-i18n="kg13Dates">پادشاهی: ۲۴۱ تا ۲۷۲ میلادی</p>
+            <p data-i18n="kg13Text">شاپور یکم، پسر اردشیر بابکان، در سه لشکرکشی بزرگ با روم جنگید و کاری کرد که پیش و پس از او هرگز رخ نداد: در سال ۲۶۰ میلادی والرین، امپراتور روم، را زنده اسیر کرد. شاپور شهرهای تازه‌ای چون بیشاپور و گندی‌شاپور را ساخت و پیروزی‌هایش را بر سنگ‌های نقش رستم و بیشاپور کند. این نگاره همان داستان نام‌آور را نشان می‌دهد: امپراتور روم زانو زده در برابر شاه ایران، در پای آرامگاه‌های شاهان در نقش رستم.</p>
+          </article>
+          <article class="story-card gold">
+            <figure class="card-fig"><img draggable="false" src="assets/king-shapur2.jpg" data-i18n-alt="kg14Alt" alt="سکه‌ی شاپور دوم با چهره‌ی او" loading="lazy" /></figure>
+            <span class="tag" data-i18n="kg14Tag">دارنده‌ی درازترین پادشاهی تاریخ ایران؛ هفتاد سال بر تخت</span>
+            <h3 data-i18n="kg14Name">شاپور دوم</h3>
+            <p class="person-dates" data-i18n="kg14Dates">پادشاهی: ۳۰۹ تا ۳۷۹ میلادی</p>
+            <p data-i18n="kg14Text">شاپور دوم یگانه شاهی است که از پیش از زاده شدن تاج بر سرش نهادند و هفتاد سال پادشاهی کرد؛ درازترین پادشاهی در تاریخ ایران. در جوانی تازیان را که به کرانه‌های خلیج فارس تاخته بودند سخت گوشمالی داد — از همین رو او را «ذوالاکتاف» خواندند — و در سال‌های بعد، در جنگ‌های دراز با روم، امپراتور ژولیان در لشکرکشی به ایران کشته شد و ارمنستان و میان‌رودان در دست ایران استوار ماند. شاهنشاهی ساسانی در پایان روزگار او از نیرومندترین کشورهای جهان بود. این عکس، چهره‌ی او بر سکه‌هایش است.</p>
+          </article>
+          <article class="story-card gold">
+            <figure class="card-fig"><img draggable="false" src="assets/king-khosrow1.jpg" data-i18n-alt="kg15Alt" alt="سکه‌ی خسرو یکم، انوشیروان، با چهره‌ی او" loading="lazy" /></figure>
+            <span class="tag" data-i18n="kg15Tag">«انوشیروان دادگر»؛ سازنده‌ی طاق کسری و شکوفاکننده‌ی گندی‌شاپور</span>
+            <h3 data-i18n="kg15Name">خسرو یکم (انوشیروان)</h3>
+            <p class="person-dates" data-i18n="kg15Dates">پادشاهی: ۵۳۱ تا ۵۷۹ میلادی</p>
+            <p data-i18n="kg15Text">خسرو یکم را ایرانیان «انوشیروان دادگر» می‌خوانند و نامش نشانه‌ی دادگری شده است. او مالیات‌ها را سامان داد و بر پایه‌ی اندازه‌ی زمین و محصول استوار کرد، سپاه و دیوان کشور را نوسازی کرد و طاق کسری، بزرگ‌ترین طاق آجری جهان، در تیسفون از یادگارهای روزگار اوست. دانشگاه و بیمارستان گندی‌شاپور در روزگار او چراغ دانش جهان بود؛ کتاب کلیله و دمنه به فرمان او از هند آورده و به پهلوی برگردانده شد و بازی شطرنج نیز از هند به ایران آمد و داستانش در کتاب‌ها ماند.</p>
+          </article>
+          <article class="story-card gold">
+            <figure class="card-fig"><img draggable="false" src="assets/king-khosrow2.webp" data-i18n-alt="kg16Alt" alt="نگاره‌ی مینیاتوری خسرو پرویز بر تخت در تیسفون، زیر طاق بزرگ کسری" loading="lazy" /></figure>
+            <span class="tag" data-i18n="kg16Tag">گشاینده‌ی مصر و اورشلیم؛ رساننده‌ی ایران به گسترده‌ترین مرزهایش</span>
+            <h3 data-i18n="kg16Name">خسرو دوم (پرویز)</h3>
+            <p class="person-dates" data-i18n="kg16Dates">پادشاهی: ۵۹۰ تا ۶۲۸ میلادی</p>
+            <p data-i18n="kg16Text">خسرو دوم، که او را «پرویز» (پیروز) خواندند، شاهنشاهی ساسانی را به گسترده‌ترین مرزهایش رساند: سپاهیانش مصر، شام و اورشلیم را گرفتند و تا دروازه‌های قسطنطنیه، پایتخت روم خاوری، پیش رفتند؛ ایران پس از سده‌ها دوباره از نیل تا سند گسترده شد. دربار او در شکوه و موسیقی و هنر آوازه‌ی جهان بود و داستان مهر او و شیرین از نام‌آورترین داستان‌های عاشقانه‌ی پارسی شد. اما جنگ‌های دراز سرانجام کشور را فرسود و روزگار او با شورش و کشته شدنش پایان یافت.</p>
+          </article>
+        </div>
+        <h3 class="dynasty-cat" data-i18n="kgDyn4">صفاریان، سامانیان، غزنویان و سلجوقیان</h3>
+        <div class="story-grid">
+          <article class="story-card gold">
+            <figure class="card-fig"><img draggable="false" src="assets/hero-yaqub.webp" data-i18n-alt="kg17Alt" alt="نگاره‌ی مینیاتوری یعقوب لیث صفاری با زره و شمشیر، در برابر سپاه سیستان و پرچم‌های ایران خاوری" loading="lazy" /></figure>
+            <span class="tag" data-i18n="kg17Tag">بنیان‌گذار نخستین دولت ایرانی پس از دو سده؛ زنده‌کننده‌ی زبان فارسی در دربار</span>
+            <h3 data-i18n="kg17Name">یعقوب لیث صفاری</h3>
+            <p class="person-dates" data-i18n="kg17Dates">فرمانروایی: ۸۶۱ تا ۸۷۹ میلادی</p>
+            <p data-i18n="kg17Text">یعقوب لیث رویگری از سیستان بود که به سپهسالاری رسید و دودمان صفاری را بنیان گذاشت. او پس از نزدیک به دو سده، نخستین فرمانروایی ایرانی و خودگردان را در خاور ایران برپا کرد و سرزمین‌های بسیاری را از زیر فرمان کارگزاران خلیفه بیرون آورد. در روایت‌ها آمده که چون شاعری او را به عربی ستود، گفت چیزی را که درنمی‌یابد چرا باید گفته شود؛ از آن پس ستایش او به فارسی سروده شد و زبان فارسی در دربارها جان گرفت و راه برای شاهنامه هموار شد.</p>
+          </article>
+          <article class="story-card gold">
+            <figure class="card-fig"><img draggable="false" src="assets/king-ismail-samani.webp" data-i18n-alt="kg18Alt" alt="نگاره‌ی مینیاتوری اسماعیل سامانی در دربار بخارا، در میان دانشمندان و شاعران" loading="lazy" /></figure>
+            <span class="tag" data-i18n="kg18Tag">بنیان‌گذار دولت سامانی؛ زنده‌کننده‌ی زبان و فرهنگ فارسی</span>
+            <h3 data-i18n="kg18Name">اسماعیل سامانی</h3>
+            <p class="person-dates" data-i18n="kg18Dates">فرمانروایی: ۸۹۲ تا ۹۰۷ میلادی</p>
+            <p data-i18n="kg18Text">اسماعیل سامانی بنیان‌گذار دولت سامانی در خراسان و فرارود است؛ دولتی ایرانی که پس از سده‌ها، زبان و فرهنگ فارسی را در دربار و دیوان زنده کرد. او سرزمین‌های پراکنده‌ی خاور ایران را یکپارچه کرد و به داد و آبادانی کوشید؛ بخارا در روزگار خاندان او پایتختی شد که رودکی، پدر شعر فارسی، در آن می‌سرود و دانشمندان از هر سو به آن روی می‌آوردند. آرامگاه اسماعیل در بخارا، با آجرکاری شگفتش، از زیباترین بناهای کهن آن سرزمین است و هنوز پابرجاست.</p>
+          </article>
+          <article class="story-card gold">
+            <figure class="card-fig"><img draggable="false" src="assets/king-mahmud.webp" data-i18n-alt="kg19Alt" alt="نگاره‌ی مینیاتوری سلطان محمود غزنوی در دربار غزنه، در میان دانشمندان و شاعران" loading="lazy" /></figure>
+            <span class="tag" data-i18n="kg19Tag">بنیان‌گذار امپراتوری غزنوی؛ گستراننده‌ی مرزها تا هند</span>
+            <h3 data-i18n="kg19Name">سلطان محمود غزنوی</h3>
+            <p class="person-dates" data-i18n="kg19Dates">پادشاهی: ۹۹۸ تا ۱۰۳۰ میلادی</p>
+            <p data-i18n="kg19Text">سلطان محمود غزنوی از غزنه امپراتوری‌ای ساخت که از ری تا کشمیر و از خوارزم تا رود گنگ گسترده شد و لشکرکشی‌هایش به هند آوازه‌ی جهان آن روز شد. دربار غزنه در روزگار او گردآمد بزرگ‌ترین دانشمندان و سخنوران بود: فردوسی شاهنامه را در روزگار او به پایان رساند و پیشکشش کرد و ابوریحان بیرونی و عنصری و فرخی در سایه‌ی همان دربار زیستند. هرچند رفتارش با فردوسی در روایت‌ها تلخ آمده است، نام محمود با گسترده‌ترین دولت ایرانی آن سده‌ها گره خورده است.</p>
+          </article>
+          <article class="story-card gold">
+            <figure class="card-fig"><img draggable="false" src="assets/king-alp-arslan.webp" data-i18n-alt="kg20Alt" alt="نگاره‌ی مینیاتوری آلپ ارسلان، سلطان سلجوقی، سوار بر اسب در میدان نبرد ملازگرد" loading="lazy" /></figure>
+            <span class="tag" data-i18n="kg20Tag">پیروز نبرد ملازگرد؛ گشاینده‌ی دروازه‌ی آناتولی</span>
+            <h3 data-i18n="kg20Name">آلپ ارسلان</h3>
+            <p class="person-dates" data-i18n="kg20Dates">پادشاهی: ۱۰۶۳ تا ۱۰۷۲ میلادی</p>
+            <p data-i18n="kg20Text">آلپ ارسلان، دومین سلطان بزرگ سلجوقی، در سال ۱۰۷۱ میلادی در نبرد ملازگرد سپاه روم خاوری را شکست داد و امپراتور رومانوس چهارم را اسیر کرد؛ پیروزی‌ای که دروازه‌ی آناتولی را گشود و نقشه‌ی آن سرزمین را برای همیشه دگرگون کرد. در روایت‌ها آمده که او با امپراتور اسیر به بزرگواری رفتار کرد و آزادش ساخت. آلپ ارسلان یک سال پس از آن پیروزی کشته شد و کارش را پسرش ملکشاه، با وزارت نظام‌الملک، ادامه داد.</p>
+          </article>
+        </div>
+        <h3 class="dynasty-cat" data-i18n="kgDyn5">صفویان، افشاریان و زندیه</h3>
+        <div class="story-grid">
+          <article class="story-card gold">
+            <figure class="card-fig face"><img draggable="false" src="assets/king-shah-abbas.webp" data-i18n-alt="kg21Alt" alt="نگاره‌ی مینیاتوری شاه عباس بزرگ، شاه صفوی، در دربار اصفهان" loading="lazy" /></figure>
+            <span class="tag" data-i18n="kg21Tag">سازنده‌ی اصفهانِ «نصف جهان»؛ بازپس‌گیرنده‌ی خاک ایران</span>
+            <h3 data-i18n="kg21Name">شاه عباس بزرگ</h3>
+            <p class="person-dates" data-i18n="kg21Dates">پادشاهی: ۱۵۸۸ تا ۱۶۲۹ میلادی</p>
+            <p data-i18n="kg21Text">شاه عباس یکم را «بزرگ» خوانده‌اند؛ او ایران ازهم‌گسیخته‌ی آغاز پادشاهی‌اش را دوباره نیرومند کرد: پایتخت را به اصفهان برد و آن را با میدان نقش جهان و مسجدها و پل‌هایش به شهری بدل کرد که گفتند «اصفهان نصف جهان». او سرزمین‌های ازدست‌رفته را از عثمانیان بازپس گرفت و پرتغالی‌ها را از جزیره‌ی هرمز، دروازه‌ی خلیج فارس، بیرون راند. در روزگار او راه‌های امن و کاروانسراها و بازرگانی ابریشم ایران رونق گرفت و سفیران اروپا به دربار اصفهان آمدند.</p>
+          </article>
+          <article class="story-card gold">
+            <figure class="card-fig"><img draggable="false" src="assets/hero-nader.webp" data-i18n-alt="kg22Alt" alt="نگاره‌ی مینیاتوری نادرشاه افشار با کلاه ویژه‌ی نادری و زره، سوار بر اسب در پیشاپیش سپاه ایران" loading="lazy" /></figure>
+            <span class="tag" data-i18n="kg22Tag">یکپارچه‌کننده‌ی دوباره‌ی ایران و فاتح دهلی</span>
+            <h3 data-i18n="kg22Name">نادرشاه افشار</h3>
+            <p class="person-dates" data-i18n="kg22Dates">پادشاهی: ۱۷۳۶ تا ۱۷۴۷ میلادی</p>
+            <p data-i18n="kg22Text">نادرشاه در روزگاری برخاست که ایران پاره‌پاره و از هر سو تاخته شده بود. او افغان‌ها را بیرون راند، روس‌ها و عثمانی‌ها را به پس‌نشینی واداشت و در سال ۱۷۳۶ بر تخت نشست؛ سپس تا هند لشکر کشید و دهلی را گشود و مرزهای ایران را از رود سند تا قفقاز گسترد. نبوغ جنگی او در سراسر آسیا آوازه یافت و ایران ازهم‌گسیخته دوباره یکپارچه شد. سال‌های پایانی‌اش با سخت‌گیری گذشت و در ۱۷۴۷ به دست افسرانش کشته شد.</p>
+          </article>
+          <article class="story-card gold">
+            <figure class="card-fig"><img draggable="false" src="assets/king-karim-khan.webp" data-i18n-alt="kg23Alt" alt="نگاره‌ی مینیاتوری کریم‌خان زند در ارگ شیراز، در میان مردم و بازرگانان" loading="lazy" /></figure>
+            <span class="tag" data-i18n="kg23Tag">«وکیل‌الرعایا»؛ فرمانروایی که خود را وکیل مردم خواند، نه شاه</span>
+            <h3 data-i18n="kg23Name">کریم‌خان زند</h3>
+            <p class="person-dates" data-i18n="kg23Dates">فرمانروایی: ۱۷۵۱ تا ۱۷۷۹ میلادی</p>
+            <p data-i18n="kg23Text">کریم‌خان زند کاری کرد که در تاریخ شاهان کم‌مانند دارد: هرگز خود را شاه نخواند و تا پایان «وکیل‌الرعایا» — نماینده‌ی مردم — نامیده شد. او پس از سال‌ها آشوب، آرامش و آبادانی را به ایران بازگرداند، شیراز را پایتخت کرد و ارگ و بازار و مسجد وکیل از یادگارهای اوست. با مردم و بازرگانان به نرمی و داد رفتار کرد و روزگار او در یادها چنان خوش ماند که او را «کریم» — بخشنده — خواندند.</p>
+          </article>
+        </div>
+        <p class="heritage-note" data-i18n="kgCredits">عکس‌های سکه و نقش‌برجسته، تصویرهای تاریخی واقعی‌اند؛ دیگر نگاره‌ها نقاشی‌های مینیاتوری به سبک نگارگری ایرانی‌اند که برای همین سایت ساخته شده‌اند.</p>
+      </section>
+
+      <section class="heritage" id="queens" data-view="queens" aria-label="Notable women of pre-Islamic Iran">
+        <div class="heritage-head">
+          <span class="kicker" data-i18n="qnKicker">از ماد تا ساسانیان</span>
+          <h2 data-i18n="qnTitle">بانوان نام‌آور ایران پیش از اسلام — <em>شهبانوان، فرماندهان و ملکه‌ها</em></h2>
+          <p data-i18n="qnIntro">پیش از اسلام، بانوان ایران تنها در سایه‌ی دربار نبودند: شهبانو بودند و در سرنوشت شاهنشاهی دست داشتند، ناوگان جنگی فرماندهی می‌کردند، در میدان سیاست و جنگ می‌ایستادند و دو تن از آنان خود بر تخت شاهنشاهی ایران نشستند و سکه به نامشان زده شد. در این بخش با نام‌آورترین آنان آشنا می‌شوی؛ با روزگار هر یک و اینکه چرا نامش در تاریخ ماند. همه‌ی این بازگوها بر پایه‌ی روایت‌های تاریخی ایران و جهان کهن است و با زبان ساده نوشته شده‌اند.</p>
+        </div>
+        <h3 class="dynasty-cat" data-i18n="qnDyn1">بانوان روزگار ماد و هخامنشیان</h3>
+        <div class="story-grid">
+          <article class="story-card gold">
+            <figure class="card-fig"><img draggable="false" src="assets/woman-mandana.webp" data-i18n-alt="qn1Alt" alt="نگاره‌ی مینیاتوری ماندانا، دختر آستیاگ و مادر کوروش بزرگ، با پوشش باستانی ماد و تاج زرین" loading="lazy" /></figure>
+            <span class="tag" data-i18n="qn1Tag">مادر کوروش بزرگ؛ پیوند دو خاندان ماد و پارس</span>
+            <h3 data-i18n="qn1Name">ماندانا</h3>
+            <p class="person-dates" data-i18n="qn1Dates">روزگار: سده‌ی ششم پیش از میلاد</p>
+            <p data-i18n="qn1Text">ماندانا دختر آستیاگ، واپسین شاه ماد، و همسر کمبوجیه‌ی یکم، شاه پارس، بود. از این پیوند بود که کوروش بزرگ زاده شد؛ کودکی که ماد و پارس را یکی کرد و شاهنشاهی ایران را بنیان گذاشت. هرودوت داستان خواب‌های آستیاگ درباره‌ی این دختر و نوه‌اش را بازگو کرده است؛ داستانی که نشان می‌دهد از همان آغاز، نام ماندانا با سرنوشت ایران گره خورده بود.</p>
+          </article>
+          <article class="story-card gold">
+            <figure class="card-fig"><img draggable="false" src="assets/woman-cassandane.webp" data-i18n-alt="qn2Alt" alt="نگاره‌ی مینیاتوری کاساندان، شهبانوی کوروش بزرگ، با پوشش باستانی پارس و تاج زرین" loading="lazy" /></figure>
+            <span class="tag" data-i18n="qn2Tag">شهبانوی کوروش بزرگ؛ بانوی نخستین دربار شاهنشاهی ایران</span>
+            <h3 data-i18n="qn2Name">کاساندان</h3>
+            <p class="person-dates" data-i18n="qn2Dates">درگذشته‌ی ۵۳۸ پیش از میلاد</p>
+            <p data-i18n="qn2Text">کاساندان همسر محبوب کوروش بزرگ و مادر کمبوجیه و بردیا و آتوسا بود. هرودوت می‌نویسد که کوروش او را بسیار دوست می‌داشت و چون در سال ۵۳۸ پیش از میلاد درگذشت، شاهنشاه فرمان سوگواری در سراسر کشور داد و مردم بابل نیز برایش سوگوار بودند. کاساندان را می‌توان نخستین شهبانوی شاهنشاهی ایران دانست؛ بانویی که فرزندانش — از کمبوجیه‌ی فاتح مصر تا آتوسا — خود چهره‌های بزرگ تاریخ شدند.</p>
+          </article>
+          <article class="story-card gold">
+            <figure class="card-fig face"><img draggable="false" src="assets/woman-atossa.webp" data-i18n-alt="qn3Alt" alt="نگاره‌ی مینیاتوری آتوسا، دختر کوروش بزرگ، بر تخت در تالار ستون‌دار تخت جمشید، در حال رایزنی با خشایارشای جوان" loading="lazy" /></figure>
+            <span class="tag" data-i18n="qn3Tag">بانفوذترین بانوی دربار هخامنشی؛ دختر کوروش، همسر داریوش، مادر خشایارشا</span>
+            <h3 data-i18n="qn3Name">آتوسا</h3>
+            <p class="person-dates" data-i18n="qn3Dates">روزگار: نزدیک ۵۵۰ تا ۴۷۵ پیش از میلاد</p>
+            <p data-i18n="qn3Text">آتوسا دختر کوروش بزرگ بود، همسر داریوش بزرگ شد و مادر خشایارشا بود؛ یعنی خون بنیان‌گذار شاهنشاهی در رگ‌های شاهان پس از او از راه او گذشت. نویسندگان یونانی او را بانویی بسیار بانفوذ دانسته‌اند که در برگزیده شدن خشایارشا به جانشینی داریوش نقشی سرنوشت‌ساز داشت. نام آتوسا در نمایش‌نامه‌ی «پارسیان» آیسخولوس نیز آمده است و او از نخستین بانوان تاریخ است که نام و سخنش در کتاب‌های جهان مانده است.</p>
+          </article>
+          <article class="story-card gold">
+            <figure class="card-fig face"><img draggable="false" src="assets/woman-pantea.webp" data-i18n-alt="qn4Alt" alt="نگاره‌ی مینیاتوری پانته‌آ، بانوی شوش، با جامه‌ی آبی درباری و سربند زرین در اردوگاه ایرانیان" loading="lazy" /></figure>
+            <span class="tag" data-i18n="qn4Tag">بانوی شوش؛ نماد وفاداری در کوروش‌نامه‌ی گزنفون</span>
+            <h3 data-i18n="qn4Name">پانته‌آ</h3>
+            <p class="person-dates" data-i18n="qn4Dates">روزگار: سده‌ی ششم پیش از میلاد</p>
+            <p data-i18n="qn4Text">پانته‌آ همسر آبراداتاس، از بزرگان شوش، بود که در جنگ به اسارت سپاه کوروش درآمد. گزنفون در «کوروش‌نامه» می‌نویسد که کوروش فرمان داد با او چنان با احترام رفتار شود که گویی شهبانوست و خود هرگز به دیدارش نرفت تا آزاری نبیند؛ همین رفتار، شوهرش را از یاران وفادار کوروش کرد. چون آبراداتاس در نبرد کشته شد، پانته‌آ بر پیکر او جان سپرد و داستان وفاداری‌اش سده‌ها در کتاب‌ها بازگو شد.</p>
+          </article>
+          <article class="story-card gold">
+            <figure class="card-fig face"><img draggable="false" src="assets/woman-artemisia.webp" data-i18n-alt="qn5Alt" alt="نگاره‌ی مینیاتوری آرتیمیس یکم، شهبانوی کاریه، بر عرشه‌ی کشتی جنگی در نبرد سالامیس" loading="lazy" /></figure>
+            <span class="tag" data-i18n="qn5Tag">فرمانده‌ی ناوگان خشایارشا در نبرد سالامیس</span>
+            <h3 data-i18n="qn5Name">آرتیمیس یکم</h3>
+            <p class="person-dates" data-i18n="qn5Dates">فرمانروایی: نزدیک ۴۸۰ پیش از میلاد</p>
+            <p data-i18n="qn5Text">آرتیمیس، شهبانوی هالیکارناس و کاریه در جنوب باختری شاهنشاهی هخامنشی، از شگفت‌ترین چهره‌های آن روزگار است: او با پنج کشتی جنگی خود در ناوگان خشایارشا به نبرد سالامیس آمد و خود فرماندهی می‌کرد. هرودوت — که همشهری او بود — از دلیری و خردش با شگفتی یاد کرده و می‌نویسد خشایارشا چون هنر او را در نبرد دید، گفت: «مردانم زن شده‌اند و زنانم مرد!» آرتیمیس از نخستین فرماندهان زن دریایی است که تاریخ نامش را نگه داشته است.</p>
+          </article>
+        </div>
+        <h3 class="dynasty-cat" data-i18n="qnDyn2">بانوان روزگار ساسانیان</h3>
+        <div class="story-grid">
+          <article class="story-card gold">
+            <figure class="card-fig face"><img draggable="false" src="assets/woman-gordiya.webp" data-i18n-alt="qn6Alt" alt="نگاره‌ی مینیاتوری گردیه، خواهر بهرام چوبین، بانوی ساسانی با تاج زرین و شمشیر در دژی کوهستانی" loading="lazy" /></figure>
+            <span class="tag" data-i18n="qn6Tag">خواهر بهرام چوبین؛ بانوی جنگاور و سیاستمدار ساسانی</span>
+            <h3 data-i18n="qn6Name">گردیه</h3>
+            <p class="person-dates" data-i18n="qn6Dates">روزگار: پایان سده‌ی ششم میلادی</p>
+            <p data-i18n="qn6Text">گردیه خواهر بهرام چوبین، سپهبد نامدار ساسانی، بود و خود بانویی دلیر و سیاست‌دان بود. پس از کشته شدن برادرش، او سرپرستی خاندان و یاران بهرام را بر دوش گرفت، با خسرو پرویز نامه و گفت‌وگو کرد و خاندانش را از آشوب آن روزها گذر داد. در شاهنامه و تاریخ‌های کهن، گردیه از بانوانی است که هم در میدان رای و سیاست می‌ایستد و هم نامش با دلیری گره خورده است؛ چهره‌ای کم‌مانند از زنان ایران باستان.</p>
+          </article>
+          <article class="story-card gold">
+            <figure class="card-fig face"><img draggable="false" src="assets/woman-shirin.webp" data-i18n-alt="qn7Alt" alt="نگاره‌ی مینیاتوری شیرین، شهبانوی خسرو پرویز، در باغ کاخی ساسانی کنار حوض فیروزه‌ای" loading="lazy" /></figure>
+            <span class="tag" data-i18n="qn7Tag">شهبانوی خسرو پرویز؛ بانوی نام‌آورترین داستان عاشقانه‌ی ایران</span>
+            <h3 data-i18n="qn7Name">شیرین</h3>
+            <p class="person-dates" data-i18n="qn7Dates">درگذشته‌ی ۶۲۸ میلادی</p>
+            <p data-i18n="qn7Text">شیرین همسر محبوب خسرو پرویز، شاه ساسانی، بود و در دربار تیسفون جایگاهی بلند داشت. داستان مهر خسرو و شیرین، که در شاهنامه آغاز شد و نظامی گنجوی آن را به زیباترین شکل سرود، از نام‌آورترین داستان‌های عاشقانه‌ی جهان پارسی است. بناهای قصر شیرین در کرمانشاه هنوز نام او را بر خود دارند. شیرین در همان آشوبی که به کشته شدن خسرو پرویز انجامید، جان باخت.</p>
+          </article>
+          <article class="story-card gold">
+            <figure class="card-fig face"><img draggable="false" src="assets/woman-boran.webp" data-i18n-alt="qn8Alt" alt="نگاره‌ی مینیاتوری پوران‌دخت، نخستین ملکه‌ی ایران، بر تخت شاهنشاهی با تاج بال‌دار ساسانی و چوگان شاهی، و سکه‌زنان در پای تخت" loading="lazy" /></figure>
+            <span class="tag" data-i18n="qn8Tag">نخستین ملکه‌ی ایران؛ نخستین بانویی که سکه به نامش زده شد</span>
+            <h3 data-i18n="qn8Name">پوران‌دخت</h3>
+            <p class="person-dates" data-i18n="qn8Dates">پادشاهی: ۶۳۰ تا ۶۳۱ میلادی</p>
+            <p data-i18n="qn8Text">پوران‌دخت، دختر خسرو پرویز، در آشفته‌ترین روزهای شاهنشاهی ساسانی بر تخت نشست و نخستین بانویی شد که شاهنشاه ایران شد. سکه‌هایی با چهره و نام او ضرب شد که امروز در موزه‌های جهان نگه داشته می‌شود. او در پادشاهی کوتاهش به داد و آبادانی کوشید: مالیات‌های سنگین را بخشید، با امپراتور روم صلح کرد و — در روایت‌ها آمده است — چلیپای مقدس را که از روزگار پدرش در ایران بود، به اورشلیم بازگرداند. تاریخ‌نویسان او را به دادگری ستوده‌اند.</p>
+          </article>
+          <article class="story-card gold">
+            <figure class="card-fig face"><img draggable="false" src="assets/woman-azarmidokht.webp" data-i18n-alt="qn9Alt" alt="نگاره‌ی مینیاتوری آزرمی‌دخت، ملکه‌ی ساسانی، بر تخت در تالاری ستون‌دار که سفیری نامه‌ای به او پیشکش می‌کند" loading="lazy" /></figure>
+            <span class="tag" data-i18n="qn9Tag">دومین ملکه‌ی ساسانی؛ خواهر پوران‌دخت</span>
+            <h3 data-i18n="qn9Name">آزرمی‌دخت</h3>
+            <p class="person-dates" data-i18n="qn9Dates">پادشاهی: ۶۳۱ تا ۶۳۲ میلادی</p>
+            <p data-i18n="qn9Text">آزرمی‌دخت، خواهر پوران‌دخت و دختر دیگر خسرو پرویز، دومین بانویی است که بر تخت شاهنشاهی ایران نشست و سکه به نام و چهره‌ی او زده شد. نامش به معنای «دختر ارجمند» است و در تاریخ‌ها از خرد و زیبایی‌اش یاد شده است. پادشاهی او نیز در آشوب‌های پایان روزگار ساسانی کوتاه بود، اما همین که در آن سده‌ها دو خواهر پی‌درپی شاهنشاه ایران شدند، نشان می‌دهد بانوان خاندان شاهی در ایران باستان چه جایگاهی می‌توانستند داشته باشند.</p>
+          </article>
+        </div>
+        <p class="heritage-note" data-i18n="qnCredits">نگاره‌های این بخش، نقاشی‌های مینیاتوری به سبک نگارگری ایرانی‌اند که برای همین سایت ساخته شده‌اند و بانوان را با پوشش باستانی ایران نشان می‌دهند.</p>
       </section>
 
       <section class="heritage" id="films" data-view="films" data-i18n-aria="filmsAria" aria-label="فیلم‌ها">
@@ -11855,6 +12129,183 @@
           hrTitle: "Heroes and Warriors of Iran — <em>From Ariobarzanes to Sattar Khan</em>",
           hrIntro: "Meet eighteen heroes and warriors from Iran's history. They were national heroes: they fought and stood for Iran, for keeping this land whole and one, and for their national identity. At the heart of this section are the brave ones who guarded the soil and the name of Iran against the enemy's attack — above all those who, in the days when foreign armies swept over this land, stood and fought and kept the name of Iran alive. All of these accounts are based on the historical narratives of Iran, told simply and in our own words.",
           hrCredits: "The illustrations in this section are miniature paintings in the Iranian negargari style, made for this site.",
+          navKings: "Great Kings of Iran",
+          navQueens: "Notable Women of Pre-Islamic Iran",
+          kgKicker: "From the Achaemenids to the Zand era",
+          kgTitle: "Great Kings of Iran — <em>Those Who Left a Lasting Mark</em>",
+          kgIntro: "Meet kings from Iran's history who each did something singular and lasting: they founded firsts, conquered lands, or left behind a custom or institution by which their names still live. From each dynasty comes not one king, but every king who did such a thing — each with his regnal years and one gold line that tells his special deed. All of these accounts are based on the historical narratives of Iran, told simply and in our own words.",
+          kgDyn1: "The Achaemenids",
+          kgDyn2: "The Parthians (Arsacids)",
+          kgDyn3: "The Sasanians",
+          kgDyn4: "Saffarids, Samanids, Ghaznavids and Seljuks",
+          kgDyn5: "Safavids, Afsharids and Zand",
+          kgCredits: "The coin and relief photographs are real historical images; the other illustrations are miniature paintings in the Iranian negargari style, made for this site.",
+          kg1Tag: "Founder of Iran's empire and author of the Cyrus Cylinder",
+          kg1Name: "Cyrus the Great",
+          kg1Dates: "Reign: 559–530 BCE",
+          kg1Alt: "The winged relief of Pasargadae, from the time of Cyrus the Great, founder of the Achaemenid Empire",
+          kg1Text: "Cyrus the Great founded the Achaemenid Empire; within a few years he took Media, Lydia and Babylon and built the greatest empire of his age. His way differed from the kings before him: he treated the peoples of the lands he took with justice and kindness, honoured their rites, and sent captives back to their homes. After taking Babylon, his decree was written on a clay cylinder now known as the Cyrus Cylinder, counted among the oldest documents honouring the rights of peoples. His simple tomb stands at Pasargadae, and this photograph is the winged relief of Pasargadae from his time.",
+          kg2Tag: "The first Iranian pharaoh; conqueror of Egypt",
+          kg2Name: "Cambyses II",
+          kg2Dates: "Reign: 530–522 BCE",
+          kg2Alt: "Miniature painting of Cambyses II, the Achaemenid king and first Iranian pharaoh, enthroned in Egypt with pharaonic symbols",
+          kg2Text: "Cambyses, son and successor of Cyrus the Great, finished the work his father had no time for: in 525 BCE he took Egypt, the oldest and richest land of that age, and set the crown of Egypt's pharaohs on his own head — the first Iranian king to become pharaoh of Egypt. With this victory Iran's empire reached three continents, stretching from the Indus to the Mediterranean and Egypt. In Egypt, Cambyses treated that land's rites and gods with respect and showed himself as a pharaoh of Egypt.",
+          kg3Tag: "Builder of Persepolis, the Royal Road and the Nile canal; father of the empire's order",
+          kg3Name: "Darius the Great",
+          kg3Dates: "Reign: 522–486 BCE",
+          kg3Alt: "Relief of Darius the Great enthroned, at Persepolis",
+          kg3Text: "Darius the Great turned Cyrus's vast empire into an ordered realm: he divided it into provinces with accountable satraps, built the Royal Road from Susa to Sardis whose swift messengers became famous, spread the gold daric coin, and gave one law to all the lands. He began the building of Persepolis, carved the story of his rise on the rock of Bisotun in three languages, and dug a canal from the Nile to the Red Sea, held to be the ancestor of the Suez Canal.",
+          kg4Tag: "Builder of Persepolis's Gate of All Nations and the floating bridge over the Dardanelles",
+          kg4Name: "Xerxes I",
+          kg4Dates: "Reign: 486–465 BCE",
+          kg4Alt: "Relief of Xerxes at Persepolis",
+          kg4Text: "Xerxes, son of Darius the Great and of Atossa, daughter of Cyrus, carried on the building of Persepolis; the Gate of All Nations and its great halls are among his works. His name is bound above all to his great expedition against Greece; to march his army across the Dardanelles he built a floating bridge of hundreds of ships, one of the engineering wonders of that age. The battles of Thermopylae and Salamis took place in his reign, and their story is still told in the books of the world.",
+          kg5Tag: "Opener of the road to Media; he began the Parthians' great expansion",
+          kg5Name: "Phraates I",
+          kg5Dates: "Reign: 176–171 BCE",
+          kg5Alt: "Miniature painting of Phraates I, the Parthian king, in the mountains of northern Iran",
+          kg5Text: "Phraates I was among the first Arsacid kings to carry the young dynasty beyond the land of Parthia. He defeated the Amardians, the mountain people south of the Caspian Sea, and opened the road toward Media and Ray — the expansion that laid the foundation of later Parthian power. Phraates died young and left the throne to his brother Mithridates, the brother who carried his work to its height.",
+          kg6Tag: "He turned the Parthians into a great empire; conqueror of Babylon and Mesopotamia",
+          kg6Name: "Mithridates I",
+          kg6Dates: "Reign: 171–132 BCE",
+          kg6Alt: "Coin of Mithridates I of Parthia bearing his portrait",
+          kg6Text: "Mithridates I is the greatest of the early Arsacid kings. In his reign the Parthian realm grew from a small kingdom in eastern Iran into a great empire: Media, Khuzestan and at last Babylon and Mesopotamia, the heart of the ancient world, fell to him, and he captured the Seleucid king. He called himself a lover of Greek culture and treated the peoples of the lands he took with kindness. This photograph is his coin, struck with his face.",
+          kg7Tag: "He broke the Seleucids' last great invasion of Iran",
+          kg7Name: "Phraates II",
+          kg7Dates: "Reign: 132–127 BCE",
+          kg7Alt: "Miniature painting of Phraates II, the Parthian king, in battle against the Seleucid army",
+          kg7Text: "Phraates II, son of Mithridates I, faced the greatest danger while still young: Antiochus VII, the Seleucid king, marched east with a vast army to win back Mesopotamia and Iran, and at first he prevailed. But in 129 BCE Phraates defeated him in a fateful battle and Antiochus was killed; after that, the Seleucids could never return to Iran. Phraates himself was killed a little later, fighting the Sakas of the east.",
+          kg8Tag: "The first 'King of Kings' on coins; he opened the Silk Road and Iran's ties with China and Rome",
+          kg8Name: "Mithridates II",
+          kg8Dates: "Reign: 124–91 BCE",
+          kg8Alt: "Coin of Mithridates II of Parthia with the title King of Kings",
+          kg8Text: "Mithridates II is called 'the Great'. He was the first Parthian king whose coins bore the title 'King of Kings'. In his reign envoys of China's emperor came to Iran's court and the Silk Road — carrying China's goods through Iran to the West — was opened; and the first treaty was made with Rome, the Euphrates becoming the border of the world's two great powers. Mithridates advanced in the west to the Indus and drove back the Sakas in the east; the Arsacid Empire reached its first height under him. This photograph is his coin.",
+          kg9Tag: "King of the victory of Carrhae; the day Rome's legions were crushed",
+          kg9Name: "Orodes II",
+          kg9Dates: "Reign: 57–38 BCE",
+          kg9Alt: "Miniature painting of Orodes II, the Parthian king, at his court with Iran's commanders",
+          kg9Text: "It was in the reign of Orodes II that one of the most famous victories in Iran's history took place: in 53 BCE his commander Surena, at the Battle of Carrhae, crushed with Iran's mounted archers the army of Crassus, one of Rome's three rulers, and Crassus was killed. The eagle standards of Rome's legions fell into Iranian hands, and Rome spoke of that defeat for years. The name of Orodes II lives in history with that great victory.",
+          kg10Tag: "He fixed the Euphrates border by treaty; peacemaker of the two great empires",
+          kg10Name: "Phraates IV",
+          kg10Dates: "Reign: 38–2 BCE",
+          kg10Alt: "Miniature painting of Phraates IV, the Parthian king, receiving Rome's envoys at his court",
+          kg10Text: "In 20 BCE Phraates IV made a treaty with Augustus, Rome's emperor, that changed the fate of two empires: the standards of Rome's legions, held in Iran since Carrhae, were returned to Rome, and in exchange Rome recognised the Euphrates as the border, and a lasting peace was set between the world's two great powers; the Romans celebrated the standards' return like a great victory. In his reign Armenia also stayed within Iran's orbit and the Arsacid borders stood firm.",
+          kg11Tag: "Collector of the Avesta; guardian of Iran's sacred heritage",
+          kg11Name: "Vologases I",
+          kg11Dates: "Reign: 51–78 CE",
+          kg11Alt: "Miniature painting of Vologases I, the Parthian king, in a fire temple where priests entrust him with the writings of the Avesta",
+          kg11Text: "Vologases I did a singular thing among Parthian kings: he ordered the scattered writings and recitations of the Avesta, the sacred book of the Iranians, to be gathered from across the country and preserved — a work brought to completion centuries later under the Sasanians, of which today's Avesta is the legacy. He also founded the city of Vologashgard in Mesopotamia and, in the wars over Armenia, set his brother Tiridates on that land's throne, founding an Arsacid house in Armenia that lasted for centuries.",
+          kg12Tag: "Founder of the Sasanian Empire; he made Iran one again",
+          kg12Name: "Ardashir I (Babakan)",
+          kg12Dates: "Reign: 224–241 CE",
+          kg12Alt: "Coin of Ardashir I bearing his portrait",
+          kg12Text: "Ardashir Papakan rose from Persis and in 224 CE, at the battle of Hormozdgan, defeated Artabanus IV, the last Arsacid king, ending four centuries of Parthian rule. He founded the Sasanian dynasty and made a divided Iran one again under a single crown; for this he is known as the one who reunited Iran. He built new cities such as Ardashir-Khwarrah (Firuzabad), and the reliefs of his victories still stand on the rocks of Persis. This photograph is his face on his coins.",
+          kg13Tag: "Capturer of Rome's emperor; a deed unmatched in world history",
+          kg13Name: "Shapur I",
+          kg13Dates: "Reign: 241–272 CE",
+          kg13Alt: "Miniature painting of Shapur I on horseback, with Valerian, Rome's emperor, kneeling before him below the mountain of Naqsh-e Rostam",
+          kg13Text: "Shapur I, son of Ardashir, fought Rome in three great campaigns and did what had never happened before or since: in 260 CE he captured Valerian, the emperor of Rome, alive. Shapur built new cities such as Bishapur and Gondishapur and carved his victories on the rocks of Naqsh-e Rostam and Bishapur. This painting shows that famous story: Rome's emperor kneeling before the king of Iran, below the tombs of the kings at Naqsh-e Rostam.",
+          kg14Tag: "Holder of the longest reign in Iran's history; seventy years on the throne",
+          kg14Name: "Shapur II",
+          kg14Dates: "Reign: 309–379 CE",
+          kg14Alt: "Coin of Shapur II bearing his portrait",
+          kg14Text: "Shapur II is the one king who was crowned before he was born and reigned seventy years — the longest reign in Iran's history. In his youth he harshly punished the Arabs who had raided the Persian Gulf shores — hence his name 'Dhul-Aktaf' — and in later years, in long wars with Rome, the emperor Julian was killed on his campaign into Iran, and Armenia and Mesopotamia stood firm in Iran's hands. At the end of his reign the Sasanian Empire was among the strongest states in the world. This photograph is his face on his coins.",
+          kg15Tag: "'Anushirvan the Just'; builder of the Taq Kasra and flourisher of Gondishapur",
+          kg15Name: "Khosrow I (Anushirvan)",
+          kg15Dates: "Reign: 531–579 CE",
+          kg15Alt: "Coin of Khosrow I, Anushirvan, bearing his portrait",
+          kg15Text: "Iranians call Khosrow I 'Anushirvan the Just', and his name has become a byword for justice. He set the taxes in order, basing them on the measure of land and harvest, renewed the army and the administration, and the Taq Kasra — the largest brick vault in the world — at Ctesiphon is a legacy of his age. The academy and hospital of Gondishapur were a beacon of the world's learning in his days; the book Kalila wa Dimna was brought from India by his command and translated into Pahlavi, and chess, too, came from India to Iran, its story kept in the books.",
+          kg16Tag: "Conqueror of Egypt and Jerusalem; he carried Iran to its widest borders",
+          kg16Name: "Khosrow II (Parviz)",
+          kg16Dates: "Reign: 590–628 CE",
+          kg16Alt: "Miniature painting of Khosrow Parviz enthroned at Ctesiphon, beneath the great arch of the Taq Kasra",
+          kg16Text: "Khosrow II, called 'Parviz' (the Victorious), carried the Sasanian Empire to its widest borders: his armies took Egypt, Syria and Jerusalem and advanced to the gates of Constantinople, the eastern Roman capital; after centuries, Iran stretched again from the Nile to the Indus. His court was famed across the world for splendour, music and art, and his love for Shirin became one of the most famous love stories in Persian. But the long wars at last wore the country down, and his reign ended in revolt and his killing.",
+          kg17Tag: "Founder of the first Iranian state after two centuries; reviver of Persian at court",
+          kg17Name: "Yaqub Layth the Saffarid",
+          kg17Dates: "Rule: 861–879 CE",
+          kg17Alt: "Miniature painting of Yaqub Layth the Saffarid in armour with a sword, before the army of Sistan and the banners of eastern Iran",
+          kg17Text: "Yaqub Layth was a coppersmith from Sistan who rose to command and founded the Saffarid dynasty. After nearly two centuries he raised the first independent Iranian rule in eastern Iran and freed many lands from the caliph's governors. The accounts say that when a poet praised him in Arabic, he asked why something he could not understand should be said at all; from then on he was praised in Persian, the Persian language came alive at court, and the road was paved for the Shahnameh.",
+          kg18Tag: "Founder of the Samanid state; reviver of the Persian language and culture",
+          kg18Name: "Ismail Samani",
+          kg18Dates: "Rule: 892–907 CE",
+          kg18Alt: "Miniature painting of Ismail Samani at the court of Bukhara, among scholars and poets",
+          kg18Text: "Ismail Samani founded the Samanid state in Khorasan and Transoxiana — an Iranian state that, after centuries, revived the Persian language and culture at court and in the administration. He united the scattered lands of eastern Iran and worked for justice and prosperity; Bukhara in his house's days became a capital where Rudaki, the father of Persian poetry, sang, and scholars turned to it from every side. Ismail's mausoleum in Bukhara, with its wondrous brickwork, is among the most beautiful old buildings of that land and still stands.",
+          kg19Tag: "Founder of the Ghaznavid Empire; he spread the borders to India",
+          kg19Name: "Sultan Mahmud of Ghazna",
+          kg19Dates: "Reign: 998–1030 CE",
+          kg19Alt: "Miniature painting of Sultan Mahmud of Ghazna at the court of Ghazna, among scholars and poets",
+          kg19Text: "Sultan Mahmud built from Ghazna an empire stretching from Ray to Kashmir and from Khwarazm to the Ganges, and his campaigns into India became famous across that age's world. The court of Ghazna in his days gathered the greatest scholars and speakers: Ferdowsi completed the Shahnameh in his reign and presented it to him, and Biruni, Unsuri and Farrukhi lived in that court's shade. Though his treatment of Ferdowsi is told bitterly in the accounts, Mahmud's name is bound to the widest Iranian state of those centuries.",
+          kg20Tag: "Victor of Manzikert; he opened the gate of Anatolia",
+          kg20Name: "Alp Arslan",
+          kg20Dates: "Reign: 1063–1072 CE",
+          kg20Alt: "Miniature painting of Alp Arslan, the Seljuk sultan, on horseback on the battlefield of Manzikert",
+          kg20Text: "Alp Arslan, the second great Seljuk sultan, in 1071 defeated the eastern Roman army at the Battle of Manzikert and captured the emperor Romanos IV — a victory that opened the gate of Anatolia and changed that land's map forever. The accounts say he treated the captive emperor generously and set him free. Alp Arslan was killed a year after that victory, and his son Malikshah, with the vizier Nizam al-Mulk, carried on his work.",
+          kg21Tag: "Builder of Isfahan, 'Half the World'; he won back Iran's soil",
+          kg21Name: "Shah Abbas the Great",
+          kg21Dates: "Reign: 1588–1629 CE",
+          kg21Alt: "Miniature painting of Shah Abbas the Great, the Safavid king, at the court of Isfahan",
+          kg21Text: "Shah Abbas I is called 'the Great'; he made the fragmented Iran of his reign's beginning strong again: he moved the capital to Isfahan and, with its Naqsh-e Jahan square, mosques and bridges, made it a city of which they said 'Isfahan is half the world'. He won back the lost lands from the Ottomans and drove the Portuguese from Hormuz Island, the gate of the Persian Gulf. In his days safe roads, caravanserais and Iran's silk trade flourished, and Europe's envoys came to the court of Isfahan.",
+          kg22Tag: "He made Iran one again, and conquered Delhi",
+          kg22Name: "Nader Shah Afshar",
+          kg22Dates: "Reign: 1736–1747 CE",
+          kg22Alt: "Miniature painting of Nader Shah Afshar in his special Naderi cap and armour, on horseback at the head of Iran's army",
+          kg22Text: "Nader Shah rose in days when Iran was torn apart and raided from every side. He drove out the Afghans, forced the Russians and Ottomans to withdraw, and in 1736 took the throne; then he marched to India, took Delhi, and spread Iran's borders from the Indus to the Caucasus. His genius for war became famous across Asia, and a shattered Iran was made one again. His final years passed in severity, and in 1747 he was killed by his own officers.",
+          kg23Tag: "'Vakil al-Ra'aya'; a ruler who called himself the people's deputy, not a king",
+          kg23Name: "Karim Khan Zand",
+          kg23Dates: "Rule: 1751–1779 CE",
+          kg23Alt: "Miniature painting of Karim Khan Zand in the citadel of Shiraz, among the people and merchants",
+          kg23Text: "Karim Khan Zand did something rare in the history of kings: he never called himself a king, and to the end was named 'Vakil al-Ra'aya' — the people's deputy. After years of turmoil he brought calm and prosperity back to Iran, made Shiraz his capital, and the citadel, bazaar and Vakil mosque are his legacies. He treated the people and merchants with kindness and justice, and his days are remembered so fondly that he was called 'Karim' — the generous.",
+          qnKicker: "From the Medes to the Sasanians",
+          qnTitle: "Notable Women of Pre-Islamic Iran — <em>Queens, Commanders and Empresses</em>",
+          qnIntro: "Before Islam, the women of Iran were not merely in the court's shadow: they were queens who had a hand in the empire's fate, commanded war fleets, stood in the field of politics and war, and two of them sat themselves on Iran's imperial throne with coins struck in their names. Here you will meet the most notable of them — each with her era, and why her name lived on in history. All of these accounts are based on the historical narratives of Iran and the ancient world, told in simple words.",
+          qnDyn1: "Women of the Median and Achaemenid age",
+          qnDyn2: "Women of the Sasanian age",
+          qnCredits: "The illustrations in this section are miniature paintings in the Iranian negargari style, made for this site, showing the women in the ancient dress of Iran.",
+          qn1Tag: "Mother of Cyrus the Great; the bond of the Median and Persian houses",
+          qn1Name: "Mandane",
+          qn1Dates: "Era: 6th century BCE",
+          qn1Alt: "Miniature painting of Mandane, daughter of Astyages and mother of Cyrus the Great, in ancient Median dress with a golden crown",
+          qn1Text: "Mandane was the daughter of Astyages, the last king of Media, and wife of Cambyses I, king of Persia. From this union Cyrus the Great was born — the child who made Media and Persia one and founded Iran's empire. Herodotus tells the story of Astyages's dreams about this daughter and her grandson; a story showing that from the very beginning, Mandane's name was bound to Iran's fate.",
+          qn2Tag: "Queen of Cyrus the Great; lady of Iran's first imperial court",
+          qn2Name: "Cassandane",
+          qn2Dates: "Died 538 BCE",
+          qn2Alt: "Miniature painting of Cassandane, queen of Cyrus the Great, in ancient Persian dress with a golden crown",
+          qn2Text: "Cassandane was the beloved wife of Cyrus the Great and mother of Cambyses, Bardiya and Atossa. Herodotus writes that Cyrus loved her dearly, and when she died in 538 BCE the king of kings ordered mourning across the whole country, and the people of Babylon mourned her too. Cassandane may be counted the first queen of Iran's empire; a lady whose children — from Cambyses, conqueror of Egypt, to Atossa — themselves became great figures of history.",
+          qn3Tag: "The most influential lady of the Achaemenid court; daughter of Cyrus, wife of Darius, mother of Xerxes",
+          qn3Name: "Atossa",
+          qn3Dates: "Era: about 550–475 BCE",
+          qn3Alt: "Miniature painting of Atossa, daughter of Cyrus the Great, enthroned in a columned hall of Persepolis, advising the young Xerxes",
+          qn3Text: "Atossa was the daughter of Cyrus the Great, became the wife of Darius the Great, and was the mother of Xerxes — the founder's blood reached the kings after him through her. Greek writers counted her a lady of great influence who had a fateful part in Xerxes being chosen as Darius's successor. Atossa's name also appears in Aeschylus's play 'The Persians', and she is among the first women in history whose name and words lived on in the world's books.",
+          qn4Tag: "The lady of Susa; an emblem of loyalty in Xenophon's Cyropaedia",
+          qn4Name: "Panthea",
+          qn4Dates: "Era: 6th century BCE",
+          qn4Alt: "Miniature painting of Panthea, the lady of Susa, in a royal blue court dress with a golden headband in the Iranian camp",
+          qn4Text: "Panthea was the wife of Abradatas, a lord of Susa, who was taken captive by Cyrus's army in war. Xenophon writes in the Cyropaedia that Cyrus ordered her to be treated with the honour due a queen, and never went to see her himself, lest she be troubled; that very conduct made her husband one of Cyrus's loyal companions. When Abradatas was killed in battle, Panthea gave up her life over his body, and the story of her loyalty was told in books for centuries.",
+          qn5Tag: "Commander of Xerxes's fleet at the Battle of Salamis",
+          qn5Name: "Artemisia I",
+          qn5Dates: "Rule: about 480 BCE",
+          qn5Alt: "Miniature painting of Artemisia I, queen of Caria, on the deck of a warship at the Battle of Salamis",
+          qn5Text: "Artemisia, queen of Halicarnassus and Caria in the southwest of the Achaemenid Empire, is among the most astonishing figures of that age: she came to the Battle of Salamis with five warships of her own in Xerxes's fleet, commanding them herself. Herodotus — her own townsman — remembered her courage and wisdom with wonder, and writes that when Xerxes saw her art in battle he said: 'My men have become women, and my women men!' Artemisia is among the first women naval commanders whose name history has kept.",
+          qn6Tag: "Sister of Bahram Chobin; a Sasanian lady of war and politics",
+          qn6Name: "Gordiya",
+          qn6Dates: "Era: end of the 6th century CE",
+          qn6Alt: "Miniature painting of Gordiya, sister of Bahram Chobin, a Sasanian lady with a golden crown and a sword in a mountain fortress",
+          qn6Text: "Gordiya was the sister of Bahram Chobin, the famed Sasanian commander, and herself a brave lady and a stateswoman. After her brother was killed, she took charge of the house and of Bahram's companions, corresponded and negotiated with Khosrow II, and carried her house through those days of turmoil. In the Shahnameh and the old histories, Gordiya is among the women who stand both in the field of counsel and politics and whose name is bound with bravery — a rare figure among the women of ancient Iran.",
+          qn7Tag: "Queen of Khosrow Parviz; heroine of Iran's most famous love story",
+          qn7Name: "Shirin",
+          qn7Dates: "Died 628 CE",
+          qn7Alt: "Miniature painting of Shirin, queen of Khosrow Parviz, in a Sasanian palace garden beside a turquoise pool",
+          qn7Text: "Shirin was the beloved wife of Khosrow Parviz, the Sasanian king, and held a high place at the court of Ctesiphon. The story of Khosrow and Shirin's love, begun in the Shahnameh and sung most beautifully by Nizami Ganjavi, is among the most famous love stories of the Persian world. The buildings of Qasr-e Shirin in Kermanshah still bear her name. Shirin died in the same turmoil that brought Khosrow Parviz's killing.",
+          qn8Tag: "Iran's first empress; the first woman with coins struck in her name",
+          qn8Name: "Purandokht (Boran)",
+          qn8Dates: "Reign: 630–631 CE",
+          qn8Alt: "Miniature painting of Purandokht, Iran's first empress, on the imperial throne with the winged Sasanian crown and royal sceptre, and mint workers below the throne",
+          qn8Text: "Purandokht, daughter of Khosrow Parviz, ascended the throne in the most troubled days of the Sasanian Empire and became the first woman to be king of kings of Iran. Coins were struck with her face and name, kept today in the world's museums. In her short reign she worked for justice and rebuilding: she remitted heavy taxes, made peace with Rome's emperor and — so the accounts say — returned the True Cross, held in Iran since her father's days, to Jerusalem. The historians praised her for her justice.",
+          qn9Tag: "The second Sasanian empress; sister of Purandokht",
+          qn9Name: "Azarmidokht",
+          qn9Dates: "Reign: 631–632 CE",
+          qn9Alt: "Miniature painting of Azarmidokht, the Sasanian empress, enthroned in a columned hall as an envoy presents her with a letter",
+          qn9Text: "Azarmidokht, sister of Purandokht and another daughter of Khosrow Parviz, was the second woman to sit on Iran's imperial throne, with coins struck in her name and likeness. Her name means 'the honoured daughter', and the histories remember her wisdom and beauty. Her reign, too, was short amid the turmoil of the Sasanian Empire's last days; yet that in those centuries two sisters in turn became king of kings of Iran shows what a place the women of the royal house could hold in ancient Iran.",
           hr1Tag: "Guardian of the Persian Gates",
           hr1Name: "Ariobarzanes",
           hr1Alt: "Miniature painting of Ariobarzanes, an Achaemenid commander with helmet and shield, standing in a mountain pass in Persia, blocking the enemy army",
@@ -15100,6 +15551,183 @@
           hrTitle: "Héros et guerriers d'Iran — <em>D'Ariobarzanes à Sattar Khan</em>",
           hrIntro: "Découvrez dix-huit héros et guerriers de l'histoire de l'Iran. C'étaient des héros nationaux : ils ont combattu et tenu pour l'Iran, pour que cette terre reste entière et une, et pour leur identité nationale. Au cœur de cette partie, il y a les vaillants qui ont gardé la terre et le nom de l'Iran face à l'attaque de l'ennemi — surtout ceux qui, aux jours où des armées étrangères déferlaient sur ce pays, se sont dressés, ont combattu et ont gardé vivant le nom de l'Iran. Tous ces récits s'appuient sur les récits historiques de l'Iran, racontés simplement et avec nos propres mots.",
           hrCredits: "Les illustrations de cette partie sont des peintures miniatures dans le style de la négârgari iranienne, réalisées pour ce site.",
+          navKings: "Grands rois d'Iran",
+          navQueens: "Femmes illustres de l'Iran préislamique",
+          kgKicker: "Des Achéménides aux Zand",
+          kgTitle: "Grands rois d'Iran — <em>Ceux qui ont laissé une œuvre durable</em>",
+          kgIntro: "Découvrez des rois de l'histoire d'Iran qui ont chacun accompli quelque chose de singulier et de durable : ils ont fondé des premières, conquis des terres, ou laissé un usage et une institution auxquels leur nom reste lié. De chaque dynastie vient non pas un seul roi, mais tous ceux qui ont fait une telle œuvre — chacun avec ses années de règne et une ligne dorée qui dit son exploit. Tous ces récits reposent sur les récits historiques de l'Iran, racontés simplement et dans nos propres mots.",
+          kgDyn1: "Les Achéménides",
+          kgDyn2: "Les Parthes (Arsacides)",
+          kgDyn3: "Les Sassanides",
+          kgDyn4: "Saffarides, Samanides, Ghaznavides et Seldjoukides",
+          kgDyn5: "Safavides, Afcharides et Zand",
+          kgCredits: "Les photographies de monnaies et de reliefs sont des images historiques réelles ; les autres illustrations sont des peintures miniatures dans le style de la négârgari iranienne, réalisées pour ce site.",
+          kg1Tag: "Fondateur de l'empire d'Iran et auteur du Cylindre de Cyrus",
+          kg1Name: "Cyrus le Grand",
+          kg1Dates: "Règne : 559 à 530 av. J.-C.",
+          kg1Alt: "Le relief ailé de Pasargades, du temps de Cyrus le Grand, fondateur de l'Empire achéménide",
+          kg1Text: "Cyrus le Grand fonda l'Empire achéménide ; en quelques années, il prit la Médie, la Lydie et Babylone et bâtit le plus grand empire de son temps. Sa manière différait des rois d'avant lui : il traitait les peuples des terres conquises avec justice et douceur, honorait leurs rites et renvoyait les captifs chez eux. Après la prise de Babylone, son décret fut écrit sur un cylindre d'argile, connu aujourd'hui comme le Cylindre de Cyrus, compté parmi les plus anciens documents honorant les droits des peuples. Son tombeau simple se dresse à Pasargades, et cette photographie est le relief ailé de Pasargades, de son époque.",
+          kg2Tag: "Le premier pharaon iranien ; conquérant de l'Égypte",
+          kg2Name: "Cambyse II",
+          kg2Dates: "Règne : 530 à 522 av. J.-C.",
+          kg2Alt: "Peinture miniature de Cambyse II, roi achéménide et premier pharaon iranien, sur le trône d'Égypte avec les symboles pharaoniques",
+          kg2Text: "Cambyse, fils et successeur de Cyrus le Grand, acheva l'œuvre que son père n'avait pas eu le temps d'accomplir : en 525 av. J.-C., il prit l'Égypte, la terre la plus ancienne et la plus riche de ce temps, et posa sur sa tête la couronne des pharaons — le premier roi iranien à devenir pharaon d'Égypte. Avec cette victoire, l'empire d'Iran atteignit trois continents, de l'Indus à la Méditerranée et à l'Égypte. En Égypte, Cambyse traita les rites et les dieux de ce pays avec respect et se montra comme un pharaon d'Égypte.",
+          kg3Tag: "Bâtisseur de Persépolis, de la Voie royale et du canal du Nil ; père de l'ordre de l'empire",
+          kg3Name: "Darius le Grand",
+          kg3Dates: "Règne : 522 à 486 av. J.-C.",
+          kg3Alt: "Relief de Darius le Grand sur son trône, à Persépolis",
+          kg3Text: "Darius le Grand fit du vaste empire de Cyrus un royaume ordonné : il le divisa en provinces avec des satrapes responsables, construisit la Voie royale de Suse à Sardes dont les messagers rapides devinrent célèbres, répandit la monnaie d'or, le darique, et donna une même loi à toutes les terres. Il commença la construction de Persépolis, grava le récit de son avènement sur le rocher de Behistun en trois langues, et creusa un canal du Nil à la mer Rouge, tenu pour l'ancêtre du canal de Suez.",
+          kg4Tag: "Bâtisseur de la Porte de toutes les Nations à Persépolis et du pont flottant des Dardanelles",
+          kg4Name: "Xerxès Ier",
+          kg4Dates: "Règne : 486 à 465 av. J.-C.",
+          kg4Alt: "Relief de Xerxès à Persépolis",
+          kg4Text: "Xerxès, fils de Darius le Grand et d'Atossa, fille de Cyrus, poursuivit la construction de Persépolis ; la Porte de toutes les Nations et ses grandes salles comptent parmi ses œuvres. Son nom est lié surtout à sa grande expédition contre la Grèce ; pour faire traverser les Dardanelles à son armée, il bâtit un pont flottant de centaines de navires, l'une des merveilles d'ingénierie de ce temps. Les batailles des Thermopyles et de Salamine eurent lieu sous son règne, et leur récit se raconte encore dans les livres du monde.",
+          kg5Tag: "Il ouvrit la route de la Médie ; il commença la grande expansion des Parthes",
+          kg5Name: "Phraatès Ier",
+          kg5Dates: "Règne : 176 à 171 av. J.-C.",
+          kg5Alt: "Peinture miniature de Phraatès Ier, roi parthe, dans les montagnes du nord de l'Iran",
+          kg5Text: "Phraatès Ier fut parmi les premiers rois arsacides à porter la jeune dynastie au-delà du pays des Parthes. Il vainquit les Amardiens, peuple des montagnes au sud de la mer Caspienne, et ouvrit la route vers la Médie et Ray — l'expansion qui posa le fondement de la puissance parthe à venir. Phraatès mourut jeune et laissa le trône à son frère Mithridate, le frère qui porta son œuvre à son sommet.",
+          kg6Tag: "Il fit des Parthes un grand empire ; conquérant de Babylone et de la Mésopotamie",
+          kg6Name: "Mithridate Ier",
+          kg6Dates: "Règne : 171 à 132 av. J.-C.",
+          kg6Alt: "Monnaie de Mithridate Ier de Parthie portant son portrait",
+          kg6Text: "Mithridate Ier est le plus grand des premiers rois arsacides. Sous son règne, le royaume parthe passa d'un petit État de l'est de l'Iran à un grand empire : la Médie, le Khuzestan et enfin Babylone et la Mésopotamie, cœur du monde ancien, tombèrent entre ses mains, et il captura le roi séleucide. Il se disait ami de la culture grecque et traitait les peuples des terres conquises avec douceur. Cette photographie est sa monnaie, frappée à son visage.",
+          kg7Tag: "Il brisa la dernière grande invasion séleucide de l'Iran",
+          kg7Name: "Phraatès II",
+          kg7Dates: "Règne : 132 à 127 av. J.-C.",
+          kg7Alt: "Peinture miniature de Phraatès II, roi parthe, en bataille contre l'armée séleucide",
+          kg7Text: "Phraatès II, fils de Mithridate Ier, affronta le plus grand danger alors qu'il était encore jeune : Antiochos VII, le roi séleucide, marcha vers l'est avec une immense armée pour reprendre la Mésopotamie et l'Iran, et au début il l'emporta. Mais en 129 av. J.-C., Phraatès le vainquit dans une bataille décisive et Antiochos fut tué ; après cela, les Séleucides ne purent jamais revenir en Iran. Phraatès lui-même fut tué peu après, en combattant les Sakas de l'est.",
+          kg8Tag: "Le premier « Roi des rois » sur les monnaies ; il ouvrit la route de la soie et les liens de l'Iran avec la Chine et Rome",
+          kg8Name: "Mithridate II",
+          kg8Dates: "Règne : 124 à 91 av. J.-C.",
+          kg8Alt: "Monnaie de Mithridate II de Parthie avec le titre de Roi des rois",
+          kg8Text: "On appelle Mithridate II « le Grand ». Il fut le premier roi parthe dont les monnaies portèrent le titre de « Roi des rois ». Sous son règne, les envoyés de l'empereur de Chine vinrent à la cour d'Iran et la route de la soie — qui portait les marchandises de Chine vers l'Occident par l'Iran — fut ouverte ; et le premier traité fut conclu avec Rome, l'Euphrate devenant la frontière des deux grandes puissances du monde. Mithridate avança à l'ouest jusqu'à l'Indus et repoussa les Sakas à l'est ; l'Empire arsacide atteignit sous lui son premier sommet. Cette photographie est sa monnaie.",
+          kg9Tag: "Roi de la victoire de Carrhes ; le jour où les légions de Rome furent écrasées",
+          kg9Name: "Orodès II",
+          kg9Dates: "Règne : 57 à 38 av. J.-C.",
+          kg9Alt: "Peinture miniature d'Orodès II, roi parthe, à sa cour avec les commandants de l'Iran",
+          kg9Text: "C'est sous le règne d'Orodès II qu'eut lieu l'une des plus célèbres victoires de l'histoire de l'Iran : en 53 av. J.-C., son général Suréna, à la bataille de Carrhes, écrasa avec les archers à cheval de l'Iran l'armée de Crassus, l'un des trois maîtres de Rome, et Crassus fut tué. Les enseignes à l'aigle des légions romaines tombèrent aux mains des Iraniens, et Rome parla de cette défaite pendant des années. Le nom d'Orodès II demeure dans l'histoire avec cette grande victoire.",
+          kg10Tag: "Il fixa la frontière de l'Euphrate par un traité ; artisan de la paix des deux grands empires",
+          kg10Name: "Phraatès IV",
+          kg10Dates: "Règne : 38 à 2 av. J.-C.",
+          kg10Alt: "Peinture miniature de Phraatès IV, roi parthe, recevant les envoyés de Rome à sa cour",
+          kg10Text: "En 20 av. J.-C., Phraatès IV conclut avec Auguste, l'empereur de Rome, un traité qui changea le destin de deux empires : les enseignes des légions romaines, gardées en Iran depuis Carrhes, furent rendues à Rome, et en échange Rome reconnut l'Euphrate comme frontière, et une paix durable s'établit entre les deux grandes puissances du monde ; les Romains célébrèrent le retour des enseignes comme une grande victoire. Sous son règne, l'Arménie resta aussi dans l'orbite de l'Iran et les frontières arsacides tinrent fermes.",
+          kg11Tag: "Il rassembla l'Avesta ; gardien de l'héritage sacré de l'Iran",
+          kg11Name: "Vologèse Ier",
+          kg11Dates: "Règne : 51 à 78 apr. J.-C.",
+          kg11Alt: "Peinture miniature de Vologèse Ier, roi parthe, dans un temple du feu où les prêtres lui confient les écrits de l'Avesta",
+          kg11Text: "Vologèse Ier fit une chose singulière parmi les rois parthes : il ordonna de rassembler de tout le pays et de conserver les écrits et les récitations épars de l'Avesta, le livre sacré des Iraniens — une œuvre achevée des siècles plus tard sous les Sassanides, dont l'Avesta d'aujourd'hui est l'héritage. Il fonda aussi la ville de Vologashgard en Mésopotamie et, dans les guerres d'Arménie, plaça son frère Tiridate sur le trône de ce pays, fondant une maison arsacide en Arménie qui dura des siècles.",
+          kg12Tag: "Fondateur de l'Empire sassanide ; il rendit l'Iran un à nouveau",
+          kg12Name: "Ardashir Ier (Babakan)",
+          kg12Dates: "Règne : 224 à 241 apr. J.-C.",
+          kg12Alt: "Monnaie d'Ardashir Ier portant son portrait",
+          kg12Text: "Ardashir Papakan se leva de la Perse et, en 224 apr. J.-C., à la bataille d'Hormozdgan, vainquit Artaban IV, le dernier roi arsacide, mettant fin à quatre siècles de règne parthe. Il fonda la dynastie sassanide et rendit un Iran divisé un à nouveau sous une seule couronne ; c'est pourquoi on le connaît comme celui qui réunifia l'Iran. Il bâtit des villes nouvelles comme Ardashir-Khwarrah (Firuzabad), et les reliefs de ses victoires se dressent encore sur les rochers de la Perse. Cette photographie est son visage sur ses monnaies.",
+          kg13Tag: "Il captura l'empereur de Rome ; un exploit sans égal dans l'histoire du monde",
+          kg13Name: "Shapur Ier",
+          kg13Dates: "Règne : 241 à 272 apr. J.-C.",
+          kg13Alt: "Peinture miniature de Shapur Ier à cheval, avec Valérien, empereur de Rome, agenouillé devant lui au pied de la montagne de Naqsh-e Rostam",
+          kg13Text: "Shapur Ier, fils d'Ardashir, combattit Rome en trois grandes campagnes et fit ce qui n'était jamais arrivé, ni avant ni après : en 260 apr. J.-C., il captura vivant Valérien, l'empereur de Rome. Shapur bâtit des villes nouvelles comme Bishapour et Gondishapur et grava ses victoires sur les rochers de Naqsh-e Rostam et de Bishapour. Cette peinture montre cette histoire célèbre : l'empereur de Rome agenouillé devant le roi d'Iran, au pied des tombeaux des rois à Naqsh-e Rostam.",
+          kg14Tag: "Détenteur du plus long règne de l'histoire de l'Iran ; soixante-dix ans sur le trône",
+          kg14Name: "Shapur II",
+          kg14Dates: "Règne : 309 à 379 apr. J.-C.",
+          kg14Alt: "Monnaie de Shapur II portant son portrait",
+          kg14Text: "Shapur II est le seul roi couronné avant sa naissance, et il régna soixante-dix ans — le plus long règne de l'histoire de l'Iran. Dans sa jeunesse, il châtia durement les Arabes qui avaient attaqué les rives du golfe Persique — d'où son surnom de « Dhul-Aktaf » — et, les années suivantes, dans de longues guerres contre Rome, l'empereur Julien fut tué lors de sa campagne en Iran, et l'Arménie et la Mésopotamie tinrent fermes aux mains de l'Iran. À la fin de son règne, l'Empire sassanide comptait parmi les États les plus forts du monde. Cette photographie est son visage sur ses monnaies.",
+          kg15Tag: "« Anushirvan le Juste » ; bâtisseur du Taq Kasra et protecteur de Gondishapur",
+          kg15Name: "Khosrow Ier (Anushirvan)",
+          kg15Dates: "Règne : 531 à 579 apr. J.-C.",
+          kg15Alt: "Monnaie de Khosrow Ier, Anushirvan, portant son portrait",
+          kg15Text: "Les Iraniens appellent Khosrow Ier « Anushirvan le Juste », et son nom est devenu le symbole de la justice. Il mit les impôts en ordre, les fondant sur la mesure des terres et des récoltes, renouvela l'armée et l'administration, et le Taq Kasra — la plus grande voûte de brique du monde — à Ctésiphon est un héritage de son époque. L'académie et l'hôpital de Gondishapur furent en ses jours un phare du savoir du monde ; le livre Kalila wa Dimna fut apporté de l'Inde sur son ordre et traduit en pehlevi, et le jeu d'échecs vint aussi de l'Inde en Iran, son histoire gardée dans les livres.",
+          kg16Tag: "Conquérant de l'Égypte et de Jérusalem ; il porta l'Iran à ses plus vastes frontières",
+          kg16Name: "Khosrow II (Parviz)",
+          kg16Dates: "Règne : 590 à 628 apr. J.-C.",
+          kg16Alt: "Peinture miniature de Khosrow Parviz sur le trône à Ctésiphon, sous la grande arche du Taq Kasra",
+          kg16Text: "Khosrow II, surnommé « Parviz » (le Victorieux), porta l'Empire sassanide à ses plus vastes frontières : ses armées prirent l'Égypte, la Syrie et Jérusalem et avancèrent jusqu'aux portes de Constantinople, la capitale romaine d'Orient ; après des siècles, l'Iran s'étendait à nouveau du Nil à l'Indus. Sa cour était célèbre dans le monde entier pour sa splendeur, sa musique et son art, et son amour pour Shirin devint l'une des plus célèbres histoires d'amour persanes. Mais les longues guerres finirent par épuiser le pays, et son règne s'acheva dans la révolte et sa mort.",
+          kg17Tag: "Fondateur du premier État iranien après deux siècles ; il raviva le persan à la cour",
+          kg17Name: "Yaqub Layth le Saffaride",
+          kg17Dates: "Règne : 861 à 879 apr. J.-C.",
+          kg17Alt: "Peinture miniature de Yaqub Layth le Saffaride en armure, l'épée à la main, devant l'armée du Sistan et les bannières de l'est de l'Iran",
+          kg17Text: "Yaqub Layth était un chaudronnier du Sistan qui s'éleva au commandement et fonda la dynastie saffaride. Après près de deux siècles, il établit dans l'est de l'Iran le premier pouvoir iranien indépendant et libéra de nombreuses terres des gouverneurs du calife. Les récits disent que, lorsqu'un poète le loua en arabe, il demanda pourquoi l'on devait dire ce qu'il ne comprenait pas ; dès lors, on le loua en persan, la langue persane reprit vie à la cour, et la voie fut ouverte pour le Shahnameh.",
+          kg18Tag: "Fondateur de l'État samanide ; il raviva la langue et la culture persanes",
+          kg18Name: "Ismail Samani",
+          kg18Dates: "Règne : 892 à 907 apr. J.-C.",
+          kg18Alt: "Peinture miniature d'Ismail Samani à la cour de Boukhara, parmi les savants et les poètes",
+          kg18Text: "Ismail Samani fonda l'État samanide au Khorasan et en Transoxiane — un État iranien qui, après des siècles, raviva la langue et la culture persanes à la cour et dans l'administration. Il unit les terres éparses de l'est de l'Iran et œuvra pour la justice et la prospérité ; Boukhara, au temps de sa maison, devint une capitale où Rudaki, le père de la poésie persane, chantait, et où les savants affluaient de toutes parts. Le mausolée d'Ismail à Boukhara, avec sa brique merveilleuse, compte parmi les plus beaux édifices anciens de ce pays et se dresse encore.",
+          kg19Tag: "Fondateur de l'Empire ghaznavide ; il étendit les frontières jusqu'à l'Inde",
+          kg19Name: "Sultan Mahmud de Ghazna",
+          kg19Dates: "Règne : 998 à 1030 apr. J.-C.",
+          kg19Alt: "Peinture miniature du sultan Mahmud de Ghazna à la cour de Ghazna, parmi les savants et les poètes",
+          kg19Text: "Le sultan Mahmud bâtit depuis Ghazna un empire qui s'étendait de Ray au Cachemire et du Khwarazm au Gange, et ses campagnes en Inde devinrent célèbres dans le monde de ce temps. La cour de Ghazna rassembla sous son règne les plus grands savants et orateurs : Ferdowsi acheva le Shahnameh sous son règne et le lui présenta, et Biruni, Unsuri et Farrukhi vécurent à l'ombre de cette cour. Bien que son traitement de Ferdowsi soit raconté amèrement dans les récits, le nom de Mahmud reste lié au plus vaste État iranien de ces siècles.",
+          kg20Tag: "Vainqueur de Manzikert ; il ouvrit la porte de l'Anatolie",
+          kg20Name: "Alp Arslan",
+          kg20Dates: "Règne : 1063 à 1072 apr. J.-C.",
+          kg20Alt: "Peinture miniature d'Alp Arslan, sultan seldjoukide, à cheval sur le champ de bataille de Manzikert",
+          kg20Text: "Alp Arslan, le deuxième grand sultan seldjoukide, vainquit en 1071 l'armée romaine d'Orient à la bataille de Manzikert et captura l'empereur Romain IV — une victoire qui ouvrit la porte de l'Anatolie et changea pour toujours la carte de ce pays. Les récits disent qu'il traita l'empereur captif avec générosité et le libéra. Alp Arslan fut tué un an après cette victoire, et son fils Malikshah, avec le vizir Nizam al-Mulk, poursuivit son œuvre.",
+          kg21Tag: "Bâtisseur d'Ispahan, « la moitié du monde » ; il reprit le sol de l'Iran",
+          kg21Name: "Shah Abbas le Grand",
+          kg21Dates: "Règne : 1588 à 1629 apr. J.-C.",
+          kg21Alt: "Peinture miniature de Shah Abbas le Grand, roi safavide, à la cour d'Ispahan",
+          kg21Text: "On appelle Shah Abbas Ier « le Grand » ; il rendit sa force à l'Iran morcelé du début de son règne : il déplaça la capitale à Ispahan et, avec sa place Naqsh-e Jahan, ses mosquées et ses ponts, en fit une ville dont on disait « Ispahan est la moitié du monde ». Il reprit aux Ottomans les terres perdues et chassa les Portugais de l'île d'Hormuz, la porte du golfe Persique. Sous son règne, les routes sûres, les caravansérails et le commerce de la soie d'Iran fleurirent, et les envoyés de l'Europe vinrent à la cour d'Ispahan.",
+          kg22Tag: "Il rendit l'Iran un à nouveau, et conquit Delhi",
+          kg22Name: "Nader Shah Afshar",
+          kg22Dates: "Règne : 1736 à 1747 apr. J.-C.",
+          kg22Alt: "Peinture miniature de Nader Shah Afshar avec son couvre-chef spécial nadéri et son armure, à cheval à la tête de l'armée d'Iran",
+          kg22Text: "Nader Shah se leva en des jours où l'Iran était déchiré et attaqué de toutes parts. Il chassa les Afghans, força les Russes et les Ottomans à se retirer, et en 1736 monta sur le trône ; puis il marcha jusqu'en Inde, prit Delhi, et étendit les frontières de l'Iran de l'Indus au Caucase. Son génie de la guerre devint célèbre dans toute l'Asie, et un Iran brisé redevint un. Ses dernières années passèrent dans la sévérité, et en 1747 il fut tué par ses propres officiers.",
+          kg23Tag: "« Vakil al-Ra'aya » ; un souverain qui se dit député du peuple, non roi",
+          kg23Name: "Karim Khan Zand",
+          kg23Dates: "Règne : 1751 à 1779 apr. J.-C.",
+          kg23Alt: "Peinture miniature de Karim Khan Zand dans la citadelle de Shiraz, parmi le peuple et les marchands",
+          kg23Text: "Karim Khan Zand fit une chose rare dans l'histoire des rois : il ne se dit jamais roi et fut nommé jusqu'au bout « Vakil al-Ra'aya » — le député du peuple. Après des années de troubles, il ramena le calme et la prospérité en Iran, fit de Shiraz sa capitale, et la citadelle, le bazar et la mosquée Vakil sont ses héritages. Il traita le peuple et les marchands avec douceur et justice, et son époque est restée si douce en mémoire qu'on l'appela « Karim » — le généreux.",
+          qnKicker: "Des Mèdes aux Sassanides",
+          qnTitle: "Femmes illustres de l'Iran préislamique — <em>Reines, commandantes et impératrices</em>",
+          qnIntro: "Avant l'islam, les femmes d'Iran n'étaient pas seulement dans l'ombre de la cour : elles étaient des reines qui avaient part au destin de l'empire, commandaient des flottes de guerre, se tenaient sur le terrain de la politique et de la guerre, et deux d'entre elles montèrent elles-mêmes sur le trône impérial d'Iran, avec des monnaies frappées à leur nom. Ici, vous ferez connaissance avec les plus illustres d'entre elles — chacune avec son époque, et la raison pour laquelle son nom est resté dans l'histoire. Tous ces récits reposent sur les récits historiques de l'Iran et du monde ancien, racontés en mots simples.",
+          qnDyn1: "Femmes de l'époque des Mèdes et des Achéménides",
+          qnDyn2: "Femmes de l'époque sassanide",
+          qnCredits: "Les illustrations de cette partie sont des peintures miniatures dans le style de la négârgari iranienne, réalisées pour ce site, montrant les femmes dans le costume ancien de l'Iran.",
+          qn1Tag: "Mère de Cyrus le Grand ; le lien des maisons de Médie et de Perse",
+          qn1Name: "Mandane",
+          qn1Dates: "Époque : VIe siècle av. J.-C.",
+          qn1Alt: "Peinture miniature de Mandane, fille d'Astyage et mère de Cyrus le Grand, en costume ancien des Mèdes avec une couronne d'or",
+          qn1Text: "Mandane était la fille d'Astyage, le dernier roi de Médie, et l'épouse de Cambyse Ier, roi de Perse. De cette union naquit Cyrus le Grand — l'enfant qui unit la Médie et la Perse et fonda l'empire d'Iran. Hérodote raconte l'histoire des songes d'Astyage au sujet de cette fille et de son petit-fils ; une histoire qui montre que, dès le commencement, le nom de Mandane fut lié au destin de l'Iran.",
+          qn2Tag: "Reine de Cyrus le Grand ; dame de la première cour impériale d'Iran",
+          qn2Name: "Cassandane",
+          qn2Dates: "Morte en 538 av. J.-C.",
+          qn2Alt: "Peinture miniature de Cassandane, reine de Cyrus le Grand, en costume ancien de Perse avec une couronne d'or",
+          qn2Text: "Cassandane était l'épouse bien-aimée de Cyrus le Grand et la mère de Cambyse, de Bardiya et d'Atossa. Hérodote écrit que Cyrus l'aimait tendrement et que, lorsqu'elle mourut en 538 av. J.-C., le roi des rois ordonna le deuil dans tout le pays, et le peuple de Babylone la pleura aussi. On peut compter Cassandane comme la première reine de l'empire d'Iran ; une dame dont les enfants — de Cambyse, conquérant de l'Égypte, à Atossa — devinrent eux-mêmes de grandes figures de l'histoire.",
+          qn3Tag: "La dame la plus influente de la cour achéménide ; fille de Cyrus, épouse de Darius, mère de Xerxès",
+          qn3Name: "Atossa",
+          qn3Dates: "Époque : vers 550 à 475 av. J.-C.",
+          qn3Alt: "Peinture miniature d'Atossa, fille de Cyrus le Grand, sur le trône dans une salle à colonnes de Persépolis, conseillant le jeune Xerxès",
+          qn3Text: "Atossa était la fille de Cyrus le Grand, devint l'épouse de Darius le Grand et fut la mère de Xerxès — le sang du fondateur de l'empire passa par elle aux rois qui le suivirent. Les auteurs grecs l'ont dite une dame de grande influence, qui joua un rôle décisif dans le choix de Xerxès comme successeur de Darius. Le nom d'Atossa paraît aussi dans la pièce d'Eschyle « Les Perses », et elle compte parmi les premières femmes de l'histoire dont le nom et la parole sont restés dans les livres du monde.",
+          qn4Tag: "La dame de Suse ; symbole de fidélité dans la Cyropédie de Xénophon",
+          qn4Name: "Panthée",
+          qn4Dates: "Époque : VIe siècle av. J.-C.",
+          qn4Alt: "Peinture miniature de Panthée, la dame de Suse, en robe de cour bleu royal avec un bandeau d'or, dans le camp des Iraniens",
+          qn4Text: "Panthée était l'épouse d'Abradatas, un seigneur de Suse, qui fut faite captive par l'armée de Cyrus pendant la guerre. Xénophon écrit dans la Cyropédie que Cyrus ordonna qu'on la traitât avec l'honneur dû à une reine, et qu'il n'alla jamais la voir lui-même, de peur de la troubler ; cette conduite même fit de son mari l'un des compagnons fidèles de Cyrus. Quand Abradatas fut tué au combat, Panthée rendit l'âme sur son corps, et l'histoire de sa fidélité fut racontée dans les livres pendant des siècles.",
+          qn5Tag: "Commandante de la flotte de Xerxès à la bataille de Salamine",
+          qn5Name: "Artémise Ire",
+          qn5Dates: "Règne : vers 480 av. J.-C.",
+          qn5Alt: "Peinture miniature d'Artémise Ire, reine de Carie, sur le pont d'un navire de guerre à la bataille de Salamine",
+          qn5Text: "Artémise, reine d'Halicarnasse et de Carie, au sud-ouest de l'Empire achéménide, est l'une des figures les plus étonnantes de ce temps : elle vint à la bataille de Salamine avec cinq navires de guerre à elle dans la flotte de Xerxès, et les commandait elle-même. Hérodote — son propre compatriote — a rappelé son courage et sa sagesse avec étonnement, et écrit que, lorsque Xerxès vit son art au combat, il dit : « Mes hommes sont devenus des femmes, et mes femmes des hommes ! » Artémise compte parmi les premières femmes commandantes de marine dont l'histoire a gardé le nom.",
+          qn6Tag: "Sœur de Bahram Chobin ; une dame sassanide de guerre et de politique",
+          qn6Name: "Gordiya",
+          qn6Dates: "Époque : fin du VIe siècle apr. J.-C.",
+          qn6Alt: "Peinture miniature de Gordiya, sœur de Bahram Chobin, dame sassanide avec une couronne d'or et une épée dans une forteresse de montagne",
+          qn6Text: "Gordiya était la sœur de Bahram Chobin, le célèbre commandant sassanide, et elle-même une dame brave et une femme d'État. Après le meurtre de son frère, elle prit en charge la maison et les compagnons de Bahram, correspondit et négocia avec Khosrow II, et fit passer sa maison à travers ces jours de trouble. Dans le Shahnameh et les anciennes histoires, Gordiya compte parmi les femmes qui se tiennent à la fois sur le terrain du conseil et de la politique et dont le nom est lié au courage — une figure rare parmi les femmes de l'Iran ancien.",
+          qn7Tag: "Reine de Khosrow Parviz ; héroïne de la plus célèbre histoire d'amour d'Iran",
+          qn7Name: "Shirin",
+          qn7Dates: "Morte en 628 apr. J.-C.",
+          qn7Alt: "Peinture miniature de Shirin, reine de Khosrow Parviz, dans un jardin de palais sassanide près d'un bassin turquoise",
+          qn7Text: "Shirin était l'épouse bien-aimée de Khosrow Parviz, le roi sassanide, et tenait un rang élevé à la cour de Ctésiphon. L'histoire de l'amour de Khosrow et de Shirin, commencée dans le Shahnameh et chantée le plus bellement par Nizami de Gandja, est l'une des plus célèbres histoires d'amour du monde persan. Les édifices de Qasr-e Shirin, au Kermanshah, portent encore son nom. Shirin mourut dans le même trouble qui amena le meurtre de Khosrow Parviz.",
+          qn8Tag: "La première impératrice d'Iran ; la première femme dont le nom fut frappé sur des monnaies",
+          qn8Name: "Purandokht (Boran)",
+          qn8Dates: "Règne : 630 à 631 apr. J.-C.",
+          qn8Alt: "Peinture miniature de Purandokht, première impératrice d'Iran, sur le trône impérial avec la couronne ailée sassanide et le sceptre royal, et des frappeurs de monnaie au pied du trône",
+          qn8Text: "Purandokht, fille de Khosrow Parviz, monta sur le trône dans les jours les plus troublés de l'Empire sassanide et devint la première femme roi des rois d'Iran. Des monnaies furent frappées à son visage et à son nom, gardées aujourd'hui dans les musées du monde. Dans son court règne, elle œuvra pour la justice et la reconstruction : elle remit les lourds impôts, fit la paix avec l'empereur de Rome et — disent les récits — rendit à Jérusalem la Vraie Croix, gardée en Iran depuis les jours de son père. Les historiens l'ont louée pour sa justice.",
+          qn9Tag: "La deuxième impératrice sassanide ; sœur de Purandokht",
+          qn9Name: "Azarmidokht",
+          qn9Dates: "Règne : 631 à 632 apr. J.-C.",
+          qn9Alt: "Peinture miniature d'Azarmidokht, impératrice sassanide, sur le trône dans une salle à colonnes, tandis qu'un envoyé lui présente une lettre",
+          qn9Text: "Azarmidokht, sœur de Purandokht et autre fille de Khosrow Parviz, fut la deuxième femme à s'asseoir sur le trône impérial d'Iran, avec des monnaies frappées à son nom et à son image. Son nom signifie « la fille honorée », et les histoires rappellent sa sagesse et sa beauté. Son règne, lui aussi, fut court au milieu des troubles des derniers jours sassanides ; mais que, en ces siècles, deux sœurs soient devenues tour à tour roi des rois d'Iran montre quelle place les femmes de la maison royale pouvaient tenir dans l'Iran ancien.",
           hr1Tag: "Gardien des Portes persiques",
           hr1Name: "Ariobarzanes",
           hr1Alt: "Peinture miniature d'Ariobarzanes, commandant achéménide avec casque et bouclier, debout dans un défilé de montagne en Perse, barrant la route à l'armée ennemie",
@@ -16722,7 +17350,7 @@
     <script>
       /* ---------- Separate pages: show one section at a time ---------- */
       (function () {
-        var VIEWS = ["avesta", "gathas", "shahnameh", "history", "calendar", "nights", "festivals", "festivals-guide", "monuments", "peoples", "peoples-customs", "carpets", "architecture", "govahgiri", "inventions", "creatures", "heroes", "schools", "films", "ideas", "app", "home", "support", "contact", "privacy", "books", "gateway", "shop"];
+        var VIEWS = ["avesta", "gathas", "shahnameh", "history", "calendar", "nights", "festivals", "festivals-guide", "monuments", "peoples", "peoples-customs", "carpets", "architecture", "govahgiri", "inventions", "creatures", "heroes", "kings", "queens", "schools", "films", "ideas", "app", "home", "support", "contact", "privacy", "books", "gateway", "shop"];
         var panels = document.querySelectorAll("[data-view]");
         var navLinks = document.querySelectorAll("[data-view-link]");
         var current = "gateway";
