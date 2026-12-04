@@ -619,6 +619,7 @@
       main > [data-view="kings"],
       main > [data-view="queens"],
       main > [data-view="scientists"],
+      main > [data-view="theatre"],
       main > [data-view="schools"],
       main > [data-view="support"],
       main > [data-view="films"], main > [data-view="books"],
@@ -651,6 +652,11 @@
       .heritage-head h2 { margin: 0 0 .5rem; font-size: 1.55rem; font-weight: 900; line-height: 1.5; }
       .heritage-head h2 em { font-style: normal; color: var(--accent); }
       .heritage-head p { color: var(--ink-soft); margin: 0 0 1rem; font-size: .99rem; }
+      .heritage-head .dedication {
+        color: var(--gold); font-weight: 800; font-size: 1.08rem; line-height: 1.9;
+        text-align: center; border: 1px solid var(--gold); border-radius: 12px;
+        background: var(--surface); padding: .75rem 1.1rem; margin: 0 0 1.2rem;
+      }
       .verse {
         border-inline-start: 3px solid var(--gold); background: var(--surface);
         border-radius: 12px; padding: .9rem 1.1rem; margin: 0 0 1.2rem;
@@ -1795,6 +1801,7 @@
         <a href="#kings" class="has-new" data-view-link="kings"><span data-i18n="navKings">شاهان بزرگ ایران</span><span class="new-badge inline attn" data-new-for="kings" data-i18n="newBadge">تازه</span></a>
         <a href="#queens" class="has-new" data-view-link="queens"><span data-i18n="navQueens">بانوان نام‌آور پیش از اسلام</span><span class="new-badge inline attn" data-new-for="queens" data-i18n="newBadge">تازه</span></a>
         <a href="#scientists" class="has-new" data-view-link="scientists"><span data-i18n="navScientists">دانشمندان ایران</span><span class="new-badge inline attn" data-new-for="scientists" data-i18n="newBadge">تازه</span></a>
+        <a href="#theatre" class="has-new" data-view-link="theatre"><span data-i18n="navTheatre">تئاتر ایران</span><span class="new-badge inline attn" data-new-for="theatre" data-i18n="newBadge">تازه</span></a>
         <a href="#films" class="has-new" data-view-link="films"><span data-i18n="navFilms">فیلم‌ها</span><span class="new-badge inline attn" data-new-for="films" data-i18n="newBadge">تازه</span></a>
         <a href="#app" data-view-link="app" data-i18n="navApp">اپلیکیشن</a>
         <a href="#home" data-view-link="home" data-i18n="navHome">خانه</a>
@@ -1871,6 +1878,7 @@
           <a class="culture-card" href="#kings" data-view-link="kings"><span data-i18n="navKings">شاهان بزرگ ایران</span></a>
           <a class="culture-card" href="#queens" data-view-link="queens"><span data-i18n="navQueens">بانوان نام‌آور پیش از اسلام</span></a>
           <a class="culture-card" href="#scientists" data-view-link="scientists"><span data-i18n="navScientists">دانشمندان ایران</span></a>
+          <a class="culture-card" href="#theatre" data-view-link="theatre"><span data-i18n="navTheatre">تئاتر ایران</span></a>
           <a class="culture-card" href="#films" data-view-link="films"><span data-i18n="navFilms">فیلم‌ها</span></a>
           <a class="culture-card" href="#app" data-view-link="app"><span data-i18n="navApp">اپلیکیشن</span></a>
         </div>
@@ -6399,6 +6407,92 @@
           </article>
         </div>
         <p class="heritage-note" data-i18n="scCredits">نگاره‌های این بخش، نقاشی‌های مینیاتوری به سبک نگارگری ایرانی‌اند که برای همین سایت ساخته شده‌اند؛ عکس مسجد شیخ لطف‌الله، بنای واقعی روزگار صفوی در اصفهان است.</p>
+      </section>
+
+      <section class="heritage" id="theatre" data-view="theatre" aria-label="Theatre of Iran">
+        <div class="heritage-head">
+          <span class="kicker" data-i18n="thKicker">از ایران باستان تا امروز</span>
+          <h2 data-i18n="thTitle">تئاتر ایران — <em>از گوسان و نقالی تا صحنه‌ی نوین</em></h2>
+          <p class="dedication" data-i18n="thDedication">این بخش تقدیم می‌شود به روح استاد بهرام بیضایی</p>
+          <p data-i18n="thIntro">ایران از کهن‌ترین سرزمین‌های نمایش است؛ اما نمایش در این خاک همیشه بر صحنه‌های چوبی نبوده است: گاه در دربار شاهان، گوسانی داستان پهلوانان را با ساز و آواز می‌گفت، گاه در قهوه‌خانه نقالی شاهنامه می‌خواند و گاه در حیاط خانه‌ها سیاهی با جامه‌ی سرخ مردم را می‌خنداند. در این بخش، نخست با شش شکل نمایش سنتی ایران آشنا می‌شوی و سپس با چهار تن از سازندگان تئاتر نوین؛ آنان که این میراث کهن را به صحنه‌ی امروز رساندند. همه‌ی این بازگوها بر پایه‌ی منابع تاریخی است و با زبان ساده نوشته شده‌اند.</p>
+        </div>
+        <h3 class="dynasty-cat" data-i18n="thDyn1">نمایش‌های سنتی ایران</h3>
+        <div class="story-grid">
+          <article class="story-card gold">
+            <figure class="card-fig"><img draggable="false" src="assets/theatre-gosan.webp" data-i18n-alt="th1Alt" alt="نگاره‌ی مینیاتوری گوسانی خنیاگر در دربار ایران باستان، در حال نواختن بربط و خواندن داستان پهلوانان" loading="lazy" /></figure>
+            <span class="tag" data-i18n="th1Tag">نخستین داستان‌گویان و خنیاگران ایران؛ نگهبانان حماسه‌ها</span>
+            <h3 data-i18n="th1Name">گوسان‌ها</h3>
+            <p class="person-dates" data-i18n="th1Dates">روزگار: دوره‌ی اشکانی و ساسانی</p>
+            <p data-i18n="th1Text">گوسان‌ها خنیاگر ـ داستان‌گویانی بودند که در ایران باستان، به‌ویژه در روزگار اشکانیان و ساسانیان، از شهری به شهر می‌رفتند و داستان پهلوانان و شاهان را با آواز و ساز برای مردم بازمی‌گفتند. آنان حافظه‌ی زنده‌ی حماسه‌های ایران بودند و سینه‌به‌سینه داستان‌هایی را نگه داشتند که سده‌ها بعد در «خدای‌نامه» و سپس در شاهنامه‌ی فردوسی جای گرفت. نامدارترینشان باربد بود؛ خنیاگر دربار خسرو پرویز که برای هر روز و هر جشن، نوایی ویژه ساخته بود.</p>
+          </article>
+          <article class="story-card gold">
+            <figure class="card-fig"><img draggable="false" src="assets/theatre-naqqali.webp" data-i18n-alt="th2Alt" alt="نگاره‌ی مینیاتوری نقالی با عصا در قهوه‌خانه‌ای کهن، در حال بازگو کردن داستان‌های شاهنامه" loading="lazy" /></figure>
+            <span class="tag" data-i18n="th2Tag">داستان‌گویی شاهنامه؛ میراث جهانی یونسکو</span>
+            <h3 data-i18n="th2Name">نقالی</h3>
+            <p class="person-dates" data-i18n="th2Dates">روزگار: از روزگار صفوی تا امروز؛ ثبت یونسکو: ۲۰۱۱ میلادی</p>
+            <p data-i18n="th2Text">نقالی کهن‌ترین شکل نمایش تک‌نفره‌ی ایران است: نقال — که او را «مرشد» نیز می‌خوانند — در قهوه‌خانه یا میدان، با عصایی در دست و شور و حرکات پرحرارت، داستان‌های شاهنامه و حماسه‌های ایرانی را چنان زنده بازمی‌گوید که شنونده خود را در میان میدان نبرد می‌بیند. نقال گاه آواز می‌خواند، گاه صدای پهلوانان را درمی‌آورد و گاه با سکوت و نگاه، دل‌ها را می‌لرزاند. یونسکو در سال ۲۰۱۱ میلادی نقالی را در فهرست میراث فرهنگی ناملموس جهان ثبت کرد.</p>
+          </article>
+          <article class="story-card gold">
+            <figure class="card-fig"><img draggable="false" src="assets/theatre-parde.webp" data-i18n-alt="th3Alt" alt="نگاره‌ی مینیاتوری پرده‌خوانی در برابر پرده‌ی بزرگ نقاشی‌شده، در حال نشان دادن صحنه‌های داستان با چوب" loading="lazy" /></figure>
+            <span class="tag" data-i18n="th3Tag">روایت داستان بر پرده‌های نقاشی‌شده</span>
+            <h3 data-i18n="th3Name">پرده‌خوانی</h3>
+            <p class="person-dates" data-i18n="th3Dates">روزگار: از روزگار صفوی تا امروز</p>
+            <p data-i18n="th3Text">در پرده‌خوانی، راوی پرده‌ای بزرگ و نقاشی‌شده را می‌آویزد که صحنه‌های داستان بر آن نقش بسته است؛ سپس با چوبی در دست، از نگاره‌ای به نگاره‌ی دیگر می‌رود و داستان حماسه‌ها و افسانه‌ها را برای تماشاگران بازمی‌گوید. هر نگاره دری است به بخشی از داستان و پرده‌خوان با آواز و گفتار، آن جهان رنگین را جان می‌بخشد. پرده‌خوانی خواهر نزدیک نقالی است و هر دو از ریشه‌های نمایش ایرانی‌اند.</p>
+          </article>
+          <article class="story-card gold">
+            <figure class="card-fig"><img draggable="false" src="assets/theatre-kheyme.webp" data-i18n-alt="th4Alt" alt="نگاره‌ی مینیاتوری خیمه‌شب‌بازی در شب، با عروسک‌های مبارک با جامه‌ی سرخ و پهلوان کچل" loading="lazy" /></figure>
+            <span class="tag" data-i18n="th4Tag">تئاتر عروسکی سنتی ایران؛ خانه‌ی پهلوان کچل و مبارک</span>
+            <h3 data-i18n="th4Name">خیمه‌شب‌بازی</h3>
+            <p class="person-dates" data-i18n="th4Dates">روزگار: از سده‌های میانه تا امروز</p>
+            <p data-i18n="th4Text">خیمه‌شب‌بازی نمایش عروسکی سنتی ایران است که شب‌ها در خیمه‌ای کوچک برپا می‌شد. «مرشد» پشت پرده می‌نشست، با صفیر — سوتکی ویژه — به جای عروسک‌ها سخن می‌گفت و دف می‌زد. نامدارترین عروسک‌ها «مبارک» شوخ و حاضرجواب، با جامه‌ی سرخ، و «پهلوان کچل» بودند که با شیرین‌کاری و کنایه، مردم را می‌خنداندند و گاه حرف‌هایی می‌زدند که گفتنشان به زبان آدمی آسان نبود.</p>
+          </article>
+          <article class="story-card gold">
+            <figure class="card-fig"><img draggable="false" src="assets/theatre-siyah.webp" data-i18n-alt="th5Alt" alt="نگاره‌ی مینیاتوری سیاه با جامه‌ی سرخ بر تخت روی حوض حیاط، در میان جشن و خنده‌ی مردم" loading="lazy" /></figure>
+            <span class="tag" data-i18n="th5Tag">کمدی بداهه‌ی ایران؛ سیاه، راست‌گوی خندان مردم</span>
+            <h3 data-i18n="th5Name">سیاه‌بازی و تخت‌حوضی</h3>
+            <p class="person-dates" data-i18n="th5Dates">روزگار: از روزگار قاجار تا امروز</p>
+            <p data-i18n="th5Text">تخت‌حوضی یا روحوزی نمایشی بود که در حیاط خانه‌ها، بر تخته‌هایی روی حوض، در جشن‌ها و عروسی‌ها اجرا می‌شد و بازیگرانش بداهه‌پردازی می‌کردند. دل آن نمایش «سیاه» بود: خدمتکاری با چهره‌ی سیاه‌شده و جامه‌ی سرخ که با شوخی و رقص و حاضرجوابی، ارباب و بزرگ‌ترها را دست می‌انداخت و حرف دل مردم کوچه و بازار را به خنده می‌گفت. سیاه‌بازی از دوست‌داشتنی‌ترین و مردمی‌ترین نمایش‌های سنتی ایران است.</p>
+          </article>
+          <article class="story-card gold">
+            <figure class="card-fig"><img draggable="false" src="assets/theatre-mareke.webp" data-i18n-alt="th6Alt" alt="نگاره‌ی مینیاتوری معرکه‌گیری در میدان شهر، در حال پاره کردن زنجیر در حلقه‌ی تماشاگران" loading="lazy" /></figure>
+            <span class="tag" data-i18n="th6Tag">نمایش خیابانی پهلوانان؛ از زنجیرپاره‌کردن تا داستان‌گویی</span>
+            <h3 data-i18n="th6Name">معرکه‌گیری</h3>
+            <p class="person-dates" data-i18n="th6Dates">روزگار: از روزگار کهن تا امروز</p>
+            <p data-i18n="th6Text">معرکه‌گیر در میدان و گذر شهر بساط می‌گسترد، مردم را گرد خود حلقه می‌کرد و نمایش آغاز می‌شد: زنجیر پاره می‌کرد، سنگ گران برمی‌داشت، با مار بازی می‌کرد و در میان کار، داستان و پند و شوخی می‌گفت. معرکه‌گیری نمایش خیابانی ایران است؛ هنری که پهلوانی و سخنوری و سرگرمی را در هم می‌آمیخت و تماشاگرش همه‌ی مردم شهر بودند.</p>
+          </article>
+        </div>
+        <h3 class="dynasty-cat" data-i18n="thDyn2">تئاتر نوین ایران</h3>
+        <div class="story-grid">
+          <article class="story-card gold">
+            <figure class="card-fig face"><img draggable="false" src="assets/theatre-noushin.webp" data-i18n-alt="th7Alt" alt="نگاره‌ی عبدالحسین نوشین، بنیان‌گذار تئاتر نوین ایران" loading="lazy" /></figure>
+            <span class="tag" data-i18n="th7Tag">بنیان‌گذار تئاتر نوین ایران؛ سازنده‌ی تئاتر فردوسی و سعدی</span>
+            <h3 data-i18n="th7Name">عبدالحسین نوشین</h3>
+            <p class="person-dates" data-i18n="th7Dates">زندگی: ۱۹۰۶ تا ۱۹۷۱ میلادی</p>
+            <p data-i18n="th7Text">عبدالحسین نوشین در مشهد زاده شد و در فرانسه تئاتر آموخت. او کارگردانی و بازیگری را به دانشی سامان‌مند بدل کرد: در سال ۱۹۴۷ میلادی «تئاتر فردوسی» را در لاله‌زار تهران بنیان گذاشت و گروهش سپس «تئاتر سعدی» را برپا کرد. نوشین نمایش‌نامه‌های بزرگ جهان را با دقت و انضباطی تازه به صحنه برد و نسل نخست بازیگران حرفه‌ای ایران را پرورش داد. او شاهنامه‌پژوه هم بود و «فرهنگ شاهنامه» از کارهای پژوهشی اوست.</p>
+          </article>
+          <article class="story-card gold">
+            <figure class="card-fig face"><img draggable="false" src="assets/theatre-beyzai.webp" data-i18n-alt="th8Alt" alt="عکس بهرام بیضایی، استاد بزرگ تئاتر و سینمای ایران" loading="lazy" /></figure>
+            <span class="tag" data-i18n="th8Tag">استاد بزرگ تئاتر و سینمای ایران؛ نویسنده‌ی «نمایش در ایران» و «مرگ یزدگرد»</span>
+            <h3 data-i18n="th8Name">بهرام بیضایی</h3>
+            <p class="person-dates" data-i18n="th8Dates">زندگی: ۱۹۳۸ تا ۲۰۲۵ میلادی</p>
+            <p data-i18n="th8Text">بهرام بیضایی در تهران زاده شد و از ژرف‌ترین اندیشمندان هنر نمایش ایران شد. کتاب «نمایش در ایران» او هنوز مهم‌ترین پژوهش درباره‌ی ریشه‌های نمایش ایرانی است و نمایش‌نامه‌هایی چون «اژدهاک»، «پهلوان اکبر می‌میرد»، «هشتمین سفر سندباد» و «مرگ یزدگرد» از شاهکارهای تئاتر فارسی‌اند. بیضایی اسطوره‌ها و حماسه‌های ایران را به زبان امروز بازآفرید و در سینما نیز آثاری ماندگار ساخت. او در روز زادروزش، ۲۶ دسامبر ۲۰۲۵، در آمریکا درگذشت و این بخش به روح او تقدیم شده است.</p>
+          </article>
+          <article class="story-card gold">
+            <figure class="card-fig face"><img draggable="false" src="assets/theatre-radi.webp" data-i18n-alt="th9Alt" alt="نگاره‌ی اکبر رادی، نمایش‌نامه‌نویس نامدار ایران" loading="lazy" /></figure>
+            <span class="tag" data-i18n="th9Tag">نمایش‌نامه‌نویس مردم گیلان؛ چخوف ایران</span>
+            <h3 data-i18n="th9Name">اکبر رادی</h3>
+            <p class="person-dates" data-i18n="th9Dates">زندگی: ۱۹۳۹ تا ۲۰۰۷ میلادی</p>
+            <p data-i18n="th9Text">اکبر رادی در رشت زاده شد و نمایش‌نامه‌نویسی را به زندگی روزمره‌ی مردم ایران پیوند زد. در آثاری چون «روزنه‌ی آبی»، «افول»، «صیادان»، «مرگ در پاییز»، «لبخند باشکوه آقای گیل» و «هملت با سالاد فصل»، فروپاشی خانواده‌های کهن و دگرگونی جامعه را با زبانی شاعرانه و واقعی نگاشت. او را از بزرگ‌ترین نمایش‌نامه‌نویسان معاصر ایران و همتای چخوف در ادبیات نمایشی فارسی دانسته‌اند.</p>
+          </article>
+          <article class="story-card gold">
+            <figure class="card-fig face"><img draggable="false" src="assets/theatre-nassirian.webp" data-i18n-alt="th11Alt" alt="عکس علی نصیریان، استاد بازیگری ایران" loading="lazy" /></figure>
+            <span class="tag" data-i18n="th11Tag">استاد بازیگری؛ پیونددهنده‌ی نمایش سنتی و تئاتر نوین</span>
+            <h3 data-i18n="th11Name">علی نصیریان</h3>
+            <p class="person-dates" data-i18n="th11Dates">زندگی: زاده‌ی ۱۹۳۵ میلادی</p>
+            <p data-i18n="th11Text">علی نصیریان در تهران زاده شد و از جوانی بر صحنه ایستاد. او از بنیان‌گذاران «گروه هنر ملی» بود؛ از نخستین گروه‌های حرفه‌ای تئاتر ایران. نمایش‌نامه‌اش «بلبل سرگشته» در سال ۱۹۵۶ میلادی جایزه‌ی نخست نمایش‌نامه‌نویسی کشور را برد و در آثاری چون «بنگاه تئاترال» از نمایش‌های سنتی ایران، چون سیاه‌بازی، الهام گرفت. نصیریان بیش از هفتاد سال است که از ستون‌های تئاتر و سینمای ایران به شمار می‌رود.</p>
+          </article>
+        </div>
+        <p class="heritage-note" data-i18n="thCredits">نگاره‌های نمایش‌های سنتی و نگاره‌های عبدالحسین نوشین و اکبر رادی، نقاشی‌هایی به سبک نگارگری ایرانی‌اند که برای همین سایت ساخته شده‌اند. عکس بهرام بیضایی از خبرگزاری فارس (عکاس: شایگان) و عکس علی نصیریان (عکاس: سهیل صحرانورد) عکس‌های واقعی‌اند که از ویکی‌انبار (Wikimedia Commons) گرفته شده‌اند.</p>
       </section>
 
       <section class="heritage" id="films" data-view="films" data-i18n-aria="filmsAria" aria-label="فیلم‌ها">
@@ -12258,6 +12352,7 @@
           navKings: "Great Kings of Iran",
           navQueens: "Notable Women of Pre-Islamic Iran",
           navScientists: "Scientists of Iran",
+          navTheatre: "Theatre of Iran",
           kgKicker: "From the Achaemenids to the Zand era",
           kgTitle: "Great Kings of Iran — <em>Those Who Left a Lasting Mark</em>",
           kgIntro: "Meet kings from Iran's history who each did something singular and lasting: they founded firsts, conquered lands, or left behind a custom or institution by which their names still live. From each dynasty comes not one king, but every king who did such a thing — each with his regnal years and one gold line that tells his special deed. All of these accounts are based on the historical narratives of Iran, told simply and in our own words.",
@@ -12440,6 +12535,63 @@
           scDyn2: "The Golden Age of Learning — 10th to 12th Centuries CE",
           scDyn3: "From the Maragheh Observatory to the School of Isfahan — 13th to 17th Centuries CE",
           scCredits: "The illustrations in this section are miniature paintings in the Iranian negargari style, made for this site; the photograph of the Sheikh Lotfollah Mosque is a real building of the Safavid age in Isfahan.",
+          thKicker: "From ancient Iran to today",
+          thTitle: "Theatre of Iran — <em>From Gosans and Naqqali to the Modern Stage</em>",
+          thDedication: "This section is dedicated to the memory of Master Bahram Beyzai",
+          thIntro: "Iran is one of the oldest lands of theatre — yet performance here was not always on wooden stages: at royal courts a gosan sang the tales of heroes to music, in coffeehouses a naqqal recited the Shahnameh, and in courtyards a Siyah in a red costume made people laugh. In this section you first meet six forms of traditional Iranian theatre, then four builders of its modern stage — those who carried this ancient heritage into today's theatre. All accounts are based on historical sources and written in plain language.",
+          thDyn1: "Traditional Iranian Theatre",
+          thDyn2: "Modern Iranian Theatre",
+          thCredits: "The illustrations of the traditional forms and the portraits of Abdolhossein Noushin and Akbar Radi are paintings in the Iranian negargari style, made for this site. The photograph of Bahram Beyzai is from Fars News Agency (photo: Shaigan), and the photograph of Ali Nassirian (photo: Soheil Sahranavard) is a real photograph taken from Wikimedia Commons.",
+          th1Tag: "Iran's first storytellers and minstrels; keepers of the epics",
+          th1Name: "The Gosans",
+          th1Dates: "Era: the Parthian and Sasanian periods",
+          th1Alt: "Miniature painting of a gosan minstrel at the court of ancient Iran, playing the barbat and singing the tales of heroes",
+          th1Text: "The gosans were minstrel-storytellers who, in ancient Iran — above all in Parthian and Sasanian times — travelled from city to city, retelling the tales of heroes and kings in song and music. They were the living memory of Iran's epics, preserving breast-to-breast the stories that centuries later entered the Khwaday-namag and then Ferdowsi's Shahnameh. The most famous of them was Barbad, minstrel of Khosrow Parviz's court, who had composed a melody for every day and every feast.",
+          th2Tag: "Shahnameh storytelling; a UNESCO world heritage",
+          th2Name: "Naqqali",
+          th2Dates: "Era: from Safavid times to today; UNESCO-listed in 2011",
+          th2Alt: "Miniature painting of a naqqal with his staff in an old coffeehouse, retelling the stories of the Shahnameh",
+          th2Text: "Naqqali is Iran's oldest form of one-person theatre: the naqqal — also called the morshed, the master — stands in a coffeehouse or a square, staff in hand, and retells the stories of the Shahnameh and the Iranian epics with such fire and gesture that listeners see themselves in the middle of the battlefield. He may sing, take on the heroes' voices, or shake hearts with a silence and a look. In 2011 UNESCO inscribed Naqqali on its list of the intangible cultural heritage of humanity.",
+          th3Tag: "Stories told upon painted curtains",
+          th3Name: "Parde-khwani",
+          th3Dates: "Era: from Safavid times to today",
+          th3Alt: "Miniature painting of parde-khwani before a large painted curtain, pointing at the scenes of the story with a stick",
+          th3Text: "In parde-khwani, the storyteller hangs a large painted curtain on which the scenes of the tale are depicted; then, stick in hand, he moves from image to image and retells the story of epics and legends for his audience. Each painting is a door into a part of the tale, and with song and speech the parde-khwan brings that colourful world to life. Parde-khwani is the close sister of naqqali, and both are roots of Iranian theatre.",
+          th4Tag: "Iran's traditional puppet theatre; home of Pahlavan Kachal and Mobarak",
+          th4Name: "Kheymeh-shab-bazi",
+          th4Dates: "Era: from the medieval centuries to today",
+          th4Alt: "Miniature painting of kheymeh-shab-bazi at night, with the puppets Mobarak in his red costume and Pahlavan Kachal",
+          th4Text: "Kheymeh-shab-bazi is Iran's traditional puppet theatre, performed at night in a small tent. The morshed sat behind the curtain, spoke for the puppets through a special whistle — the safir — and played the daf. The most famous puppets were Mobarak, witty and quick-tongued in his red costume, and Pahlavan Kachal, who with their mischief and satire made people laugh — and sometimes said things that were not easy to say in a human voice.",
+          th5Tag: "Iran's improvised comedy; the Siyah, the people's laughing truth-teller",
+          th5Name: "Siyah-bazi and Takht-howzi",
+          th5Dates: "Era: from Qajar times to today",
+          th5Alt: "Miniature painting of the Siyah in a red costume on boards over a courtyard pool, amid the feast and laughter of the people",
+          th5Text: "Takht-howzi, or ru-howzi, was performed in house courtyards, on boards laid over the pool, at feasts and weddings, and its actors improvised. The heart of the show was the Siyah: a servant with a blackened face and a red costume who, with jokes, dance and quick wit, mocked the master and the mighty, and said laughingly what the people of the alley and the bazaar felt in their hearts. Siyah-bazi is among the most beloved and popular of Iran's traditional theatres.",
+          th6Tag: "The strongmen's street theatre; from chain-breaking to storytelling",
+          th6Name: "Ma'reke-giri",
+          th6Dates: "Era: from olden times to today",
+          th6Alt: "Miniature painting of ma'reke-giri in a town square, breaking a chain within a ring of onlookers",
+          th6Text: "The ma'reke-gir spread his mat in the town square or thoroughfare, gathered the people in a ring around him, and the show began: he broke chains, lifted heavy stones, handled snakes — and between the feats told stories, gave counsel and cracked jokes. Ma'reke-giri is Iran's street theatre: an art that blended athletic prowess, eloquence and entertainment, and whose audience was the whole town.",
+          th7Tag: "Founder of modern Iranian theatre; creator of the Ferdowsi and Saadi theatres",
+          th7Name: "Abdolhossein Noushin",
+          th7Dates: "Life: 1906–1971",
+          th7Alt: "Miniature-style portrait of Abdolhossein Noushin, founder of modern Iranian theatre",
+          th7Text: "Abdolhossein Noushin was born in Mashhad and studied theatre in France. He turned directing and acting into a systematic craft: in 1947 he founded the Ferdowsi Theatre in Tehran's Lalehzar district, and his troupe then established the Saadi Theatre. Noushin staged the world's great plays with new rigour and discipline, and trained Iran's first generation of professional actors. He was also a Shahnameh scholar, and his Glossary of the Shahnameh is among his research works.",
+          th8Tag: "The great master of Iranian theatre and cinema; author of 'Theatre in Iran' and 'Death of Yazdgerd'",
+          th8Name: "Bahram Beyzai",
+          th8Dates: "Life: 1938–2025",
+          th8Alt: "Photograph of Bahram Beyzai, the great master of Iranian theatre and cinema",
+          th8Text: "Bahram Beyzai was born in Tehran and became one of the deepest thinkers of Iran's performing arts. His book Theatre in Iran remains the most important study of the roots of Iranian performance, and plays such as Azhdahak, Pahlavan Akbar Dies, The Eighth Voyage of Sindbad and Death of Yazdgerd are masterpieces of Persian theatre. Beyzai recreated Iran's myths and epics in the language of today and made lasting works in cinema as well. He died in the United States on his birthday, 26 December 2025, and this section is dedicated to his memory.",
+          th9Tag: "Playwright of the people of Gilan; the Chekhov of Iran",
+          th9Name: "Akbar Radi",
+          th9Dates: "Life: 1939–2007",
+          th9Alt: "Miniature-style portrait of Akbar Radi, the renowned Iranian playwright",
+          th9Text: "Akbar Radi was born in Rasht and bound playwriting to the everyday life of Iran's people. In works such as The Blue Opening, The Descent, The Fishermen, Death in Autumn, The Glorious Smile of Mr. Gil and Hamlet with Season Salad, he portrayed the collapse of old families and the transformation of society in a language both poetic and true. He is counted among the greatest contemporary playwrights of Iran, and the Chekhov of Persian drama.",
+          th11Tag: "Master actor; the bridge between traditional performance and modern theatre",
+          th11Name: "Ali Nassirian",
+          th11Dates: "Life: born 1935",
+          th11Alt: "Photograph of Ali Nassirian, master actor of Iran",
+          th11Text: "Ali Nassirian was born in Tehran and stood on the stage from his youth. He was a founding member of the National Art Group, among Iran's first professional theatre companies. His play The Wandering Nightingale won first prize in the national playwriting competition in 1956, and in works such as The Theatre Agency he drew inspiration from Iran's traditional forms, such as siyah-bazi. For more than seventy years, Nassirian has been one of the pillars of Iranian theatre and cinema.",
           sc1Tag: "Father of chemistry; the ancient world's first great experimenter",
           sc1Name: "Jabir ibn Hayyan",
           sc1Dates: "Life: about 721–815 CE",
@@ -15759,6 +15911,7 @@
           navKings: "Grands rois d'Iran",
           navQueens: "Femmes illustres de l'Iran préislamique",
           navScientists: "Savants de l'Iran",
+          navTheatre: "Théâtre de l'Iran",
           kgKicker: "Des Achéménides aux Zand",
           kgTitle: "Grands rois d'Iran — <em>Ceux qui ont laissé une œuvre durable</em>",
           kgIntro: "Découvrez des rois de l'histoire d'Iran qui ont chacun accompli quelque chose de singulier et de durable : ils ont fondé des premières, conquis des terres, ou laissé un usage et une institution auxquels leur nom reste lié. De chaque dynastie vient non pas un seul roi, mais tous ceux qui ont fait une telle œuvre — chacun avec ses années de règne et une ligne dorée qui dit son exploit. Tous ces récits reposent sur les récits historiques de l'Iran, racontés simplement et dans nos propres mots.",
@@ -15941,6 +16094,63 @@
           scDyn2: "L'âge d'or du savoir — Xe au XIIe siècle",
           scDyn3: "De l'observatoire de Maragheh à l'école d'Ispahan — XIIIe au XVIIe siècle",
           scCredits: "Les illustrations de cette section sont des peintures miniatures dans le style de la negargari iranienne, réalisées pour ce site ; la photographie de la mosquée Cheikh Lotfollah est un bâtiment réel de l'époque safavide à Ispahan.",
+          thKicker: "De l'Iran antique à nos jours",
+          thTitle: "Théâtre de l'Iran — <em>Des gosans et du naqqali à la scène moderne</em>",
+          thDedication: "Cette section est dédiée à la mémoire du maître Bahram Beyzai",
+          thIntro: "L'Iran est l'une des plus anciennes terres de théâtre — mais ici, le spectacle n'a pas toujours eu lieu sur des scènes en bois : à la cour des rois, un gosan chantait les récits des héros en musique ; dans les cafés, un naqqal récitait le Shahnameh ; et dans les cours des maisons, un Siyah en costume rouge faisait rire les gens. Dans cette section, vous découvrirez d'abord six formes du théâtre traditionnel iranien, puis quatre artisans de sa scène moderne — ceux qui ont porté cet héritage ancien jusqu'au théâtre d'aujourd'hui. Tous ces récits reposent sur des sources historiques et sont écrits dans une langue simple.",
+          thDyn1: "Le théâtre traditionnel iranien",
+          thDyn2: "Le théâtre iranien moderne",
+          thCredits: "Les illustrations des formes traditionnelles et les portraits d'Abdolhossein Noushin et d'Akbar Radi sont des peintures dans le style de la negargari iranienne, réalisées pour ce site. La photographie de Bahram Beyzai vient de l'agence Fars (photo : Shaigan), et la photographie d'Ali Nassirian (photo : Soheil Sahranavard) est une vraie photographie tirée de Wikimedia Commons.",
+          th1Tag: "Les premiers conteurs et ménestrels de l'Iran ; gardiens des épopées",
+          th1Name: "Les gosans",
+          th1Dates: "Époque : les périodes parthe et sassanide",
+          th1Alt: "Peinture miniature d'un gosan ménestrel à la cour de l'Iran antique, jouant du barbat et chantant les récits des héros",
+          th1Text: "Les gosans étaient des ménestrels-conteurs qui, dans l'Iran antique — surtout aux époques parthe et sassanide — allaient de ville en ville en racontant en chant et en musique les récits des héros et des rois. Ils étaient la mémoire vivante des épopées iraniennes et ont transmis de bouche à oreille les histoires qui, des siècles plus tard, entrèrent dans le Khwaday-namag puis dans le Shahnameh de Ferdowsi. Le plus célèbre d'entre eux fut Barbad, ménestrel de la cour de Khosrow Parviz, qui avait composé une mélodie pour chaque jour et chaque fête.",
+          th2Tag: "L'art de conter le Shahnameh ; patrimoine mondial de l'UNESCO",
+          th2Name: "Le naqqali",
+          th2Dates: "Époque : de l'époque safavide à nos jours ; inscrit à l'UNESCO en 2011",
+          th2Alt: "Peinture miniature d'un naqqal avec son bâton dans un café ancien, racontant les récits du Shahnameh",
+          th2Text: "Le naqqali est la plus ancienne forme de théâtre solo de l'Iran : le naqqal — appelé aussi morshed, le maître — se tient dans un café ou sur une place, bâton en main, et raconte les récits du Shahnameh et des épopées iraniennes avec tant de feu et de gestes que les auditeurs se croient au milieu du champ de bataille. Il chante parfois, prend la voix des héros, ou fait trembler les cœurs par un silence et un regard. En 2011, l'UNESCO a inscrit le naqqali au patrimoine culturel immatériel de l'humanité.",
+          th3Tag: "Des récits racontés sur des toiles peintes",
+          th3Name: "Le parde-khwani",
+          th3Dates: "Époque : de l'époque safavide à nos jours",
+          th3Alt: "Peinture miniature du parde-khwani devant une grande toile peinte, montrant les scènes du récit avec un bâton",
+          th3Text: "Dans le parde-khwani, le conteur accroche une grande toile peinte où sont représentées les scènes du récit ; puis, bâton en main, il passe d'une image à l'autre et raconte aux spectateurs les épopées et les légendes. Chaque peinture est une porte vers une partie du récit, et par le chant et la parole, le parde-khwan donne vie à ce monde coloré. Le parde-khwani est le proche frère du naqqali, et tous deux sont des racines du théâtre iranien.",
+          th4Tag: "Le théâtre de marionnettes traditionnel de l'Iran ; la maison de Pahlavan Kachal et de Mobarak",
+          th4Name: "Le kheymeh-shab-bazi",
+          th4Dates: "Époque : des siècles médiévaux à nos jours",
+          th4Alt: "Peinture miniature du kheymeh-shab-bazi la nuit, avec les marionnettes Mobarak en costume rouge et Pahlavan Kachal",
+          th4Text: "Le kheymeh-shab-bazi est le théâtre de marionnettes traditionnel de l'Iran, joué la nuit dans une petite tente. Le morshed, assis derrière le rideau, parlait pour les marionnettes à travers un sifflet spécial — le safir — et jouait du daf. Les marionnettes les plus célèbres étaient Mobarak, vif et plein d'esprit dans son costume rouge, et Pahlavan Kachal, qui par leurs espiègleries et leur satire faisaient rire les gens — et disaient parfois des choses difficiles à dire d'une voix humaine.",
+          th5Tag: "La comédie improvisée de l'Iran ; le Siyah, diseur de vérités rieur du peuple",
+          th5Name: "Le siyah-bazi et le takht-howzi",
+          th5Dates: "Époque : de l'époque qajare à nos jours",
+          th5Alt: "Peinture miniature du Siyah en costume rouge sur des planches au-dessus du bassin d'une cour, au milieu de la fête et des rires des gens",
+          th5Text: "Le takht-howzi, ou ru-howzi, se jouait dans les cours des maisons, sur des planches posées au-dessus du bassin, lors des fêtes et des mariages, et ses acteurs improvisaient. Le cœur du spectacle était le Siyah : un serviteur au visage noirci et au costume rouge qui, par ses plaisanteries, sa danse et sa vivacité d'esprit, se moquait du maître et des puissants, et disait en riant ce que le peuple de la ruelle et du bazar avait sur le cœur. Le siyah-bazi compte parmi les théâtres traditionnels les plus aimés et les plus populaires de l'Iran.",
+          th6Tag: "Le théâtre de rue des athlètes ; du bris de chaînes aux récits",
+          th6Name: "Le ma'reke-giri",
+          th6Dates: "Époque : des temps anciens à nos jours",
+          th6Alt: "Peinture miniature du ma'reke-giri sur la place d'une ville, brisant une chaîne au milieu d'un cercle de spectateurs",
+          th6Text: "Le ma'reke-gir étendait son tapis sur la place ou le passage de la ville, rassemblait les gens en cercle autour de lui, et le spectacle commençait : il brisait des chaînes, soulevait de lourdes pierres, manipulait des serpents — et entre les exploits, racontait des histoires, donnait des conseils et plaisantait. Le ma'reke-giri est le théâtre de rue de l'Iran : un art qui mêlait prouesse athlétique, éloquence et divertissement, et dont le public était la ville entière.",
+          th7Tag: "Fondateur du théâtre iranien moderne ; créateur des théâtres Ferdowsi et Saadi",
+          th7Name: "Abdolhossein Noushin",
+          th7Dates: "Vie : 1906–1971",
+          th7Alt: "Portrait de style miniature d'Abdolhossein Noushin, fondateur du théâtre iranien moderne",
+          th7Text: "Abdolhossein Noushin naquit à Mashhad et étudia le théâtre en France. Il fit de la mise en scène et du jeu d'acteur un art méthodique : en 1947, il fonda le théâtre Ferdowsi dans le quartier de Lalehzar à Téhéran, et sa troupe créa ensuite le théâtre Saadi. Noushin monta les grandes pièces du monde avec une rigueur et une discipline nouvelles, et forma la première génération d'acteurs professionnels de l'Iran. Il était aussi un spécialiste du Shahnameh, et son Glossaire du Shahnameh compte parmi ses travaux de recherche.",
+          th8Tag: "Le grand maître du théâtre et du cinéma iraniens ; auteur de « Théâtre en Iran » et de « La Mort de Yazdgard »",
+          th8Name: "Bahram Beyzai",
+          th8Dates: "Vie : 1938–2025",
+          th8Alt: "Photographie de Bahram Beyzai, le grand maître du théâtre et du cinéma iraniens",
+          th8Text: "Bahram Beyzai naquit à Téhéran et devint l'un des penseurs les plus profonds des arts du spectacle iraniens. Son livre Théâtre en Iran reste l'étude la plus importante sur les racines du spectacle iranien, et des pièces comme Azhdahak, Pahlavan Akbar meurt, Le Huitième Voyage de Sindbad et La Mort de Yazdgard sont des chefs-d'œuvre du théâtre persan. Beyzai a recréé les mythes et les épopées de l'Iran dans la langue d'aujourd'hui et a aussi laissé des œuvres durables au cinéma. Il s'est éteint aux États-Unis le jour de son anniversaire, le 26 décembre 2025, et cette section est dédiée à sa mémoire.",
+          th9Tag: "Dramaturge du peuple du Gilan ; le Tchekhov de l'Iran",
+          th9Name: "Akbar Radi",
+          th9Dates: "Vie : 1939–2007",
+          th9Alt: "Portrait de style miniature d'Akbar Radi, dramaturge iranien renommé",
+          th9Text: "Akbar Radi naquit à Rasht et lia l'écriture dramatique à la vie quotidienne du peuple iranien. Dans des œuvres comme L'Ouverture bleue, La Chute, Les Pêcheurs, Mort en automne, Le Sourire glorieux de M. Gil et Hamlet avec salade de saison, il dépeignit l'effondrement des vieilles familles et la transformation de la société dans une langue à la fois poétique et vraie. Il compte parmi les plus grands dramaturges contemporains de l'Iran, et il est le Tchekhov du théâtre persan.",
+          th11Tag: "Maître acteur ; le pont entre le spectacle traditionnel et le théâtre moderne",
+          th11Name: "Ali Nassirian",
+          th11Dates: "Vie : né en 1935",
+          th11Alt: "Photographie d'Ali Nassirian, maître acteur de l'Iran",
+          th11Text: "Ali Nassirian naquit à Téhéran et monta sur scène dès sa jeunesse. Il fut l'un des membres fondateurs du Groupe d'art national, parmi les premières compagnies théâtrales professionnelles de l'Iran. Sa pièce Le Rossignol errant remporta le premier prix du concours national d'écriture dramatique en 1956, et dans des œuvres comme L'Agence théâtrale, il s'inspira des formes traditionnelles iraniennes, comme le siyah-bazi. Depuis plus de soixante-dix ans, Nassirian est l'un des piliers du théâtre et du cinéma iraniens.",
           sc1Tag: "Père de la chimie ; le premier grand expérimentateur du monde ancien",
           sc1Name: "Jabir ibn Hayyan",
           sc1Dates: "Vie : vers 721–815",
