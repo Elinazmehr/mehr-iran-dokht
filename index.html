@@ -2899,17 +2899,23 @@
         <article class="full-story">
           <span class="tag" data-i18n="n4Tag">قصه‌ی ششم · به‌ترتیب هزار و یک شب</span>
           <h3 data-i18n="n4Title">حمال و سه بانو</h3>
-          <!-- Voice narration: Elnaz's own recording of this tale (The Porter and the Three Ladies) goes here (assets/voice-nights-4.*) once she sends it. -->
-          <div class="voice-box" role="group" data-i18n-aria="voiceAria" aria-label="خوانش صوتی">
-            <span class="voice-play" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
-            </span>
+          <!-- Voice narration: Elnaz's own recording of this tale (The Porter and the Three Ladies) — recorded by her, added 2026-12-07. -->
+          <div class="voice-box live" id="voicePorter" role="group" data-i18n-aria="voiceAria" aria-label="خوانش صوتی">
+            <button type="button" class="voice-play" id="voicePlay45" aria-label="پخش خوانش حمال و سه بانو با صدای الناز" aria-pressed="false">
+              <svg class="ic-play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+              <svg class="ic-pause" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+            </button>
+            <button type="button" class="voice-stop" id="voiceStop45" aria-label="توقف خوانش"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></button>
             <div class="voice-meta">
               <b data-i18n="voiceTitle">با صدای خودم بشنو</b>
-              <span data-i18n="voiceText">این بخش را با صدای خودم می‌خوانم و ضبطش را همین‌جا می‌گذارم تا با صدای من گوش بدهی.</span>
+              <span data-i18n="voiceTextLive">این بخش را با صدای خودم خوانده‌ام؛ دکمه‌ی پخش را بزن و با صدای من گوش بده.</span>
+              <span data-i18n="voiceNarrator">خواننده: الناز (مهرناز) مقدم</span>
               <span class="voice-wave" aria-hidden="true"><i style="height:8px"></i><i style="height:14px"></i><i style="height:20px"></i><i style="height:12px"></i><i style="height:18px"></i><i style="height:9px"></i><i style="height:16px"></i><i style="height:22px"></i><i style="height:11px"></i><i style="height:17px"></i><i style="height:7px"></i><i style="height:15px"></i><i style="height:21px"></i><i style="height:10px"></i><i style="height:19px"></i><i style="height:13px"></i><i style="height:8px"></i><i style="height:16px"></i><i style="height:20px"></i><i style="height:12px"></i><i style="height:9px"></i><i style="height:15px"></i></span>
+              <span class="voice-progress" id="voiceProg45" aria-hidden="true"><i id="voiceFill45"></i></span>
+              <span class="voice-time" id="voiceTime45" dir="ltr">0:00 / 4:14</span>
             </div>
-            <span class="voice-badge" data-i18n="voiceSoon">به‌زودی</span>
+            <span class="voice-badge voice-badge-live" data-i18n="voiceDur45">۴:۱۴</span>
+            <audio id="voiceAudio45" src="assets/voice-nights-4.m4a" preload="metadata"></audio>
           </div>
           <figure class="card-fig story-fig living-fig" data-motion="pan"><span class="living-frame"><img draggable="false" src="assets/nights-porter.webp" data-i18n-alt="n4ImgAlt" alt="نگاره‌ی مینیاتور ایرانی از حمال جوان با سبدی پر از میوه و خوراکی بر پشت، بر آستانه‌ی در چوبی خانه‌ی سه بانو که به او خوشامد می‌گویند، از قصه‌ی حمال و سه بانو" loading="lazy" /><span class="living-glow" aria-hidden="true"></span><span class="living-badge" data-i18n="livingBadge">نگاره‌ی زنده · در حرکت</span></span><figcaption data-i18n="n4ImgCap">حمال و سه بانو — حمال با سبد پر، بر آستانه‌ی خانه‌ی سه بانو.</figcaption></figure>
           <p data-i18n="n4P1">در بغداد، حمالی جوان در بازار ایستاده بود که بانویی زیبا و خوش‌پوش نزد او آمد و از او خواست سبدش را بر دوش بگیرد و همراهش بیاید. بانو از دکان‌های گوناگون خرید کرد: سیب و به و هلو و خیار و گل و عطر و شیرینی، و سبد کم‌کم سنگین شد. حمال سبد را تا خانه‌ای بزرگ و زیبا برد. در را بانوی دیگری گشود و سومی، که انباردار خانه بود، پول خریدها را داد. هر سه بانو جوان و زیبا بودند و در آن خانه تنها زندگی می‌کردند. چون حمال خواست برود، بانوان گفتند: امشب پیش ما بمان؛ دستمزدت را دو چندان می‌دهیم. حمال ماند. اما بانوان شرطی گذاشتند که بر در خانه هم نوشته شده بود: «هر که از آنچه به او ربطی ندارد سخن بگوید، چیزی خواهد شنید که خوشش نمی‌آید»؛ یعنی هیچ‌کس نباید از آنچه می‌بیند پرسشی کند.</p>
@@ -2922,17 +2928,23 @@
           <span class="new-badge" data-new-key="nights:n7Title" data-i18n="newBadge">تازه</span>
           <span class="tag" data-i18n="n7Tag">قصه‌ی هفتم · به‌ترتیب هزار و یک شب</span>
           <h3 data-i18n="n7Title">خیاط و گوژپشت</h3>
-          <!-- Voice narration: Elnaz's own recording of this tale (The Tailor and the Hunchback) goes here (assets/voice-nights-7.*) once she sends it. -->
-          <div class="voice-box" role="group" data-i18n-aria="voiceAria" aria-label="خوانش صوتی">
-            <span class="voice-play" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
-            </span>
+          <!-- Voice narration: Elnaz's own recording of this tale (The Tailor and the Hunchback) — recorded by her, added 2026-12-07. -->
+          <div class="voice-box live" id="voiceTailor" role="group" data-i18n-aria="voiceAria" aria-label="خوانش صوتی">
+            <button type="button" class="voice-play" id="voicePlay46" aria-label="پخش خوانش خیاط و گوژپشت با صدای الناز" aria-pressed="false">
+              <svg class="ic-play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+              <svg class="ic-pause" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+            </button>
+            <button type="button" class="voice-stop" id="voiceStop46" aria-label="توقف خوانش"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></button>
             <div class="voice-meta">
               <b data-i18n="voiceTitle">با صدای خودم بشنو</b>
-              <span data-i18n="voiceText">این بخش را با صدای خودم می‌خوانم و ضبطش را همین‌جا می‌گذارم تا با صدای من گوش بدهی.</span>
+              <span data-i18n="voiceTextLive">این بخش را با صدای خودم خوانده‌ام؛ دکمه‌ی پخش را بزن و با صدای من گوش بده.</span>
+              <span data-i18n="voiceNarrator">خواننده: الناز (مهرناز) مقدم</span>
               <span class="voice-wave" aria-hidden="true"><i style="height:8px"></i><i style="height:14px"></i><i style="height:20px"></i><i style="height:12px"></i><i style="height:18px"></i><i style="height:9px"></i><i style="height:16px"></i><i style="height:22px"></i><i style="height:11px"></i><i style="height:17px"></i><i style="height:7px"></i><i style="height:15px"></i><i style="height:21px"></i><i style="height:10px"></i><i style="height:19px"></i><i style="height:13px"></i><i style="height:8px"></i><i style="height:16px"></i><i style="height:20px"></i><i style="height:12px"></i><i style="height:9px"></i><i style="height:15px"></i></span>
+              <span class="voice-progress" id="voiceProg46" aria-hidden="true"><i id="voiceFill46"></i></span>
+              <span class="voice-time" id="voiceTime46" dir="ltr">0:00 / 5:32</span>
             </div>
-            <span class="voice-badge" data-i18n="voiceSoon">به‌زودی</span>
+            <span class="voice-badge voice-badge-live" data-i18n="voiceDur46">۵:۳۲</span>
+            <audio id="voiceAudio46" src="assets/voice-nights-7.m4a" preload="metadata"></audio>
           </div>
           <figure class="card-fig story-fig living-fig" data-motion="fire"><span class="living-frame"><img draggable="false" src="assets/nights-hunchback.webp" data-i18n-alt="n7ImgAlt" alt="نگاره‌ی مینیاتور ایرانی از گوژپشت دلقک با جامه‌ی رنگارنگ وصله‌دار که در خانه‌ی خیاط بر سر سفره نشسته و می‌خندد و خیاط بشقاب ماهی پیش او می‌گذارد و همسر خیاط با کوزه‌ای کنارشان ایستاده است، از قصه‌ی خیاط و گوژپشت" loading="lazy" /><span class="living-glow" aria-hidden="true"></span><span class="living-badge" data-i18n="livingBadge">نگاره‌ی زنده · در حرکت</span></span><figcaption data-i18n="n7ImgCap">خیاط و گوژپشت — مهمانی ماهی در خانه‌ی خیاط، و خنده‌ای که آغاز ماجراست.</figcaption></figure>
           <p data-i18n="n7P1">در شهری دور، خیاطی بود که با همسرش در خانه‌ای کوچک و گرم زندگی می‌کرد. شبی خیاط از کار روزانه به خانه آمد و همسرش گفت: امشب دلم تفریح و خنده می‌خواهد. همان دم، از کوچه آواز و خنده‌ای شنیدند: گوژپشتی کوتاه‌قد و خنده‌رو می‌گذشت که دلقک شاه بود و با ساز و آواز و شوخی، همه‌ی شهر را می‌خنداند. خیاط او را به خانه خواند تا شبی را با خنده بگذرانند. سفره پهن شد و خوراک‌ها آمد و در میان آن‌ها ماهی بزرگی هم بود که همسر خیاط پخته بود.</p>
@@ -2947,17 +2959,23 @@
           <span class="new-badge" data-new-key="nights:n8Title" data-i18n="newBadge">تازه</span>
           <span class="tag" data-i18n="n8Tag">قصه‌ی هشتم · به‌ترتیب هزار و یک شب</span>
           <h3 data-i18n="n8Title">نورالدین و انیس‌الجلیس</h3>
-          <!-- Voice narration: Elnaz's own recording of this tale (Nur al-Din and Anis al-Jalis) goes here (assets/voice-nights-8.*) once she sends it. -->
-          <div class="voice-box" role="group" data-i18n-aria="voiceAria" aria-label="خوانش صوتی">
-            <span class="voice-play" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
-            </span>
+          <!-- Voice narration: Elnaz's own recording of this tale (Nur al-Din and Anis al-Jalis) — recorded by her, added 2026-12-07. -->
+          <div class="voice-box live" id="voiceNureddinAnis" role="group" data-i18n-aria="voiceAria" aria-label="خوانش صوتی">
+            <button type="button" class="voice-play" id="voicePlay47" aria-label="پخش خوانش نورالدین و انیس‌الجلیس با صدای الناز" aria-pressed="false">
+              <svg class="ic-play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+              <svg class="ic-pause" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+            </button>
+            <button type="button" class="voice-stop" id="voiceStop47" aria-label="توقف خوانش"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></button>
             <div class="voice-meta">
               <b data-i18n="voiceTitle">با صدای خودم بشنو</b>
-              <span data-i18n="voiceText">این بخش را با صدای خودم می‌خوانم و ضبطش را همین‌جا می‌گذارم تا با صدای من گوش بدهی.</span>
+              <span data-i18n="voiceTextLive">این بخش را با صدای خودم خوانده‌ام؛ دکمه‌ی پخش را بزن و با صدای من گوش بده.</span>
+              <span data-i18n="voiceNarrator">خواننده: الناز (مهرناز) مقدم</span>
               <span class="voice-wave" aria-hidden="true"><i style="height:8px"></i><i style="height:14px"></i><i style="height:20px"></i><i style="height:12px"></i><i style="height:18px"></i><i style="height:9px"></i><i style="height:16px"></i><i style="height:22px"></i><i style="height:11px"></i><i style="height:17px"></i><i style="height:7px"></i><i style="height:15px"></i><i style="height:21px"></i><i style="height:10px"></i><i style="height:19px"></i><i style="height:13px"></i><i style="height:8px"></i><i style="height:16px"></i><i style="height:20px"></i><i style="height:12px"></i><i style="height:9px"></i><i style="height:15px"></i></span>
+              <span class="voice-progress" id="voiceProg47" aria-hidden="true"><i id="voiceFill47"></i></span>
+              <span class="voice-time" id="voiceTime47" dir="ltr">0:00 / 5:15</span>
             </div>
-            <span class="voice-badge" data-i18n="voiceSoon">به‌زودی</span>
+            <span class="voice-badge voice-badge-live" data-i18n="voiceDur47">۵:۱۵</span>
+            <audio id="voiceAudio47" src="assets/voice-nights-8.m4a" preload="metadata"></audio>
           </div>
           <figure class="card-fig story-fig living-fig" data-motion="pan"><span class="living-frame"><img draggable="false" src="assets/nights-nuredin-anis.webp" data-i18n-alt="n8ImgAlt" alt="نگاره‌ی مینیاتور ایرانی از نورالدین، پسر جوان وزیر، که کنار انیس‌الجلیس نشسته و انیس‌الجلیس در ایوان باغ کاخ در بغداد، زیر نور ماه و فانوس‌های آویخته و کنار فواره‌ای، عود می‌نوازد، از قصه‌ی نورالدین و انیس‌الجلیس" loading="lazy" /><span class="living-glow" aria-hidden="true"></span><span class="living-badge" data-i18n="livingBadge">نگاره‌ی زنده · در حرکت</span></span><figcaption data-i18n="n8ImgCap">نورالدین و انیس‌الجلیس — شبی از موسیقی و مهر در باغ کاخ، زیر نور فانوس‌ها.</figcaption></figure>
           <p data-i18n="n8P1">در بغداد، پادشاهی بود دادگر و هنردوست به نام محمد بن سلیمان. وزیرش، خاقان، مردی نیک‌نهاد و خردمند بود و پسری داشت به نام نورالدین که در زیبایی و ادب و سخنوری در شهر همتا نداشت. روزی پادشاه از وزیر خواست کنیزکی برای او بخرد که در زیبایی و هنر بی‌مانند باشد: سواد داشته باشد، شعر بداند، عود بنوازد و از هر دانشی بهره‌ای برده باشد. وزیر ماه‌ها در بازارهای بغداد گشت تا سرانجام او را یافت: دختری به نام انیس‌الجلیس، که نامش به‌راستی برازنده‌اش بود؛ هم‌نشینی دل‌نشین و شیرین. زیبایی‌اش چشم را خیره می‌کرد، صدایش دل را می‌ربود و در شعر و موسیقی و دانش، استاد بود. بهای او ده هزار دینار زر بود؛ وزیر پرداخت و او را به خانه‌ی خود برد تا چند روزی بیاساید و آن‌گاه او را نزد پادشاه ببرد.</p>
@@ -2971,17 +2989,23 @@
           <span class="new-badge" data-new-key="nights:n9Title" data-i18n="newBadge">تازه</span>
           <span class="tag" data-i18n="n9Tag">قصه‌ی نهم · به‌ترتیب هزار و یک شب</span>
           <h3 data-i18n="n9Title">گانم بن ایوب و خواهرش فتنه</h3>
-          <!-- Voice narration: Elnaz's own recording of this tale (Ghanim Son of Ayyub and His Sister Fitna) goes here (assets/voice-nights-9.*) once she sends it. -->
-          <div class="voice-box" role="group" data-i18n-aria="voiceAria" aria-label="خوانش صوتی">
-            <span class="voice-play" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
-            </span>
+          <!-- Voice narration: Elnaz's own recording of this tale (Ghanim Son of Ayyub and His Sister Fitna) — recorded by her, added 2026-12-07. -->
+          <div class="voice-box live" id="voiceGhanim" role="group" data-i18n-aria="voiceAria" aria-label="خوانش صوتی">
+            <button type="button" class="voice-play" id="voicePlay48" aria-label="پخش خوانش گانم بن ایوب و خواهرش فتنه با صدای الناز" aria-pressed="false">
+              <svg class="ic-play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+              <svg class="ic-pause" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+            </button>
+            <button type="button" class="voice-stop" id="voiceStop48" aria-label="توقف خوانش"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></button>
             <div class="voice-meta">
               <b data-i18n="voiceTitle">با صدای خودم بشنو</b>
-              <span data-i18n="voiceText">این بخش را با صدای خودم می‌خوانم و ضبطش را همین‌جا می‌گذارم تا با صدای من گوش بدهی.</span>
+              <span data-i18n="voiceTextLive">این بخش را با صدای خودم خوانده‌ام؛ دکمه‌ی پخش را بزن و با صدای من گوش بده.</span>
+              <span data-i18n="voiceNarrator">خواننده: الناز (مهرناز) مقدم</span>
               <span class="voice-wave" aria-hidden="true"><i style="height:8px"></i><i style="height:14px"></i><i style="height:20px"></i><i style="height:12px"></i><i style="height:18px"></i><i style="height:9px"></i><i style="height:16px"></i><i style="height:22px"></i><i style="height:11px"></i><i style="height:17px"></i><i style="height:7px"></i><i style="height:15px"></i><i style="height:21px"></i><i style="height:10px"></i><i style="height:19px"></i><i style="height:13px"></i><i style="height:8px"></i><i style="height:16px"></i><i style="height:20px"></i><i style="height:12px"></i><i style="height:9px"></i><i style="height:15px"></i></span>
+              <span class="voice-progress" id="voiceProg48" aria-hidden="true"><i id="voiceFill48"></i></span>
+              <span class="voice-time" id="voiceTime48" dir="ltr">0:00 / 4:47</span>
             </div>
-            <span class="voice-badge" data-i18n="voiceSoon">به‌زودی</span>
+            <span class="voice-badge voice-badge-live" data-i18n="voiceDur48">۴:۴۷</span>
+            <audio id="voiceAudio48" src="assets/voice-nights-9.m4a" preload="metadata"></audio>
           </div>
           <figure class="card-fig story-fig living-fig" data-motion="water"><span class="living-frame"><img draggable="false" src="assets/nights-ghanim.webp" data-i18n-alt="n9ImgAlt" alt="نگاره‌ی مینیاتور ایرانی از گانم، بازرگان جوان، که شبانگاه در گورستان بیرون بغداد در صندوقی چوبی را گشوده و دختری زیبا را خفته در آن یافته است و گنبدهای شهر در پس‌زمینه پیداست، از قصه‌ی گانم بن ایوب و خواهرش فتنه" loading="lazy" /><span class="living-glow" aria-hidden="true"></span><span class="living-badge" data-i18n="livingBadge">نگاره‌ی زنده · در حرکت</span></span><figcaption data-i18n="n9ImgCap">گانم و صندوق — شبی در گورستان، و گنجی شگفت که در دل تاریکی پیدا می‌شود.</figcaption></figure>
           <p data-i18n="n9P1">در دمشق، بازرگانی بود توانگر و نام‌آور به نام ایوب، که چون درگذشت، از او پسری جوان به نام گانم و دختری زیبا به نام فتنه و ثروتی فراوان بر جای ماند. گانم که جوانی خوش‌سیما و خوش‌خو بود، بار کالاهای گران‌بها بست و برای دادوستد راهی بغداد شد؛ شهری که خلیفه هارون‌الرشید در آن فرمان می‌راند. در بغداد کارش رونق گرفت و چندی ماندگار شد. شبی، گانم همراه گروهی برای نماز خواندن بر مرده‌ای از شهر بیرون رفته بود و چون بازگشت، دروازه‌های بغداد را بسته یافت؛ ناچار شب را در گورستان بیرون شهر به سر برد.</p>
@@ -10411,6 +10435,10 @@
           voiceDur42: "0:31",
           voiceDur43: "0:36",
           voiceDur44: "0:34",
+          voiceDur45: "4:14",
+          voiceDur46: "5:32",
+          voiceDur47: "5:15",
+          voiceDur48: "4:47",
           livingBadge: "Living painting · in motion",
           livingTitle: "The paintings are no longer still — they live and move",
           livingText: "The camera slowly drifts and draws closer, light slides across the scene, and where there is fire the flame flickers and sparks rise — like a living miniature. If your eyes tire, pause the motion with the button here.",
@@ -14036,6 +14064,10 @@
           voiceDur42: "0:31",
           voiceDur43: "0:36",
           voiceDur44: "0:34",
+          voiceDur45: "4:14",
+          voiceDur46: "5:32",
+          voiceDur47: "5:15",
+          voiceDur48: "4:47",
           livingBadge: "Miniature vivante · en mouvement",
           livingTitle: "Les miniatures ne sont plus fixes — elles vivent et bougent",
           livingText: "La caméra glisse lentement et se rapproche, la lumière traverse la scène, et là où il y a du feu, la flamme vacille et des étincelles s'élèvent — comme une miniature vivante. Si vos yeux se fatiguent, mettez le mouvement en pause avec le bouton ici.",
@@ -17248,7 +17280,7 @@
         }
       };
 
-      var FA_TEXT = {};
+      var FA_TEXT = { voiceDur45: "۴:۱۴", voiceDur46: "۵:۳۲", voiceDur47: "۵:۱۵", voiceDur48: "۴:۴۷" };
       var FA_ALT = {};
       var FA_ARIA = {};
       var FA_TITLE = document.title;
@@ -19227,6 +19259,50 @@
             fa: { play: "پخش خوانش نورالدین علی و پسرش با صدای الناز", pause: "ایست خوانش نورالدین علی و پسرش", stop: "توقف خوانش" },
             en: { play: "Play Elnaz's narration of Nur al-Din Ali and His Son", pause: "Pause the narration of Nur al-Din Ali and His Son", stop: "Stop the narration" },
             fr: { play: "Écouter la narration de Nur al-Din Ali et son fils par Elnaz", pause: "Mettre en pause la narration de Nur al-Din Ali et son fils", stop: "Arrêter la narration" }
+          }
+        });
+        /* Night Six (The Porter and the Three Ladies) */
+        initVoice({
+          box: "voicePorter", btn: "voicePlay45", stop: "voiceStop45", audio: "voiceAudio45",
+          prog: "voiceProg45", fill: "voiceFill45", time: "voiceTime45",
+          fallbackDur: 254,
+          labels: {
+            fa: { play: "پخش خوانش حمال و سه بانو با صدای الناز", pause: "ایست خوانش حمال و سه بانو", stop: "توقف خوانش" },
+            en: { play: "Play Elnaz's narration of The Porter and the Three Ladies", pause: "Pause the narration of The Porter and the Three Ladies", stop: "Stop the narration" },
+            fr: { play: "Écouter la narration du Porteur et des trois dames par Elnaz", pause: "Mettre en pause la narration du Porteur et des trois dames", stop: "Arrêter la narration" }
+          }
+        });
+        /* Night Seven (The Tailor and the Hunchback) */
+        initVoice({
+          box: "voiceTailor", btn: "voicePlay46", stop: "voiceStop46", audio: "voiceAudio46",
+          prog: "voiceProg46", fill: "voiceFill46", time: "voiceTime46",
+          fallbackDur: 332,
+          labels: {
+            fa: { play: "پخش خوانش خیاط و گوژپشت با صدای الناز", pause: "ایست خوانش خیاط و گوژپشت", stop: "توقف خوانش" },
+            en: { play: "Play Elnaz's narration of The Tailor and the Hunchback", pause: "Pause the narration of The Tailor and the Hunchback", stop: "Stop the narration" },
+            fr: { play: "Écouter la narration du Tailleur et du bossu par Elnaz", pause: "Mettre en pause la narration du Tailleur et du bossu", stop: "Arrêter la narration" }
+          }
+        });
+        /* Night Eight (Nur al-Din and Anis al-Jalis) */
+        initVoice({
+          box: "voiceNureddinAnis", btn: "voicePlay47", stop: "voiceStop47", audio: "voiceAudio47",
+          prog: "voiceProg47", fill: "voiceFill47", time: "voiceTime47",
+          fallbackDur: 315,
+          labels: {
+            fa: { play: "پخش خوانش نورالدین و انیس‌الجلیس با صدای الناز", pause: "ایست خوانش نورالدین و انیس‌الجلیس", stop: "توقف خوانش" },
+            en: { play: "Play Elnaz's narration of Nur al-Din and Anis al-Jalis", pause: "Pause the narration of Nur al-Din and Anis al-Jalis", stop: "Stop the narration" },
+            fr: { play: "Écouter la narration de Nur al-Din et Anis al-Jalis par Elnaz", pause: "Mettre en pause la narration de Nur al-Din et Anis al-Jalis", stop: "Arrêter la narration" }
+          }
+        });
+        /* Night Nine (Ghanim Son of Ayyub and His Sister Fitna) */
+        initVoice({
+          box: "voiceGhanim", btn: "voicePlay48", stop: "voiceStop48", audio: "voiceAudio48",
+          prog: "voiceProg48", fill: "voiceFill48", time: "voiceTime48",
+          fallbackDur: 287,
+          labels: {
+            fa: { play: "پخش خوانش گانم بن ایوب و خواهرش فتنه با صدای الناز", pause: "ایست خوانش گانم بن ایوب و خواهرش فتنه", stop: "توقف خوانش" },
+            en: { play: "Play Elnaz's narration of Ghanim Son of Ayyub and His Sister Fitna", pause: "Pause the narration of Ghanim Son of Ayyub and His Sister Fitna", stop: "Stop the narration" },
+            fr: { play: "Écouter la narration de Ghanim fils d'Ayyub et sa sœur Fitna par Elnaz", pause: "Mettre en pause la narration de Ghanim fils d'Ayyub et sa sœur Fitna", stop: "Arrêter la narration" }
           }
         });
         window.addEventListener("hashchange", function () {
