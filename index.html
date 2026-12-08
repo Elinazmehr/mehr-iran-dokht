@@ -1278,6 +1278,33 @@
       .notify-box h3 svg { color: var(--gold); flex: none; }
       .notify-box p { color: var(--ink-soft); font-size: .88rem; margin: 0 0 .8rem; }
       .notify-box .notify-msg { color: var(--accent); margin: .7rem 0 0; }
+      /* Fixed notification bar: a slim darbari strip pinned to the very top of
+         the screen, so every visitor sees it at a glance. The body padding
+         reserves exactly its height, so it never covers the logo or the
+         navigation, and scroll-padding keeps anchored sections clear of it. */
+      .notify-float {
+        position: fixed; z-index: 60;
+        top: 0; inset-inline: 0; width: 100%;
+        height: calc(2.9rem + env(safe-area-inset-top, 0px));
+        min-height: 0;
+        padding: env(safe-area-inset-top, 0px) 1rem 0;
+        border: none; border-bottom: 1.5px solid var(--gold-bright);
+        border-radius: 0; justify-content: center;
+        font-size: .95rem;
+        box-shadow: 0 6px 20px rgba(10, 20, 48, .30);
+      }
+      body { padding-top: calc(2.9rem + env(safe-area-inset-top, 0px)); }
+      html { scroll-padding-top: calc(2.9rem + env(safe-area-inset-top, 0px) + .75rem); }
+      .notify-float-msg {
+        position: fixed; z-index: 60;
+        top: calc(2.9rem + env(safe-area-inset-top, 0px) + .6rem);
+        inset-inline: 0; margin: 0 auto; width: fit-content;
+        max-width: min(22rem, calc(100vw - 2rem));
+        padding: .7rem .95rem; text-align: center;
+        background: var(--surface); border: 1px solid var(--gold-bright);
+        border-radius: 14px; box-shadow: 0 10px 28px rgba(10, 20, 48, .28);
+      }
+      .notify-float-msg[hidden] { display: none; }
       .device-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin-top: 1.2rem; }
       .device-card {
         border: 1px solid var(--line); border-radius: 16px; padding: 1rem 1.1rem; background: var(--bg);
@@ -19526,6 +19553,15 @@
         }
       })();
     </script>
+    <!-- Fixed notification bar: pinned to the top of the screen, on every view.
+         It carries the same data-notify-btn hook as the bell in the app section,
+         so the script below wires it to the very same OneSignal opt-in and
+         subscribed state. -->
+    <p class="notify-msg notify-float-msg" data-notify-msg hidden></p>
+    <button type="button" class="notify-btn notify-float" data-notify-btn>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+      <span data-i18n="notifyBtn">فعال کردن آگاه‌سازی</span>
+    </button>
     <script>
       /* ---------- Real phone notifications (OneSignal web push) ----------
          The gold bell: a visitor taps it, grants permission once, and from then
