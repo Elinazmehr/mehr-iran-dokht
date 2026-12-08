@@ -1278,33 +1278,26 @@
       .notify-box h3 svg { color: var(--gold); flex: none; }
       .notify-box p { color: var(--ink-soft); font-size: .88rem; margin: 0 0 .8rem; }
       .notify-box .notify-msg { color: var(--accent); margin: .7rem 0 0; }
-      /* Fixed notification bar: a slim darbari strip pinned to the very top of
-         the screen, so every visitor sees it at a glance. The body padding
-         reserves exactly its height, so it never covers the logo or the
-         navigation, and scroll-padding keeps anchored sections clear of it. */
-      .notify-float {
-        position: fixed; z-index: 60;
-        top: 0; inset-inline: 0; width: 100%;
-        height: calc(2.9rem + env(safe-area-inset-top, 0px));
-        min-height: 0;
-        padding: env(safe-area-inset-top, 0px) 1rem 0;
-        border: none; border-bottom: 1.5px solid var(--gold-bright);
-        border-radius: 0; justify-content: center;
-        font-size: .95rem;
-        box-shadow: 0 6px 20px rgba(10, 20, 48, .30);
+      /* Header notification bell: a compact gold-edged capsule that sits in
+         the header's site-switcher row, beside the main gateway / culture /
+         shop buttons — same gold-on-royal styling as the other header pills.
+         It carries the same data-notify-btn hook as the bell in the app
+         section, so both share the one OneSignal opt-in and subscribed
+         state. */
+      .notify-head-btn {
+        flex: 0 0 auto; align-self: center; white-space: nowrap;
+        min-height: 2.6rem; padding: 0 1.05rem; font-size: .92rem;
       }
-      body { padding-top: calc(2.9rem + env(safe-area-inset-top, 0px)); }
-      html { scroll-padding-top: calc(2.9rem + env(safe-area-inset-top, 0px) + .75rem); }
-      .notify-float-msg {
-        position: fixed; z-index: 60;
-        top: calc(2.9rem + env(safe-area-inset-top, 0px) + .6rem);
-        inset-inline: 0; margin: 0 auto; width: fit-content;
-        max-width: min(22rem, calc(100vw - 2rem));
-        padding: .7rem .95rem; text-align: center;
+      /* The bell's guidance note (e.g. the iPhone install steps) appears as
+         a small card directly under the header, only while it has
+         something to say. */
+      .notify-head-msg {
+        width: fit-content; max-width: min(22rem, calc(100vw - 2rem));
+        margin: .8rem auto 0; padding: .7rem .95rem; text-align: center;
         background: var(--surface); border: 1px solid var(--gold-bright);
-        border-radius: 14px; box-shadow: 0 10px 28px rgba(10, 20, 48, .28);
+        border-radius: 14px; box-shadow: 0 10px 28px rgba(10, 20, 48, .18);
       }
-      .notify-float-msg[hidden] { display: none; }
+      .notify-head-msg[hidden] { display: none; }
       .device-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin-top: 1.2rem; }
       .device-card {
         border: 1px solid var(--line); border-radius: 16px; padding: 1rem 1.1rem; background: var(--bg);
@@ -1850,6 +1843,10 @@
         <a href="#gateway" data-view-link="gateway" data-site-link="gateway" data-i18n="siteGateway">درگاه اصلی</a>
         <a href="#home" data-view-link="home" data-site-link="culture" data-i18n="siteCulture">بخش فرهنگی و تاریخی</a>
         <a href="#shop" data-view-link="shop" data-site-link="shop" data-i18n="siteShop">فروشگاه مهر ایران دخت</a>
+        <button type="button" class="notify-btn notify-head-btn" data-notify-btn data-notify-label="notifyShort">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+          <span data-i18n="notifyShort">آگاه‌سازی</span>
+        </button>
       </div>
       <nav class="site-nav" data-nav-for="culture" data-i18n-aria="navAria" aria-label="بخش‌های فرهنگی و تاریخی">
         <a href="#avesta" data-view-link="avesta" data-i18n="navAvesta">اوستا</a>
@@ -1895,6 +1892,7 @@
         <a href="#gateway" data-view-link="gateway" data-i18n="siteGateway">درگاه اصلی</a>
       </nav>
     </header>
+    <p class="notify-msg notify-head-msg" data-notify-msg hidden></p>
 
     <main>
       <section class="gateway" data-view="gateway" aria-label="درگاه اصلی مهر ایران دخت">
@@ -10226,6 +10224,7 @@
           appMsgAccepted: "Done! Mehr Iran Dokht is being added to your home screen.",
           appMsgDismissed: "No problem — whenever you like, you can install it with the steps below.",
           notifyBtn: "Turn on notifications",
+          notifyShort: "Notifications",
           notifyBtnOn: "Notifications are on",
           notifyTitle: "News of new sections",
           notifyIntro: "Turn on the notification bell and whenever a new section — a fresh tale or narration, a new product — is added to the site, you will be notified on your phone, even when the site is closed. On iPhone, first install the app with the steps on this page, then tap the bell from inside the app itself.",
@@ -13874,6 +13873,7 @@
           appMsgAccepted: "C'est fait ! Mehr Iran Dokht s'ajoute à votre écran d'accueil.",
           appMsgDismissed: "Pas de souci — quand vous le voudrez, vous pourrez l'installer avec les étapes ci-dessous.",
           notifyBtn: "Activer les notifications",
+          notifyShort: "Notifications",
           notifyBtnOn: "Notifications activées",
           notifyTitle: "Les nouveautés du site",
           notifyIntro: "Activez la cloche de notification : chaque fois qu'une nouvelle section — un conte ou une narration fraîche, un nouveau produit — arrive sur le site, vous serez prévenu sur votre téléphone, même quand le site est fermé. Sur iPhone, installez d'abord l'application avec les étapes de cette page, puis touchez la cloche depuis l'application elle-même.",
@@ -19553,15 +19553,9 @@
         }
       })();
     </script>
-    <!-- Fixed notification bar: pinned to the top of the screen, on every view.
-         It carries the same data-notify-btn hook as the bell in the app section,
-         so the script below wires it to the very same OneSignal opt-in and
-         subscribed state. -->
-    <p class="notify-msg notify-float-msg" data-notify-msg hidden></p>
-    <button type="button" class="notify-btn notify-float" data-notify-btn>
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
-      <span data-i18n="notifyBtn">فعال کردن آگاه‌سازی</span>
-    </button>
+    <!-- The notification bells live in the header's site-switcher row and in
+         the app section; both carry data-notify-btn, so the script below
+         wires them to the very same OneSignal opt-in and subscribed state. -->
     <script>
       /* ---------- Real phone notifications (OneSignal web push) ----------
          The gold bell: a visitor taps it, grants permission once, and from then
@@ -19579,6 +19573,7 @@
 
         var NOTIFY_FA = {
           notifyBtn: "فعال کردن آگاه‌سازی",
+          notifyShort: "آگاه‌سازی",
           notifyBtnOn: "آگاه‌سازی فعال است",
           notifyMsgOn: "تمام شد! آگاه‌سازی فعال است؛ بخش‌های تازه روی گوشی‌ات می‌آیند.",
           notifyMsgOff: "آگاه‌سازی خاموش شد؛ هر وقت خواستی دوباره روشنش کن.",
@@ -19624,7 +19619,8 @@
           for (var i = 0; i < btns.length; i++) {
             btns[i].classList.toggle("on", subscribed);
             var label = btns[i].querySelector("[data-i18n]");
-            if (label) label.textContent = nText(subscribed ? "notifyBtnOn" : "notifyBtn");
+            var offKey = btns[i].getAttribute("data-notify-label") || "notifyBtn";
+            if (label) label.textContent = nText(subscribed ? "notifyBtnOn" : offKey);
           }
         }
         function syncFromSdk() {
