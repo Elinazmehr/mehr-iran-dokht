@@ -1821,6 +1821,70 @@
       .shop-hero h1 { font-size: clamp(1.9rem, 5vw, 2.8rem); font-weight: 900; line-height: 1.35; margin: 0 0 .6rem; color: var(--court); }
       @media (prefers-color-scheme: dark) { .shop-hero h1 { color: var(--ink); } }
       .shop-hero .lead { color: var(--ink-soft); font-size: 1.05rem; margin: 0; max-width: 40rem; }
+
+      /* ---------- Word roots: Persian, or a loanword? ---------- */
+      .words-tool {
+        background: var(--surface); border: 1.5px solid var(--gold); border-radius: 22px;
+        box-shadow: var(--shadow); padding: 1.4rem 1.3rem 1.5rem; margin: 1.2rem 0 .4rem;
+      }
+      .words-label { display: block; font-weight: 900; font-size: 1.02rem; margin-bottom: .55rem; }
+      .words-row { display: flex; gap: .6rem; flex-wrap: wrap; }
+      .words-row input {
+        flex: 1 1 220px; font-family: inherit; font-size: 1.15rem; font-weight: 700; color: var(--ink);
+        background: var(--surface); border: 1.5px solid var(--line); border-radius: 999px;
+        padding: .55rem 1.15rem; min-height: 3rem; line-height: 1.6;
+      }
+      .words-row input:focus { outline: 2px solid var(--gold-bright); outline-offset: 1px; border-color: var(--gold-bright); }
+      .words-btn {
+        font-family: inherit; cursor: pointer; border: none; border-radius: 999px;
+        background: var(--royal); color: var(--royal-ink); font-weight: 900; font-size: 1.02rem;
+        padding: .55rem 1.7rem; min-height: 3rem; line-height: 1.6;
+        display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
+      }
+      .words-btn:hover { filter: brightness(1.07); }
+      .words-try { margin-top: .9rem; display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; }
+      .try-label { color: var(--ink-soft); font-size: .92rem; font-weight: 700; }
+      .try-chip, .wchip {
+        font-family: inherit; cursor: pointer; background: var(--surface-2); color: var(--ink);
+        border: 1px solid var(--line); border-radius: 999px; padding: .18rem .85rem;
+        font-size: .95rem; font-weight: 800; line-height: 1.7;
+      }
+      .try-chip:hover, .wchip:hover { border-color: var(--gold-bright); color: var(--accent); }
+      .words-result { margin-top: 1.2rem; }
+      .wr-card {
+        border: 1px solid var(--line); border-radius: 18px; background: var(--surface-2);
+        padding: 1.1rem 1.2rem 1.2rem;
+      }
+      .wr-head { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; margin-bottom: .4rem; }
+      .wr-word { font-size: 2rem; font-weight: 900; line-height: 1.4; }
+      .wr-badge { border-radius: 999px; padding: .12rem .9rem; font-size: .88rem; font-weight: 900; line-height: 1.8; }
+      .wr-badge.persian { background: var(--gold-bright); color: #2a1f05; }
+      .wr-badge.loan { background: var(--royal); color: var(--royal-ink); }
+      .wr-note { margin: .2rem 0 .6rem; font-size: 1.02rem; }
+      .wr-rows { display: flex; flex-direction: column; gap: .35rem; margin-top: .5rem; }
+      .wr-row { display: flex; gap: .6rem; flex-wrap: wrap; align-items: baseline; }
+      .wr-k { color: var(--gold); font-weight: 900; font-size: .9rem; min-width: 7.5rem; }
+      .wr-v { font-weight: 800; font-size: 1.02rem; }
+      .wr-extra { margin: .7rem 0 0; color: var(--ink-soft); font-size: .97rem; }
+      .wr-miss { color: var(--ink-soft); font-size: 1rem; margin: 0; }
+      .wr-sugs { margin-top: .7rem; display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; }
+      .words-browse h3 { font-size: 1.2rem; font-weight: 900; margin: 1.8rem 0 .7rem; line-height: 1.6; }
+      .words-filters { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: .4rem; }
+      .words-filter {
+        font-family: inherit; cursor: pointer; border: 1.5px solid var(--line); background: var(--surface);
+        color: var(--ink); border-radius: 999px; padding: .3rem 1.1rem; font-size: .95rem; font-weight: 900; line-height: 1.7;
+      }
+      .words-filter.is-on { background: var(--royal); color: var(--royal-ink); border-color: var(--royal); }
+      .words-count { color: var(--ink-soft); font-size: .9rem; margin: .2rem 0 .8rem; }
+      .words-grid { display: flex; flex-wrap: wrap; gap: .5rem; }
+      .wchip { display: inline-flex; align-items: center; gap: .45rem; background: var(--surface); }
+      .wchip i { width: 8px; height: 8px; border-radius: 999px; flex: none; }
+      .wchip.persian i { background: var(--gold-bright); }
+      .wchip.loan i { background: var(--royal); }
+      @media (max-width: 560px) {
+        .wr-k { min-width: 0; }
+        .words-btn { flex: 1 1 auto; }
+      }
     </style>
   </head>
   <body oncontextmenu="return false" data-site="gateway">
@@ -1866,6 +1930,7 @@
         <a href="#carpets" class="has-new" data-view-link="carpets"><span data-i18n="navCarpets">فرش‌های ایران</span><span class="new-badge inline attn" data-new-for="carpets" data-i18n="newBadge">تازه</span></a>
         <a href="#architecture" class="has-new" data-view-link="architecture"><span data-i18n="navArchitecture">معماری ویژه‌ی ایران</span><span class="new-badge inline attn" data-new-for="architecture" data-i18n="newBadge">تازه</span></a>
         <a href="#inventions" class="has-new" data-view-link="inventions"><span data-i18n="navInventions">اختراعات ایران باستان</span><span class="new-badge inline attn" data-new-for="inventions" data-i18n="newBadge">تازه</span></a>
+        <a href="#words" class="has-new" data-view-link="words"><span data-i18n="navWords">ریشه‌ی واژه‌ها</span><span class="new-badge inline attn" data-new-for="words" data-i18n="newBadge">تازه</span></a>
         <a href="#creatures" class="has-new" data-view-link="creatures"><span data-i18n="navCreatures">موجودات افسانه‌ای</span><span class="new-badge inline attn" data-new-for="creatures" data-i18n="newBadge">تازه</span></a>
         <a href="#heroes" class="has-new" data-view-link="heroes"><span data-i18n="navHeroes">دلیران و جنگاوران</span><span class="new-badge inline attn" data-new-for="heroes" data-i18n="newBadge">تازه</span></a>
         <a href="#kings" class="has-new" data-view-link="kings"><span data-i18n="navKings">شاهان بزرگ ایران</span><span class="new-badge inline attn" data-new-for="kings" data-i18n="newBadge">تازه</span></a>
@@ -1946,6 +2011,7 @@
           <a class="culture-card" href="#monuments" data-view-link="monuments"><span data-i18n="navMonuments">یادگارهای باستانی ایران</span></a>
           <a class="culture-card" href="#carpets" data-view-link="carpets"><span data-i18n="navCarpets">فرش‌های ایران</span></a>
           <a class="culture-card" href="#architecture" data-view-link="architecture"><span data-i18n="navArchitecture">معماری ویژه‌ی ایران</span></a>
+          <a class="culture-card" href="#words" data-view-link="words"><span data-i18n="navWords">ریشه‌ی واژه‌ها</span></a>
           <a class="culture-card" href="#creatures" data-view-link="creatures"><span data-i18n="navCreatures">موجودات افسانه‌ای</span></a>
           <a class="culture-card" href="#heroes" data-view-link="heroes"><span data-i18n="navHeroes">دلیران و جنگاوران</span></a>
           <a class="culture-card" href="#kings" data-view-link="kings"><span data-i18n="navKings">شاهان بزرگ ایران</span></a>
@@ -5282,6 +5348,36 @@
           </article>
         </div>
         <p class="heritage-note" data-i18n="invCredits">اعتبار عکس‌های این بخش، از ویکی‌مدیا کامنز: <a href="https://commons.wikimedia.org/wiki/File:Ghasabe_Qanats_of_Gonabad.jpg" target="_blank" rel="noopener">قنات گناباد</a>، عکس از Tavasoli mohsen · مجوز CC BY-SA 4.0 — <a href="https://commons.wikimedia.org/wiki/File:Ice_House_Iran.jpg" target="_blank" rel="noopener">یخچال</a>، عکس از Bockomet · مجوز CC BY-SA 4.0 — <a href="https://commons.wikimedia.org/wiki/File:Dowlat_Abad_Windcatcher_of_Yazd.jpg" target="_blank" rel="noopener">بادگیر دولت‌آباد</a>، عکس از Reibai · مجوز CC BY 2.0 — <a href="https://commons.wikimedia.org/wiki/File:Ab_anbar_in_Nushabad_city_near_Kashan,_Iran.jpg" target="_blank" rel="noopener">آب‌انبار نوش‌آباد</a>، عکس از Amir Pashaei · مجوز CC BY-SA 4.0 — <a href="https://commons.wikimedia.org/wiki/File:Nashtifan_Windmills.jpg" target="_blank" rel="noopener">آسیاب‌های نشتیفان</a>، عکس از Ali Vaseghnia · مجوز CC BY-SA 4.0 — <a href="https://commons.wikimedia.org/wiki/File:Persepolis_stairs_of_the_Apadana_relief.jpg" target="_blank" rel="noopener">پلکان آپادانا</a>، عکس از Phillip Maiwald (Nikopol) · مجوز CC BY-SA 3.0 — <a href="https://commons.wikimedia.org/wiki/File:Sarvestan_Palace_front.JPG" target="_blank" rel="noopener">کاخ سروستان</a>، عکس از Erik Albers · مجوز CC BY 4.0 — <a href="https://commons.wikimedia.org/wiki/File:Ancient_City_of_Gandhi_Shapour_01.jpg" target="_blank" rel="noopener">گندی‌شاپور</a>، عکس از Alireza.heydear · مجوز CC BY-SA 4.0 — <a href="https://commons.wikimedia.org/wiki/File:Haft-sin_table.jpg" target="_blank" rel="noopener">هفت‌سین</a>، عکس از Asalmavaddat · مجوز CC BY-SA 4.0. نگاره‌های دریک، چوگان و نرد، نقاشی مینیاتوری ساخته‌ی خود سایت است.</p>
+      </section>
+
+      <section class="heritage" id="words" data-view="words" data-i18n-aria="wordsAria" aria-label="ریشه‌ی واژه‌ها — این واژه پارسی است یا وام‌واژه؟">
+        <div class="heritage-head">
+          <span class="kicker" data-i18n="wordsKicker">زبان پارسی را بهتر بشناسیم</span>
+          <h2 data-i18n="wordsTitle">این واژه پارسی است یا وام‌واژه؟</h2>
+          <p data-i18n="wordsIntro">بسیاری از واژه‌هایی که هر روز به کار می‌بریم، پارسیِ کهن‌اند و بسیاری دیگر در گذر سده‌ها از زبان‌های دیگر ــ عربی، ترکی، فرانسوی و جز آن‌ها ــ مهمان زبان ما شده‌اند. واژه‌ای را اینجا بنویس تا ببینی ریشه‌اش از کجاست؛ اگر واژه وام‌واژه باشد، برابر پارسی‌اش را هم ــ هر جا که باشد ــ نشانت می‌دهیم.</p>
+        </div>
+        <div class="words-tool">
+          <form class="words-search" id="wordsForm" role="search">
+            <label class="words-label" for="wordsInput" data-i18n="wordsLabel">واژه را اینجا بنویس</label>
+            <div class="words-row">
+              <input id="wordsInput" type="text" autocomplete="off" dir="auto" />
+              <button type="submit" class="words-btn" data-i18n="wordsBtn">جست‌وجو</button>
+            </div>
+            <div class="words-try" id="wordsTry"></div>
+          </form>
+          <div class="words-result" id="wordsResult" aria-live="polite"></div>
+        </div>
+        <div class="words-browse">
+          <h3 data-i18n="wordsBrowseTitle">همه‌ی واژه‌های این واژه‌نامه</h3>
+          <div class="words-filters" role="group" aria-label="پالایه‌ی واژه‌ها">
+            <button type="button" class="words-filter is-on" data-words-filter="all" data-i18n="wordsFilterAll">همه</button>
+            <button type="button" class="words-filter" data-words-filter="fa" data-i18n="wordsFilterFa">پارسی</button>
+            <button type="button" class="words-filter" data-words-filter="loan" data-i18n="wordsFilterLoan">وام‌واژه‌ها</button>
+          </div>
+          <p class="words-count" id="wordsCount"></p>
+          <div class="words-grid" id="wordsGrid"></div>
+        </div>
+        <p class="heritage-note" data-i18n="wordsNote">ریشه‌شناسی این بخش بر پایه‌ی لغت‌نامه‌ی دهخدا و فرهنگ‌های ریشه‌شناسی زبان فارسی است. این فهرست هنوز کامل نیست و کم‌کم بزرگ‌تر می‌شود.</p>
       </section>
 
       <section class="heritage" id="creatures" data-view="creatures" aria-label="Mythical creatures of Iran">
@@ -11593,6 +11689,18 @@
           navArchitecture: "The Distinctive Architecture of Iran",
           navGovahgiri: "Govahgiri — the Zoroastrian Wedding",
           navInventions: "Inventions of Ancient Iran",
+          navWords: "Word Roots — Persian or Borrowed?",
+          wordsAria: "Word roots — is this word Persian, or a loanword?",
+          wordsKicker: "Getting to know the Persian language",
+          wordsTitle: "Is this word Persian — or a loanword?",
+          wordsIntro: "Many words we use every day are ancient Persian; many others have travelled into our language over the centuries from Arabic, Turkish, French and other tongues. Type a word here and see where it truly comes from — and when a word is borrowed, we also show you its pure Persian counterpart, wherever one exists.",
+          wordsLabel: "Type the word here",
+          wordsBtn: "Search",
+          wordsBrowseTitle: "Every word in this little dictionary",
+          wordsFilterAll: "All",
+          wordsFilterFa: "Persian",
+          wordsFilterLoan: "Loanwords",
+          wordsNote: "The roots in this section follow Dehkhoda's dictionary and the standard etymological dictionaries of Persian. The list is not complete yet; it keeps growing, little by little.",
           navCreatures: "Mythical Creatures",
           navHeroes: "Heroes & Warriors",
           navFilms: "Films",
@@ -15242,6 +15350,18 @@
           navArchitecture: "L'architecture propre à l'Iran",
           navGovahgiri: "Govahgiri — le mariage zoroastrien",
           navInventions: "Inventions de l'Iran antique",
+          navWords: "Racines des mots — persan ou emprunt ?",
+          wordsAria: "Racines des mots — ce mot est-il persan, ou un emprunt ?",
+          wordsKicker: "Mieux connaître la langue persane",
+          wordsTitle: "Ce mot est-il persan — ou un emprunt ?",
+          wordsIntro: "Beaucoup de mots que nous employons chaque jour sont du persan ancien ; beaucoup d'autres sont entrés dans notre langue au fil des siècles, depuis l'arabe, le turc, le français et d'autres langues. Écris un mot ici et découvre d'où il vient vraiment — et quand un mot est un emprunt, nous te montrons aussi son équivalent purement persan, quand il en existe un.",
+          wordsLabel: "Écris le mot ici",
+          wordsBtn: "Chercher",
+          wordsBrowseTitle: "Tous les mots de ce petit dictionnaire",
+          wordsFilterAll: "Tous",
+          wordsFilterFa: "Persans",
+          wordsFilterLoan: "Emprunts",
+          wordsNote: "Les racines de cette section suivent le dictionnaire Dehkhoda et les dictionnaires étymologiques de référence du persan. La liste n'est pas encore complète ; elle grandit peu à peu.",
           navCreatures: "Créatures légendaires",
           navHeroes: "Héros et guerriers",
           navFilms: "Films",
@@ -18346,7 +18466,7 @@
     <script>
       /* ---------- Separate pages: show one section at a time ---------- */
       (function () {
-        var VIEWS = ["avesta", "gathas", "shahnameh", "history", "calendar", "nights", "festivals", "festivals-guide", "monuments", "peoples", "peoples-customs", "carpets", "architecture", "govahgiri", "inventions", "creatures", "heroes", "kings", "queens", "schools", "films", "ideas", "app", "home", "shahzadeh", "support", "contact", "privacy", "books", "gateway", "shop"];
+        var VIEWS = ["avesta", "gathas", "shahnameh", "history", "calendar", "nights", "festivals", "festivals-guide", "monuments", "peoples", "peoples-customs", "carpets", "architecture", "govahgiri", "inventions", "words", "creatures", "heroes", "kings", "queens", "schools", "films", "ideas", "app", "home", "shahzadeh", "support", "contact", "privacy", "books", "gateway", "shop"];
         var panels = document.querySelectorAll("[data-view]");
         var navLinks = document.querySelectorAll("[data-view-link]");
         var current = "gateway";
@@ -18419,6 +18539,615 @@
         });
 
         show(viewOf(window.location.hash), viewOf(window.location.hash) === "ideas" ? "ideas" : null);
+      })();
+    </script>
+    <script>
+      /* ---------- Word roots: is this word Persian, or a loanword? ----------
+         Each entry: [word, origin, period, old/original form, pure-Persian
+         counterpart, extra note (fa), extra note (en), extra note (fr)].
+         origin "fa" = Persian root; otherwise the language it was borrowed
+         from: ar Arabic, tr Turkish, fr French, en English, de German,
+         ru Russian, zh Chinese, sa Sanskrit, gr Greek, pt Portuguese,
+         it Italian. period (Persian words only): av Avestan, mp Middle
+         Persian (Pahlavi), op Old Persian, nw formed within Persian. */
+      (function () {
+        var LANGS = {
+          ar: { fa: "عربی", en: "Arabic", fr: "l'arabe", frB: "à l'arabe" },
+          tr: { fa: "ترکی", en: "Turkish", fr: "le turc", frB: "au turc" },
+          fr: { fa: "فرانسوی", en: "French", fr: "le français", frB: "au français" },
+          en: { fa: "انگلیسی", en: "English", fr: "l'anglais", frB: "à l'anglais" },
+          de: { fa: "آلمانی", en: "German", fr: "l'allemand", frB: "à l'allemand" },
+          ru: { fa: "روسی", en: "Russian", fr: "le russe", frB: "au russe" },
+          zh: { fa: "چینی", en: "Chinese", fr: "le chinois", frB: "au chinois" },
+          sa: { fa: "سانسکریت", en: "Sanskrit", fr: "le sanskrit", frB: "au sanskrit" },
+          gr: { fa: "یونانی", en: "Greek", fr: "le grec", frB: "au grec" },
+          pt: { fa: "پرتغالی", en: "Portuguese", fr: "le portugais", frB: "au portugais" },
+          it: { fa: "ایتالیایی", en: "Italian", fr: "l'italien", frB: "à l'italien" }
+        };
+        var UI = {
+          fa: {
+            placeholder: "واژه‌ای بنویس؛ مانند: کتاب، بازار، چای، نماز…",
+            tryLabel: "برای آغاز، این‌ها را امتحان کن:",
+            badgeFa: "ریشه‌ی پارسی",
+            rootOld: "صورت کهن", madeOf: "ساخته‌شده از", rootOrig: "صورت اصلی", eqLabel: "برابر پارسی",
+            tAv: "این واژه ریشه‌ای پارسی و بسیار کهن دارد؛ در زبان اوستایی به صورت «{r}» آمده است.",
+            tMp: "این واژه ریشه‌ای پارسی دارد؛ در فارسی میانه (پهلوی) به صورت «{r}» بوده است.",
+            tOp: "این واژه ریشه‌ای پارسی دارد؛ در فارسی باستان به صورت «{r}» آمده است.",
+            tNw: "این واژه در خودِ زبان فارسی، از پیوند واژه‌های پارسی ساخته شده است.",
+            tLoan: "این واژه وام‌واژه است؛ از زبان {lang} وارد فارسی شده است.",
+            tLoanR: " صورت اصلی آن در آن زبان «{r}» است.",
+            notFound: "این واژه هنوز در واژه‌نامه‌ی ما نیست؛ این فهرست کم‌کم بزرگ‌تر می‌شود.",
+            sugLabel: "واژه‌های نزدیک به آن:",
+            count: "واژه در این واژه‌نامه"
+          },
+          en: {
+            placeholder: "Type a word — for example: کتاب، بازار، چای، نماز…",
+            tryLabel: "To begin, try these:",
+            badgeFa: "Persian root",
+            rootOld: "Older form", madeOf: "Made of", rootOrig: "Original form", eqLabel: "Pure Persian counterpart",
+            tAv: "This word has very old Persian roots; in Avestan it appears as “{r}”.",
+            tMp: "This word has Persian roots; in Middle Persian (Pahlavi) it was “{r}”.",
+            tOp: "This word has Persian roots; in Old Persian it appears as “{r}”.",
+            tNw: "This word was formed within Persian itself, by joining Persian words.",
+            tLoan: "This word is a loanword; it entered Persian from {lang}.",
+            tLoanR: " Its original form there is “{r}”.",
+            notFound: "This word is not in our little dictionary yet; the list keeps growing, little by little.",
+            sugLabel: "Words close to it:",
+            count: "words in this dictionary"
+          },
+          fr: {
+            placeholder: "Écris un mot — par exemple : کتاب، بازار، چای، نماز…",
+            tryLabel: "Pour commencer, essaie ceux-ci :",
+            badgeFa: "Racine persane",
+            rootOld: "Forme ancienne", madeOf: "Formé de", rootOrig: "Forme d'origine", eqLabel: "Équivalent purement persan",
+            tAv: "Ce mot a des racines persanes très anciennes ; en avestique, on trouve « {r} ».",
+            tMp: "Ce mot a des racines persanes ; en moyen-perse (pehlevi), c'était « {r} ».",
+            tOp: "Ce mot a des racines persanes ; en vieux-perse, on trouve « {r} ».",
+            tNw: "Ce mot a été formé dans le persan même, en joignant des mots persans.",
+            tLoan: "Ce mot est un emprunt ; il est entré dans le persan depuis {lang}.",
+            tLoanR: " Sa forme d'origine y est « {r} ».",
+            notFound: "Ce mot n'est pas encore dans notre petit dictionnaire ; la liste grandit peu à peu.",
+            sugLabel: "Mots proches :",
+            count: "mots dans ce dictionnaire"
+          }
+        };
+        var WORDS = [
+          ["آب", "fa", "mp", "āp", ""],
+          ["آتش", "fa", "mp", "ātaxš", ""],
+          ["خورشید", "fa", "mp", "xwaršēd", ""],
+          ["ماه", "fa", "mp", "māh", ""],
+          ["ستاره", "fa", "mp", "stārag", ""],
+          ["آسمان", "fa", "mp", "āsmān", ""],
+          ["زمین", "fa", "mp", "zamīg", ""],
+          ["باد", "fa", "mp", "wād", ""],
+          ["باران", "fa", "mp", "wārān", ""],
+          ["برف", "fa", "mp", "wafr", ""],
+          ["ابر", "fa", "mp", "abr", ""],
+          ["دریا", "fa", "mp", "drayā", ""],
+          ["رود", "fa", "mp", "rōd", ""],
+          ["کوه", "fa", "mp", "kōf", ""],
+          ["درخت", "fa", "mp", "draxt", ""],
+          ["برگ", "fa", "mp", "warg", ""],
+          ["گل", "fa", "mp", "gul", ""],
+          ["باغ", "fa", "mp", "bāγ", ""],
+          ["خانه", "fa", "mp", "xānag", ""],
+          ["در", "fa", "mp", "dar", ""],
+          ["دیوار", "fa", "mp", "dēwār", ""],
+          ["پنجره", "fa", "nw", "panj + rah (پنج + ره)", "", "از «پنج» و «ره» ساخته شده است؛ راه‌هایی برای آمدن نور و باد.", "Built from panj (five) and rah (way): ways for light and air to come in.", "Formé de panj (cinq) et rah (voie) : des passages pour la lumière et l'air."],
+          ["مادر", "fa", "mp", "mādar", ""],
+          ["پدر", "fa", "mp", "pidar", ""],
+          ["برادر", "fa", "mp", "brādar", ""],
+          ["خواهر", "fa", "mp", "xwāhar", ""],
+          ["دختر", "fa", "mp", "duxtar", ""],
+          ["پسر", "fa", "mp", "pusar", ""],
+          ["دوست", "fa", "mp", "dōst", ""],
+          ["دشمن", "fa", "mp", "dušmen", ""],
+          ["دل", "fa", "mp", "dil", ""],
+          ["جان", "fa", "mp", "gyān", ""],
+          ["تن", "fa", "mp", "tan", ""],
+          ["سر", "fa", "mp", "sar", ""],
+          ["چشم", "fa", "mp", "čašm", ""],
+          ["دست", "fa", "mp", "dast", ""],
+          ["پا", "fa", "mp", "pāy", ""],
+          ["گوش", "fa", "mp", "gōš", ""],
+          ["مو", "fa", "mp", "mōy", ""],
+          ["دندان", "fa", "mp", "dandān", ""],
+          ["بینی", "fa", "mp", "wēnīg", ""],
+          ["خون", "fa", "mp", "xōn", ""],
+          ["نان", "fa", "mp", "nān", ""],
+          ["گوشت", "fa", "mp", "gōšt", ""],
+          ["شیر", "fa", "mp", "šīr", "", "شیرِ نوشیدنی و شیرِ جانور، هر دو واژه‌هایی پارسی و کهن‌اند.", "Both šīr the drink (milk) and šīr the animal (lion) are old Persian words.", "Šīr la boisson (le lait) et šīr l'animal (le lion) sont tous deux de vieux mots persans."],
+          ["مرغ", "fa", "mp", "murw", ""],
+          ["اسب", "fa", "mp", "asp", ""],
+          ["سگ", "fa", "mp", "sag", ""],
+          ["گربه", "fa", "mp", "gurbag", ""],
+          ["ماهی", "fa", "mp", "māhīg", ""],
+          ["گاو", "fa", "mp", "gāw", ""],
+          ["گوسفند", "fa", "mp", "gōspand", ""],
+          ["شتر", "fa", "mp", "uštar", ""],
+          ["گرگ", "fa", "mp", "gurg", ""],
+          ["روباه", "fa", "mp", "rōbāh", ""],
+          ["موش", "fa", "mp", "mūš", ""],
+          ["مار", "fa", "mp", "mār", ""],
+          ["کبوتر", "fa", "mp", "kabōtar", ""],
+          ["پروانه", "fa", "mp", "parwānag", ""],
+          ["مگس", "fa", "mp", "magas", ""],
+          ["نهنگ", "fa", "mp", "nahang", ""],
+          ["شاه", "fa", "op", "xšāyaθiya", ""],
+          ["شهر", "fa", "mp", "šahr", ""],
+          ["راه", "fa", "mp", "rāh", ""],
+          ["پل", "fa", "mp", "puhl", ""],
+          ["بازار", "fa", "mp", "wāzār", "", "بازار از فارسی به عربی، ترکی و زبان‌های اروپا هم رفت و جهان هنوز آن را با همین نام پارسی می‌شناسد.", "Bāzār also travelled out of Persian into Arabic, Turkish and the languages of Europe; the world still knows it by this Persian name.", "Bāzār est aussi passé du persan à l'arabe, au turc et aux langues d'Europe ; le monde le connaît toujours sous ce nom persan."],
+          ["نامه", "fa", "mp", "nāmag", ""],
+          ["سخن", "fa", "mp", "saxwan", ""],
+          ["زبان", "fa", "mp", "uzwān", ""],
+          ["نام", "fa", "mp", "nām", ""],
+          ["روز", "fa", "mp", "rōz", ""],
+          ["شب", "fa", "mp", "šab", ""],
+          ["سال", "fa", "mp", "sāl", ""],
+          ["هفته", "fa", "mp", "haftag", "", "هفته از واژه‌ی پارسیِ «هفت» ساخته شده است.", "Hafte is built on the Persian word haft, seven.", "Hafte est formé sur le mot persan haft, « sept »."],
+          ["زمان", "fa", "mp", "zamān", ""],
+          ["جهان", "fa", "mp", "gēhān", ""],
+          ["نوروز", "fa", "mp", "nōg-rōz", "", "نوروز از «نو» و «روز» ساخته شده است؛ یعنی روزِ نو، آغاز سال.", "Nowruz is made of nōg (new) and rōz (day): the new day that opens the year.", "Nowruz joint nōg (nouveau) et rōz (jour) : le jour nouveau qui ouvre l'année."],
+          ["بهار", "fa", "mp", "wahār", ""],
+          ["پاییز", "fa", "mp", "pādēz", ""],
+          ["امروز", "fa", "mp", "im-rōz", ""],
+          ["فردا", "fa", "mp", "fardā", ""],
+          ["خوب", "fa", "mp", "xūb", ""],
+          ["بزرگ", "fa", "mp", "wuzurg", ""],
+          ["گرم", "fa", "mp", "garm", ""],
+          ["سرد", "fa", "mp", "sard", ""],
+          ["تازه", "fa", "mp", "tāzag", ""],
+          ["جوان", "fa", "mp", "ǰuwān", ""],
+          ["پیر", "fa", "mp", "pīr", ""],
+          ["مرد", "fa", "mp", "mard", ""],
+          ["زن", "fa", "mp", "zan", ""],
+          ["رنگ", "fa", "mp", "rang", ""],
+          ["بو", "fa", "mp", "bōy", ""],
+          ["آواز", "fa", "mp", "āwāz", ""],
+          ["آوا", "fa", "mp", "āwāz", "", "آوا کوتاه‌شده‌ی «آواز» است.", "Āvā is the shortened form of āvāz.", "Āvā est la forme courte d'āvāz."],
+          ["دانش", "fa", "mp", "dānišn", ""],
+          ["خرد", "fa", "mp", "xrad", ""],
+          ["امید", "fa", "mp", "ummēd", ""],
+          ["آرزو", "fa", "mp", "ārzōg", ""],
+          ["خواب", "fa", "mp", "xwāb", ""],
+          ["مرگ", "fa", "mp", "marg", ""],
+          ["آزادی", "fa", "mp", "āzādīh", ""],
+          ["پیروزی", "fa", "mp", "pērōzīh", ""],
+          ["آشتی", "fa", "mp", "āštīh", ""],
+          ["داد", "fa", "mp", "dād", "", "«داد» در اوستا (dāta) به معنای قانون و عدالت است و «دادگری» از همین ریشه ساخته شده است.", "In the Avesta, dāta means law; dād (justice) and dādgarī come from this root.", "Dans l'Avesta, dāta signifie la loi ; dād (la justice) et dādgarī viennent de cette racine."],
+          ["ستم", "fa", "mp", "stahm", ""],
+          ["مهر", "fa", "mp", "mihr", "", "مهر در اوستا «میثره» (Miθra)، ایزد پیمان و روشنایی است؛ مهر به معنای دوستی و عشق هم از همین ریشه آمده است.", "In the Avesta, Miθra is the divinity of covenant and light; mehr, love and affection, comes from the same root.", "Dans l'Avesta, Miθra est la divinité de l'alliance et de la lumière ; mehr, l'amour, vient de la même racine."],
+          ["راز", "fa", "mp", "rāz", ""],
+          ["داستان", "fa", "mp", "dāstān", ""],
+          ["افسانه", "fa", "mp", "afsānag", ""],
+          ["هنر", "fa", "mp", "hunar", ""],
+          ["فرهنگ", "fa", "mp", "frahang", ""],
+          ["سرود", "fa", "mp", "srōd", ""],
+          ["شادی", "fa", "mp", "šādīh", ""],
+          ["اندوه", "fa", "mp", "andōh", ""],
+          ["پاسخ", "fa", "mp", "passox", ""],
+          ["پرسش", "fa", "mp", "pursišn", ""],
+          ["آغاز", "fa", "mp", "āγāz", ""],
+          ["آزمون", "fa", "mp", "āzmūdan (آزمودن)", "", "آزمون از فعل پهلویِ «آزمودن» ساخته شده است.", "Āzmun is built on the Middle Persian verb āzmūdan, to test.", "Āzmun est formé sur le verbe moyen-perse āzmūdan, éprouver."],
+          ["چهره", "fa", "mp", "čihr", ""],
+          ["جامه", "fa", "mp", "ǰāmag", ""],
+          ["گرمابه", "fa", "mp", "garmābag", ""],
+          ["کاریز", "fa", "mp", "kārēz", ""],
+          ["خاور", "fa", "mp", "xwāwar", ""],
+          ["باختر", "fa", "mp", "bāxtar", ""],
+          ["سده", "fa", "mp", "sadag", ""],
+          ["بامداد", "fa", "mp", "bāmdād", ""],
+          ["نیمروز", "fa", "mp", "nēm-rōz", ""],
+          ["تندر", "fa", "mp", "tundar", ""],
+          ["کرانه", "fa", "mp", "karānag", ""],
+          ["چکاد", "fa", "mp", "čakād", ""],
+          ["بیشه", "fa", "mp", "bēšag", ""],
+          ["انگبین", "fa", "mp", "angubīn", ""],
+          ["زر", "fa", "mp", "zarr", ""],
+          ["سیم", "fa", "mp", "asēm", ""],
+          ["پولاد", "fa", "mp", "pōlāwad", "", "پولاد از فارسی به عربی رفت و به صورت «فولاد» بازگشت؛ پس فولاد هم در ریشه پارسی است.", "Pōlāwad passed from Persian into Arabic and came back as fūlād (فولاد) — so even فولاد is Persian at the root.", "Pōlāwad est passé du persan à l'arabe et revenu sous la forme fūlād (فولاد) : même فولاد est persan à la racine."],
+          ["فولاد", "fa", "mp", "pōlāwad (پولاد)", "", "فولاد همان «پولاد» پارسی است که از راه عربی بازگشته است.", "Fūlād is Persian pōlāwad itself, come back by way of Arabic.", "Fūlād est le pōlāwad persan lui-même, revenu par l'arabe."],
+          ["خیابان", "fa", "nw", "xiyāb + -ān (خیاب + ـان)", "", "خیابان در اصل راه پهن و درخت‌کاری‌شده‌ی میان باغ‌ها بوده و کم‌کم معنای امروزی را گرفته است.", "Xiyābān first meant the broad, tree-lined walk through gardens; only later did it come to mean a street.", "Xiyābān désignait d'abord la large allée plantée d'arbres entre les jardins ; il n'a pris le sens de « rue » que plus tard."],
+          ["بیمارستان", "fa", "nw", "bīmār + -stān (بیمار + ستان)", "", "از «بیمار» ــ که خود واژه‌ای پارسی است ــ و «ستان»، پسوند جای، ساخته شده است.", "Built from bīmār (ill — itself a Persian word) and -stān, the suffix of place.", "Formé de bīmār (malade, mot persan) et de -stān, le suffixe de lieu."],
+          ["دانشگاه", "fa", "nw", "dāneš + gāh (دانش + گاه)", "", "دانشگاه از «دانش» و «گاه» به معنای جای ساخته شده است؛ هر دو پارسی‌اند.", "Dānešgāh joins dāneš (knowledge) and gāh (place) — both Persian.", "Dānešgāh joint dāneš (savoir) et gāh (lieu) : deux mots persans."],
+          ["فرودگاه", "fa", "nw", "forūd + gāh (فرود + گاه)", ""],
+          ["پزشک", "fa", "mp", "bizišk", ""],
+          ["دارو", "fa", "mp", "dārūg", ""],
+          ["درد", "fa", "mp", "dard", ""],
+          ["درمان", "fa", "mp", "darmān", ""],
+          ["بیمه", "fa", "mp", "bēm (بیم)", "", "بسیاری «بیمه» را عربی می‌پندارند، ولی این واژه پارسی است و از «بیم» به معنای ترس ساخته شده است.", "Many take bīme for an Arabic word, but it is Persian, built on bēm, fear.", "Beaucoup croient bīme arabe, mais c'est un mot persan, formé sur bēm, la peur."],
+          ["کفش", "fa", "mp", "kafš", ""],
+          ["کلاه", "fa", "mp", "kulāf", ""],
+          ["پیراهن", "fa", "mp", "pērāhan", ""],
+          ["شلوار", "fa", "mp", "šalwār", "", "شلوار از فارسی به زبان‌های دیگر هم رفت؛ «shalwar» در انگلیسی از همین واژه است.", "Šalwār travelled out of Persian into other languages; English 'shalwar' comes from it.", "Šalwār est sorti du persan vers d'autres langues ; l'anglais « shalwar » en vient."],
+          ["فرش", "fa", "mp", "fraš", ""],
+          ["پرده", "fa", "mp", "pardag", ""],
+          ["چراغ", "fa", "mp", "čirāγ", ""],
+          ["نفت", "fa", "mp", "naft", "", "نام نفت در زبان‌های جهان (naphtha) از همین واژه‌ی پارسی آمده است.", "The world's word 'naphtha' comes from this Persian word.", "Le mot « naphta » des langues du monde vient de ce mot persan."],
+          ["چاه", "fa", "mp", "čāh", ""],
+          ["کشتی", "fa", "mp", "kištī", ""],
+          ["شمشیر", "fa", "mp", "šamšēr", ""],
+          ["تیر", "fa", "mp", "tigr", ""],
+          ["کمان", "fa", "mp", "kamān", ""],
+          ["نیزه", "fa", "mp", "nēzag", ""],
+          ["زره", "fa", "mp", "zrēh", ""],
+          ["سپاه", "fa", "mp", "spāh", ""],
+          ["ارتش", "fa", "mp", "arteštār", "", "ارتش از واژه‌ی پهلویِ «ارتشتار» به معنای جنگاور و رزمنده گرفته شده است.", "Arteš comes from the Middle Persian arteštār, warrior.", "Arteš vient du moyen-perse arteštār, le guerrier."],
+          ["خدا", "fa", "mp", "xwadāy", "", "خدا از پهلویِ «خوتای» به معنای سرور و فرمانروا آمده و ریشه‌ای پارسی دارد.", "Xodā comes from Middle Persian xwadāy, lord and master — Persian at the root.", "Xodā vient du moyen-perse xwadāy, seigneur et maître : persan à la racine."],
+          ["نماز", "fa", "av", "nəmaŋh", "", "برخلاف پندار همگانی، نماز واژه‌ای پارسی است؛ در اوستا «نمنگه» به معنای نیایش و سر فرود آوردن آمده است.", "Contrary to a common belief, namāz is Persian: in the Avesta, nəmaŋh means reverence and prayer.", "Contrairement à une idée répandue, namāz est persan : dans l'Avesta, nəmaŋh signifie révérence et prière."],
+          ["روزه", "fa", "mp", "rōzag", ""],
+          ["دین", "fa", "av", "daēnā", ""],
+          ["بهشت", "fa", "av", "vahišta", "", "بهشت از اوستاییِ «وهیشته» به معنای «بهترین» است؛ یعنی بهترین جای.", "Behešt comes from Avestan vahišta, 'the best' — the best of places.", "Behešt vient de l'avestique vahišta, « le meilleur » : le meilleur des lieux."],
+          ["دوزخ", "fa", "mp", "dušox", ""],
+          ["فرشته", "fa", "mp", "frēštag", "", "فرشته در پهلوی «فریشتگ» یعنی فرستاده‌شده و پیام‌آور است.", "In Middle Persian, frēštag means 'one who is sent' — a messenger.", "En moyen-perse, frēštag signifie « l'envoyé », le messager."],
+          ["جشن", "fa", "av", "yasna", "", "جشن از اوستاییِ «یسنا» به معنای نیایش و ستایش آمده است.", "Jašn comes from Avestan yasna, worship and praise.", "Jašn vient de l'avestique yasna, culte et louange."],
+          ["سپاس", "fa", "mp", "spās", ""],
+          ["درود", "fa", "mp", "drōd", ""],
+          ["بدرود", "fa", "mp", "padrōd", ""],
+          ["آفرین", "fa", "mp", "āfrīn", ""],
+          ["فرمان", "fa", "mp", "framān", ""],
+          ["دستور", "fa", "mp", "dastwar", ""],
+          ["پیمان", "fa", "mp", "paymān", ""],
+          ["سوگند", "fa", "mp", "sōgand", ""],
+          ["گناه", "fa", "mp", "wināh", ""],
+          ["دروغ", "fa", "mp", "drōγ", ""],
+          ["ایران", "fa", "mp", "Ērān", "", "نام کشور ما از پهلویِ «ایران» به معنای سرزمین آریاییان است.", "The name of our country, from Middle Persian Ērān: the land of the Aryans.", "Le nom de notre pays, du moyen-perse Ērān : la terre des Aryens."],
+          ["پارسی", "fa", "mp", "Pārsīg", "", "پارسی یعنی «از پارس»؛ زبان ما نامش را از سرزمین پارس (فارس) گرفته است.", "Pārsī means 'of Pārs': our language is named after the land of Pārs (Fārs).", "Pārsī signifie « de Pārs » : notre langue porte le nom de la terre de Pārs (Fārs)."],
+          ["گذرنامه", "fa", "nw", "gozar + nāme (گذر + نامه)", "", "گذرنامه واژه‌ای ساخته‌ی پارسی است و برابر «پاسپورت» به کار می‌رود.", "Gozarnāme is a Persian-made word, the native counterpart of 'passport'.", "Gozarnāme est un mot formé en persan, l'équivalent indigène de « passeport »."],
+          ["دوربین", "fa", "nw", "dūr + bīn (دور + بین)", "", "دوربین از «دور» و «بین» (از دیدن) ساخته شده است.", "Dūrbīn joins dūr (far) and bīn (seeing, from dīdan, to see).", "Dūrbīn joint dūr (loin) et bīn (qui voit, de dīdan)."],
+          ["رایانه", "fa", "nw", "rāy + -āne (رای + ـانه)", "", "رایانه واژه‌ای نوساخته‌ی پارسی است که برابر «کامپیوتر» ساخته شد.", "Rāyāne is a modern Persian coinage, made as the native word for 'computer'.", "Rāyāne est un néologisme persan, créé comme équivalent indigène d'« ordinateur »."],
+          ["خرگوش", "fa", "nw", "xar + gūš (خر + گوش)", "", "خرگوش از «خر» و «گوش» ساخته شده است؛ جانوری با گوش‌های دراز چون خر.", "Xargūš joins xar (donkey) and gūš (ear): the animal with long, donkey-like ears.", "Xargūš joint xar (âne) et gūš (oreille) : l'animal aux longues oreilles d'âne."],
+          ["آتشفشان", "fa", "nw", "ātaš + fešān (آتش + فشان)", "", "آتشفشان از «آتش» و «فشان» (از فشاندن) ساخته شده است.", "Ātašfešān joins ātaš (fire) and fešān (spewing, from fešāndan).", "Ātašfešān joint ātaš (feu) et fešān (qui jaillit, de fešāndan)."],
+          ["زمین‌لرزه", "fa", "nw", "zamīn + larze (زمین + لرزه)", ""],
+          ["سیب‌زمینی", "fa", "nw", "sīb + zamīnī (سیب + زمینی)", "", "وقتی سیب‌زمینی از آمریکا به ایران رسید، مردم آن را «سیبِ زمینی» نامیدند؛ نامی ساخته‌ی خود زبان پارسی.", "When the potato reached Iran from the Americas, people named it sīb-e zamīnī, 'the apple of the earth' — a name made within Persian.", "Quand la pomme de terre arriva d'Amérique, on la nomma sīb-e zamīnī, « pomme de la terre » : un nom formé en persan même."],
+          ["گوجه‌فرنگی", "fa", "nw", "gouje + farangī (گوجه + فرنگی)", "", "«فرنگی» در این نام یعنی اروپایی؛ گوجه از راه اروپا به ایران رسید و این نام پارسی را گرفت.", "Farangī here means 'European': the tomato reached Iran by way of Europe and took this Persian name.", "Farangī signifie ici « européen » : la tomate arriva par l'Europe et reçut ce nom persan."],
+          ["هندوانه", "fa", "nw", "hend + vāne (هند + وانه)", "", "هندوانه یعنی میوه‌ی سرزمین هند؛ نامی که در خود زبان پارسی ساخته شده است.", "Hendevāne means 'the fruit of India' — a name made within Persian.", "Hendevāne signifie « le fruit de l'Inde » : un nom formé en persan même."],
+          ["دارچین", "fa", "nw", "dār + Čīn (دار + چین)", "", "دارچین یعنی «چوبِ چین»؛ ادویه‌ای که از راه چین می‌رسید.", "Dārčīn means 'the wood of China' — the spice that arrived by way of China.", "Dārčīn signifie « le bois de Chine » : l'épice qui arrivait par la Chine."],
+          ["شترمرغ", "fa", "nw", "šotor + morğ (شتر + مرغ)", "", "شترمرغ از «شتر» و «مرغ» ساخته شده است؛ پرنده‌ای بزرگ چون شتر.", "Šotormorğ joins šotor (camel) and morğ (bird): the bird as large as a camel.", "Šotormorğ joint šotor (chameau) et morğ (oiseau) : l'oiseau grand comme un chameau."],
+          ["پسته", "fa", "mp", "pistag", "", "نام پسته از فارسی به زبان‌های جهان رفت؛ «pistachio» در انگلیسی از همین واژه است.", "The name pistag travelled from Persian into the world's languages; English 'pistachio' comes from it.", "Le nom pistag est passé du persan aux langues du monde ; l'anglais « pistachio » en vient."],
+          ["پنیر", "fa", "mp", "panīr", "", "«paneer» در زبان هندی، نام پنیر آن سرزمین، از همین واژه‌ی پارسی آمده است.", "Hindi 'paneer', the cheese of India, comes from this Persian word.", "Le « paneer » hindi, le fromage de l'Inde, vient de ce mot persan."],
+          ["ماست", "fa", "mp", "māst", ""],
+          ["گندم", "fa", "mp", "gandum", ""],
+          ["انگور", "fa", "mp", "angūr", ""],
+          ["سیب", "fa", "mp", "sēb", ""],
+          ["میوه", "fa", "mp", "mēwag", ""],
+          ["خرما", "fa", "mp", "xurmā", ""],
+          ["گردو", "fa", "mp", "gōz", ""],
+          ["بادام", "fa", "mp", "wādām", ""],
+          ["آفتاب", "fa", "mp", "āftāb", ""],
+          ["مهتاب", "fa", "mp", "māhtāb", ""],
+          ["سایه", "fa", "mp", "sāyag", ""],
+          ["سپیده", "fa", "mp", "spēdag", ""],
+          ["مروارید", "fa", "mp", "murwārīd", "", "مروارید از فارسی به عربی و زبان‌های دیگر هم رفت.", "Murwārīd also passed from Persian into Arabic and other languages.", "Murwārīd est aussi passé du persan à l'arabe et à d'autres langues."],
+          ["آهن", "fa", "mp", "āhan", ""],
+          ["شیشه", "fa", "mp", "šīšag", ""],
+          ["گچ", "fa", "mp", "gač", ""],
+          ["کتاب", "ar", "", "kitāb", "نامه"],
+          ["قلم", "ar", "", "qalam", "", "قلم ریشه‌ای دورتر هم دارد: یونانیِ kalamos که از راه زبان‌های سامی به عربی رسید.", "Qalam has an older root still: Greek kalamos, which reached Arabic through the Semitic languages.", "Qalam a une racine plus ancienne : le grec kalamos, parvenu à l'arabe par les langues sémitiques."],
+          ["مدرسه", "ar", "", "madrasa", "آموزشگاه"],
+          ["علم", "ar", "", "ʿilm", "دانش"],
+          ["وقت", "ar", "", "waqt", "گاه"],
+          ["دنیا", "ar", "", "dunyā", "جهان"],
+          ["سلام", "ar", "", "salām", "درود"],
+          ["خداحافظ", "ar", "", "ḥāfeẓ (حافظ)", "بدرود", "خداحافظ کوتاه‌شده‌ی «خدا حافظت باد» است و «حافظ» واژه‌ای عربی است.", "Xodāhāfez is short for 'may God be your guardian' — and ḥāfez is an Arabic word.", "Xodāhāfez abrège « que Dieu te garde » — et ḥāfez est un mot arabe."],
+          ["ممنون", "ar", "", "mamnūn", "سپاس"],
+          ["متشکرم", "ar", "", "mutašakkir", "سپاسگزارم"],
+          ["لطفاً", "ar", "", "luṭfan", ""],
+          ["قلب", "ar", "", "qalb", "دل"],
+          ["عقل", "ar", "", "ʿaql", "خرد"],
+          ["فکر", "ar", "", "fikr", "اندیشه"],
+          ["خبر", "ar", "", "xabar", "آگاهی"],
+          ["حرف", "ar", "", "ḥarf", "سخن"],
+          ["سوال", "ar", "", "suʾāl", "پرسش"],
+          ["جواب", "ar", "", "ǰawāb", "پاسخ"],
+          ["شروع", "ar", "", "šurūʿ", "آغاز"],
+          ["قیمت", "ar", "", "qīma", "بها"],
+          ["حساب", "ar", "", "ḥisāb", "شمار"],
+          ["عدد", "ar", "", "ʿadad", "شماره"],
+          ["صفر", "ar", "", "ṣifr", "", "واژه‌های zero و cipher در زبان‌های اروپا از همین «صفر» عربی آمده‌اند.", "Europe's 'zero' and 'cipher' both come from this Arabic ṣifr.", "Le « zéro » et le « chiffre » de l'Europe viennent tous deux de ce ṣifr arabe."],
+          ["هوا", "ar", "", "hawāʾ", ""],
+          ["صورت", "ar", "", "ṣūra", "چهره"],
+          ["بدن", "ar", "", "badan", "تن"],
+          ["لباس", "ar", "", "libās", "جامه"],
+          ["غذا", "ar", "", "ġiḏāʾ", "خوراک"],
+          ["قهوه", "ar", "", "qahwa", ""],
+          ["صابون", "ar", "", "ṣābūn", "", "صابون ریشه‌ای دورتر هم دارد و از لاتینیِ sapo آمده است.", "Ṣābūn has an older root as well: Latin sapo.", "Ṣābūn a aussi une racine plus ancienne : le latin sapo."],
+          ["حمام", "ar", "", "ḥammām", "گرمابه"],
+          ["مسجد", "ar", "", "masǰid", "نیایشگاه"],
+          ["کلیسا", "ar", "", "kanīsa", "", "کلیسا از راه سریانی از یونانیِ ekklēsia به معنای گردهمایی آمده است.", "Kanīsa came through Syriac from Greek ekklēsia, the assembly.", "Kanīsa est venu par le syriaque du grec ekklēsia, l'assemblée."],
+          ["قانون", "ar", "", "qānūn", "", "قانون ریشه‌اش یونانیِ kanōn است که از راه عربی به فارسی رسید.", "Qānūn's root is Greek kanōn, which reached Persian through Arabic.", "La racine de qānūn est le grec kanōn, parvenu au persan par l'arabe."],
+          ["تاریخ", "ar", "", "tārīx", ""],
+          ["فلسفه", "ar", "", "falsafa", "", "فلسفه از یونانیِ philosophia به معنای دوستداری دانش است که از راه عربی به فارسی آمد.", "Falsafa is Greek philosophia, 'love of wisdom', which reached Persian through Arabic.", "Falsafa est le grec philosophia, « amour de la sagesse », parvenu au persan par l'arabe."],
+          ["موسیقی", "ar", "", "mūsīqā", "", "موسیقی از یونانیِ mousikē از راه عربی به فارسی رسید.", "Mūsīqā is Greek mousikē, which reached Persian through Arabic.", "Mūsīqā est le grec mousikē, parvenu au persan par l'arabe."],
+          ["جغرافیا", "ar", "", "ǰuġrāfiyā", "", "جغرافیا از یونانیِ geōgraphia از راه عربی آمده است.", "Joġrāfiyā is Greek geōgraphia, arrived through Arabic.", "Joġrāfiyā est le grec geōgraphia, venu par l'arabe."],
+          ["ساعت", "ar", "", "sāʿa", ""],
+          ["دقیقه", "ar", "", "daqīqa", ""],
+          ["قرن", "ar", "", "qarn", "سده"],
+          ["صبح", "ar", "", "ṣubḥ", "بامداد"],
+          ["ظهر", "ar", "", "ẓuhr", "نیمروز"],
+          ["عصر", "ar", "", "ʿaṣr", "پسین"],
+          ["غروب", "ar", "", "ġurūb", "شامگاه"],
+          ["شمال", "ar", "", "šamāl", ""],
+          ["جنوب", "ar", "", "ǰanūb", ""],
+          ["شرق", "ar", "", "šarq", "خاور"],
+          ["غرب", "ar", "", "ġarb", "باختر"],
+          ["ساحل", "ar", "", "sāḥil", "کرانه"],
+          ["جزیره", "ar", "", "ǰazīra", "آبخوست"],
+          ["قله", "ar", "", "qulla", "چکاد"],
+          ["غار", "ar", "", "ġār", "اشکفت"],
+          ["صحرا", "ar", "", "ṣaḥrāʾ", "بیابان"],
+          ["عطر", "ar", "", "ʿiṭr", ""],
+          ["شمع", "ar", "", "šamʿ", ""],
+          ["برق", "ar", "", "barq", "تندر", "برق در عربی به معنای آذرخش است؛ برابر پارسی‌اش «تندر» است.", "Barq in Arabic means lightning; its Persian counterpart is tundar (تندر).", "Barq signifie l'éclair en arabe ; son équivalent persan est tundar (تندر)."],
+          ["طوفان", "ar", "", "ṭūfān", "", "طوفان ریشه‌ای دورتر هم دارد: یونانیِ typhōn.", "Ṭūfān has an older root as well: Greek typhōn.", "Ṭūfān a aussi une racine plus ancienne : le grec typhōn."],
+          ["زلزله", "ar", "", "zalzala", "زمین‌لرزه"],
+          ["عکس", "ar", "", "ʿaks", "نگاره"],
+          ["صدا", "ar", "", "ṣadā", "آوا"],
+          ["جاده", "ar", "", "ǰādda", "راه"],
+          ["سد", "ar", "", "sadd", "بند"],
+          ["قنات", "ar", "", "qanāt", "کاریز", "فن قنات از خود ایران است، ولی نام «قنات» از عربی آمده است؛ نام پارسی‌اش «کاریز» است.", "The qanat technique is Iran's own, but the name qanāt came from Arabic; its Persian name is kārīz.", "La technique du qanat est iranienne, mais le nom qanāt vient de l'arabe ; son nom persan est kārīz."],
+          ["طلا", "ar", "", "ṭalā", "زر"],
+          ["نقره", "ar", "", "nuqra", "سیم"],
+          ["درس", "ar", "", "dars", ""],
+          ["امتحان", "ar", "", "imtiḥān", "آزمون"],
+          ["نمره", "ar", "", "numra", ""],
+          ["مداد", "ar", "", "midād", ""],
+          ["شعر", "ar", "", "šiʿr", "چکامه"],
+          ["قصه", "ar", "", "qiṣṣa", "داستان"],
+          ["ادب", "ar", "", "adab", ""],
+          ["عشق", "ar", "", "ʿišq", "مهر"],
+          ["محبت", "ar", "", "maḥabba", "دوستی"],
+          ["صلح", "ar", "", "ṣulḥ", "آشتی"],
+          ["عدالت", "ar", "", "ʿadāla", "دادگری"],
+          ["ظلم", "ar", "", "ẓulm", "ستم"],
+          ["عسل", "ar", "", "ʿasal", "انگبین"],
+          ["موز", "ar", "", "mawz", ""],
+          ["فندق", "ar", "", "funduq", "", "فندق ریشه‌اش یونانی است و از راه عربی به فارسی رسیده است.", "Funduq's root is Greek; it reached Persian through Arabic.", "La racine de funduq est grecque ; il est parvenu au persan par l'arabe."],
+          ["ریحان", "ar", "", "rayḥān", ""],
+          ["نعناع", "ar", "", "naʿnāʿ", ""],
+          ["عدس", "ar", "", "ʿadas", ""],
+          ["ذرت", "ar", "", "ḏura", ""],
+          ["عنکبوت", "ar", "", "ʿankabūt", "تارتنک"],
+          ["عقاب", "ar", "", "ʿuqāb", ""],
+          ["صدف", "ar", "", "ṣadaf", ""],
+          ["دولت", "ar", "", "dawla", ""],
+          ["حق", "ar", "", "ḥaqq", ""],
+          ["حتماً", "ar", "", "ḥatman", ""],
+          ["اصلاً", "ar", "", "aṣlan", ""],
+          ["تبریک", "ar", "", "tabrīk", "شادباش"],
+          ["تسلیت", "ar", "", "tasliya", "دلداری"],
+          ["سفره", "ar", "", "sufra", ""],
+          ["بوقلمون", "ar", "", "bū qalamūn", "", "بوقلمون در آغاز نام آفتاب‌پرست بوده و ریشه‌ای یونانی دارد که از راه عربی به فارسی رسید.", "Būqalamūn first named the chameleon; its root is Greek and reached Persian through Arabic.", "Būqalamūn nommait d'abord le caméléon ; sa racine est grecque, parvenue par l'arabe."],
+          ["چاقو", "tr", "", "çakı", ""],
+          ["قاشق", "tr", "", "kaşık", ""],
+          ["قالی", "tr", "", "halı", ""],
+          ["اردک", "tr", "", "ördek", ""],
+          ["غنچه", "tr", "", "gonca", ""],
+          ["باتلاق", "tr", "", "bataklık", ""],
+          ["اتاق", "tr", "", "otağ", "", "اتاق در آغاز «اُتاغ» بوده است؛ به معنای چادر و خیمه‌ی بزرگ.", "Atāq was otağ at first: a great tent or pavilion.", "Atāq fut d'abord otağ : une grande tente, un pavillon."],
+          ["ماشین", "fr", "", "machine", "خودرو"],
+          ["تلویزیون", "fr", "", "télévision", ""],
+          ["تلفن", "fr", "", "téléphone", ""],
+          ["رادیو", "fr", "", "radio", ""],
+          ["اتوبوس", "fr", "", "autobus", ""],
+          ["هتل", "fr", "", "hôtel", "مهمان‌سرا"],
+          ["رستوران", "fr", "", "restaurant", "غذاخوری"],
+          ["سینما", "fr", "", "cinéma", ""],
+          ["تئاتر", "fr", "", "théâtre", "نمایش‌خانه"],
+          ["موزه", "fr", "", "musée", ""],
+          ["بانک", "fr", "", "banque", ""],
+          ["بلیط", "fr", "", "billet", ""],
+          ["آدرس", "fr", "", "adresse", "نشانی"],
+          ["آپارتمان", "fr", "", "appartement", ""],
+          ["کراوات", "fr", "", "cravate", ""],
+          ["کلاس", "fr", "", "classe", ""],
+          ["ویزا", "fr", "", "visa", "روادید"],
+          ["پاسپورت", "fr", "", "passeport", "گذرنامه"],
+          ["تاکسی", "fr", "", "taxi", ""],
+          ["گاز", "fr", "", "gaz", ""],
+          ["سیمان", "fr", "", "ciment", ""],
+          ["بتن", "fr", "", "béton", ""],
+          ["آسفالت", "fr", "", "asphalte", ""],
+          ["مبل", "fr", "", "meuble", ""],
+          ["دوش", "fr", "", "douche", ""],
+          ["سوپ", "fr", "", "soupe", ""],
+          ["سالاد", "fr", "", "salade", ""],
+          ["شکلات", "fr", "", "chocolat", "", "شکلات خود ریشه‌ای دورتر دارد؛ از زبان ناهواتلِ مردم بومی آمریکا (xocolātl) به اروپا رفت.", "Chocolate itself has an older root: Nahuatl xocolātl, from the Indigenous peoples of the Americas.", "Le chocolat a lui-même une racine plus ancienne : le nahuatl xocolātl, des peuples autochtones d'Amérique."],
+          ["مرسی", "fr", "", "merci", "سپاس"],
+          ["کامپیوتر", "en", "", "computer", "رایانه"],
+          ["اینترنت", "en", "", "internet", ""],
+          ["موبایل", "en", "", "mobile", "تلفن همراه"],
+          ["ایمیل", "en", "", "e-mail", "رایانامه"],
+          ["فیلم", "en", "", "film", ""],
+          ["کت", "en", "", "coat", ""],
+          ["فوتبال", "en", "", "football", ""],
+          ["بنزین", "de", "", "Benzin", ""],
+          ["استکان", "ru", "", "stakan (стакан)", ""],
+          ["سماور", "ru", "", "samovar (самовар)", "", "سماور در روسی یعنی «خودجوش»؛ از «خود» و «جوشیدن» ساخته شده است.", "Samovar in Russian means 'self-boiler': sam (self) and varit (to boil).", "Samovar signifie en russe « qui bout tout seul » : sam (soi-même) et varit (bouillir)."],
+          ["شکر", "sa", "", "śarkarā", "", "شکر از راه فارسی میانه (šakar) آمده است؛ «sugar» در انگلیسی هم از همین ریشه است.", "Šakar arrived through Middle Persian; English 'sugar' comes from the same root.", "Šakar est venu par le moyen-perse ; l'anglais « sugar » vient de la même racine."],
+          ["برنج", "sa", "", "vrīhi", "", "برنج از راه فارسی میانه (brinj) از سانسکریت آمده است.", "Berenj came from Sanskrit through Middle Persian brinj.", "Berenj vient du sanskrit par le moyen-perse brinj."],
+          ["نارنج", "sa", "", "nāraṅga", "", "نارنج از فارسی به عربی و سپس به زبان‌های اروپا رفت؛ «orange» در انگلیسی و فرانسوی از همین واژه است.", "Nārenj travelled from Persian into Arabic and then Europe; 'orange' comes from this word.", "Nārenj est passé du persan à l'arabe puis à l'Europe ; « orange » vient de ce mot."],
+          ["جنگل", "sa", "", "jaṅgala", "بیشه"],
+          ["فلفل", "sa", "", "pippalī", "", "فلفل از راه فارسی میانه (pilpil) آمده است؛ «pepper» در انگلیسی هم از همین ریشه است.", "Felfel came through Middle Persian pilpil; English 'pepper' shares the root.", "Felfel est venu par le moyen-perse pilpil ; l'anglais « pepper » partage la racine."],
+          ["زنجبیل", "sa", "", "śṛṅgavera", "", "زنجبیل از راه فارسی میانه (šangawēr) از سانسکریت آمده است.", "Zanjebīl came from Sanskrit through Middle Persian šangawēr.", "Zanjebīl vient du sanskrit par le moyen-perse šangawēr."],
+          ["بادمجان", "sa", "", "vātiṅgaṇa", "", "بادمجان از راه فارسی میانه (bādingān) از سانسکریت آمده است.", "Bādemjān came from Sanskrit through Middle Persian bādingān.", "Bādemjān vient du sanskrit par le moyen-perse bādingān."],
+          ["قرمز", "sa", "", "kṛmija", "سرخ", "قرمز یعنی «ساخته‌ی کرم»؛ نام کرمی است که رنگ سرخ از آن می‌گرفتند و این واژه از راه عربی (qirmiz) به فارسی رسید.", "Qermez means 'made by the worm' — the insect that gave the red dye; the word reached Persian through Arabic qirmiz.", "Qermez signifie « fait par le ver », l'insecte de la teinture rouge ; le mot vint par l'arabe qirmiz."],
+          ["مشک", "sa", "", "muṣka", "", "مشک از راه فارسی میانه (mušk) آمد و از فارسی به زبان‌های جهان رفت؛ «musk» در انگلیسی از همین است.", "Mošk came through Middle Persian mušk and spread from Persian to the world; English 'musk' is from it.", "Mošk est venu par le moyen-perse mušk et s'est répandu du persan au monde ; l'anglais « musk » en vient."],
+          ["طوطی", "sa", "", "totā", "", "طوطی از زبان هندی (totā) آمده است.", "Ṭūṭī comes from Hindi totā.", "Ṭūṭī vient du hindi totā."],
+          ["دفتر", "gr", "", "diphthéra", "", "دفتر وام‌واژه‌ای بسیار کهن است؛ در یونانی به معنای «پوستِ آماده‌ی نوشتن» بود و از راه سریانی و پهلوی (daftar) به فارسی رسید.", "Daftar is a very old loan: in Greek it meant a prepared skin for writing, and it reached Persian through Aramaic and Middle Persian daftar.", "Daftar est un emprunt très ancien : en grec, « peau préparée pour écrire », parvenu par l'araméen et le moyen-perse daftar."],
+          ["کلید", "gr", "", "kleis", "", "کلید هم وام‌واژه‌ای کهن است که از راه سریانی و پهلوی (kilīd) وارد فارسی شد.", "Kelīd is another ancient loan, which entered Persian through Aramaic and Middle Persian kilīd.", "Kelīd est un autre emprunt ancien, entré par l'araméen et le moyen-perse kilīd."],
+          ["لنگر", "gr", "", "ankȳra", "", "لنگر از راه فارسی میانه (langar) از یونانی آمده است.", "Langar came from Greek through Middle Persian langar.", "Langar vient du grec par le moyen-perse langar."],
+          ["نرگس", "gr", "", "narkissos", "", "نرگس از راه فارسی میانه (nargis) از یونانی آمده است.", "Narges came from Greek through Middle Persian nargis.", "Narges vient du grec par le moyen-perse nargis."],
+          ["گیلاس", "gr", "", "kerasós", "", "گیلاس از راه ترکی (kiraz) از یونانی آمده است.", "Gīlās came from Greek by way of Turkish kiraz.", "Gīlās vient du grec par le turc kiraz."],
+          ["میز", "pt", "", "mesa", "", "میز در روزگار صفوی از زبان پرتغالی وارد فارسی شد.", "Mīz entered Persian from Portuguese in the Safavid age.", "Mīz est entré dans le persan depuis le portugais à l'époque safavide."],
+          ["ویلا", "it", "", "villa", ""],
+          ["پیتزا", "it", "", "pizza", ""],
+          ["چای", "zh", "", "chá (茶)", "", "چای از راه جاده‌ی ابریشم آمد و در بسیاری از زبان‌های جهان نامش از همین «چا»ی چینی است.", "Tea came along the Silk Road; in many of the world's languages its name comes from this Chinese chá.", "Le thé vint par la Route de la soie ; dans bien des langues du monde, son nom vient de ce chá chinois."]
+        ];
+
+        var section = document.getElementById("words");
+        var form = document.getElementById("wordsForm");
+        var input = document.getElementById("wordsInput");
+        var result = document.getElementById("wordsResult");
+        var grid = document.getElementById("wordsGrid");
+        var countEl = document.getElementById("wordsCount");
+        var tryBox = document.getElementById("wordsTry");
+        if (!section || !form || !input || !result || !grid) return;
+        var filter = "all";
+        var currentEntry = null;
+        var TRY = ["کتاب", "بازار", "سلام", "چای", "نماز", "خیابان", "میز", "قهوه"];
+
+        function lang() { var l = document.documentElement.lang; return UI[l] ? l : "fa"; }
+        function t() { return UI[lang()]; }
+        function esc(s) {
+          return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        }
+        function norm(s) {
+          return (s || "")
+            .replace(/[\u064B-\u0652\u0670]/g, "")
+            .replace(/\u064A/g, "\u06CC").replace(/\u0643/g, "\u06A9")
+            .replace(/\u0629/g, "\u0647").replace(/\u06C0/g, "\u0647")
+            .replace(/\u0624/g, "\u0648").replace(/[\u0625\u0623]/g, "\u0627").replace(/\u0622/g, "\u0627")
+            .replace(/[\s\u200C\u200D]/g, "")
+            .toLowerCase();
+        }
+        function faNum(n) { return String(n).replace(/[0-9]/g, function (d) { return "۰۱۲۳۴۵۶۷۸۹"[+d]; }); }
+
+        var byNorm = {};
+        for (var bi = 0; bi < WORDS.length; bi++) byNorm[norm(WORDS[bi][0])] = WORDS[bi];
+        function find(q) {
+          var n = norm(q);
+          if (!n) return null;
+          if (byNorm[n]) return byNorm[n];
+          var sfx = ["\u0647\u0627\u06CC", "\u0647\u0627", "\u0627\u062A", "\u06AF\u0627\u0646", "\u0627\u0646"];
+          for (var s = 0; s < sfx.length; s++) {
+            if (n.length > sfx[s].length && n.slice(n.length - sfx[s].length) === sfx[s]) {
+              var base = n.slice(0, n.length - sfx[s].length);
+              if (byNorm[base]) return byNorm[base];
+            }
+          }
+          return null;
+        }
+        function suggestions(q) {
+          var n = norm(q);
+          if (!n) return [];
+          var out = [];
+          for (var i = 0; i < WORDS.length && out.length < 6; i++) {
+            var wn = norm(WORDS[i][0]);
+            if (wn !== n && wn.indexOf(n) !== -1) out.push(WORDS[i]);
+          }
+          return out;
+        }
+        function extraFor(e) {
+          var L = lang();
+          return L === "en" ? (e[6] || "") : L === "fr" ? (e[7] || "") : (e[5] || "");
+        }
+        function noteFor(e) {
+          var u = t(), L = lang();
+          if (e[1] === "fa") {
+            var tpl = e[2] === "av" ? u.tAv : e[2] === "op" ? u.tOp : e[2] === "nw" ? u.tNw : u.tMp;
+            return tpl.replace("{r}", e[3] || "");
+          }
+          var s = u.tLoan.replace("{lang}", LANGS[e[1]][L]);
+          if (e[3]) s += u.tLoanR.replace("{r}", e[3]);
+          return s;
+        }
+        function badgeFor(e) {
+          var L = lang();
+          if (e[1] === "fa") return t().badgeFa;
+          if (L === "fr") return "Emprunt " + LANGS[e[1]].frB;
+          if (L === "en") return "Loanword from " + LANGS[e[1]].en;
+          return "وام‌واژه از زبان " + LANGS[e[1]].fa;
+        }
+        function showEntry(e, scroll) {
+          currentEntry = e;
+          var u = t();
+          var persian = e[1] === "fa";
+          var h = '<div class="wr-card">';
+          h += '<div class="wr-head"><span class="wr-word">' + esc(e[0]) + '</span><span class="wr-badge ' + (persian ? "persian" : "loan") + '">' + esc(badgeFor(e)) + "</span></div>";
+          h += '<p class="wr-note">' + esc(noteFor(e)) + "</p>";
+          h += '<div class="wr-rows">';
+          if (e[3]) {
+            var k = persian ? (e[2] === "nw" ? u.madeOf : u.rootOld) : u.rootOrig;
+            h += '<div class="wr-row"><span class="wr-k">' + esc(k) + '</span><span class="wr-v" dir="auto">' + esc(e[3]) + "</span></div>";
+          }
+          if (e[4]) h += '<div class="wr-row"><span class="wr-k">' + esc(u.eqLabel) + '</span><span class="wr-v">' + esc(e[4]) + "</span></div>";
+          h += "</div>";
+          var x = extraFor(e);
+          if (x) h += '<p class="wr-extra">' + esc(x) + "</p>";
+          h += "</div>";
+          result.innerHTML = h;
+          if (scroll) result.scrollIntoView({ block: "nearest" });
+        }
+        function showMiss(q) {
+          currentEntry = null;
+          var u = t();
+          var sugs = suggestions(q);
+          var h = '<div class="wr-card"><p class="wr-miss">' + esc(u.notFound) + "</p>";
+          if (sugs.length) {
+            h += '<div class="wr-sugs"><span class="try-label">' + esc(u.sugLabel) + "</span>";
+            for (var i = 0; i < sugs.length; i++)
+              h += '<button type="button" class="try-chip" data-word="' + esc(sugs[i][0]) + '">' + esc(sugs[i][0]) + "</button>";
+            h += "</div>";
+          }
+          h += "</div>";
+          result.innerHTML = h;
+        }
+        function renderTry() {
+          var h = '<span class="try-label">' + esc(t().tryLabel) + "</span>";
+          for (var i = 0; i < TRY.length; i++)
+            h += '<button type="button" class="try-chip" data-word="' + esc(TRY[i]) + '">' + esc(TRY[i]) + "</button>";
+          tryBox.innerHTML = h;
+        }
+        function renderGrid() {
+          var list = WORDS.slice().sort(function (a, b) { return a[0].localeCompare(b[0], "fa"); });
+          var h = "";
+          for (var i = 0; i < list.length; i++) {
+            var e = list[i];
+            if (filter === "fa" && e[1] !== "fa") continue;
+            if (filter === "loan" && e[1] === "fa") continue;
+            h += '<button type="button" class="wchip ' + (e[1] === "fa" ? "persian" : "loan") + '" data-word="' + esc(e[0]) + '"><i aria-hidden="true"></i>' + esc(e[0]) + "</button>";
+          }
+          grid.innerHTML = h;
+          countEl.textContent = (lang() === "fa" ? faNum(WORDS.length) : String(WORDS.length)) + " " + t().count;
+        }
+        function renderStatic() {
+          input.setAttribute("placeholder", t().placeholder);
+          renderTry();
+          renderGrid();
+          if (currentEntry) showEntry(currentEntry, false);
+        }
+
+        form.addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          var e = find(input.value);
+          if (e) showEntry(e, false);
+          else showMiss(input.value);
+        });
+        section.addEventListener("click", function (ev) {
+          var b = ev.target;
+          while (b && b !== section && !(b.getAttribute && b.getAttribute("data-word"))) b = b.parentNode;
+          if (b && b.getAttribute && b.getAttribute("data-word")) {
+            var e = find(b.getAttribute("data-word"));
+            if (e) { input.value = e[0]; showEntry(e, true); }
+          }
+        });
+        var fbtns = section.querySelectorAll("[data-words-filter]");
+        for (var f = 0; f < fbtns.length; f++) {
+          fbtns[f].addEventListener("click", function () {
+            filter = this.getAttribute("data-words-filter");
+            for (var j = 0; j < fbtns.length; j++) fbtns[j].classList.toggle("is-on", fbtns[j] === this);
+            renderGrid();
+          });
+        }
+        var langBtns = document.querySelectorAll("[data-lang-btn]");
+        for (var lb = 0; lb < langBtns.length; lb++)
+          langBtns[lb].addEventListener("click", function () { setTimeout(renderStatic, 0); });
+
+        renderStatic();
+        var first = find("بازار");
+        if (first) showEntry(first, false);
       })();
     </script>
     <script>
