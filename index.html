@@ -581,6 +581,131 @@
         .cal-today { padding: 1.2rem; }
       }
 
+
+      /* ---------- صندوقچه‌ی مهر (Sandoghche): sealed anonymous messages inside the calendar ---------- */
+      .sd-box {
+        background: var(--surface); border: 1.5px solid var(--gold-bright); border-radius: 18px;
+        box-shadow: inset 0 0 0 1px var(--surface), inset 0 0 0 2.5px var(--gold), var(--shadow);
+        padding: 1.3rem 1.4rem 1.5rem; margin-top: .8rem;
+      }
+      .sd-fig { margin: 0 0 1.1rem; }
+      .sd-fig img { width: 100%; height: auto; border: 1.5px solid var(--gold-bright); border-radius: 14px; }
+      .sd-kicker {
+        display: inline-block; background: var(--accent-soft); color: var(--accent);
+        border-radius: 999px; padding: .15rem .9rem; font-size: .85rem; font-weight: 800; margin-bottom: .6rem;
+      }
+      .sd-box h3 { margin: 0 0 .45rem; font-size: 1.45rem; font-weight: 900; line-height: 1.6; color: var(--ink); }
+      .sd-box h3 em { font-style: normal; color: var(--gold); }
+      .sd-intro { color: var(--ink-soft); margin: 0 0 .8rem; font-size: .99rem; line-height: 2; }
+      .sd-anon {
+        display: flex; gap: .6rem; align-items: flex-start;
+        background: color-mix(in srgb, var(--gold-bright) 14%, var(--surface));
+        border: 1px solid var(--gold-bright); border-radius: 14px; padding: .75rem 1rem; margin: 0 0 1.2rem;
+        font-size: .92rem; line-height: 1.95; color: var(--ink);
+      }
+      .sd-anon svg { flex: none; color: var(--gold); margin-top: .3rem; }
+      .sd-due {
+        border: 1.5px solid var(--gold-bright); border-radius: 14px; padding: .8rem 1rem; margin: 0 0 1.2rem;
+        background: linear-gradient(155deg, var(--court) 0%, var(--court-2) 100%); color: var(--court-ink);
+        font-weight: 800; line-height: 1.95;
+      }
+      .sd-step { margin: 0 0 1.25rem; }
+      .sd-step > b { display: block; font-size: 1.02rem; font-weight: 900; color: var(--accent); margin-bottom: .5rem; line-height: 1.7; }
+      .sd-text {
+        font: inherit; width: 100%; box-sizing: border-box; min-height: 7.5rem; resize: vertical;
+        border: 1.5px solid var(--line); border-radius: 14px; background: var(--bg); color: var(--ink);
+        padding: .7rem .9rem; font-size: 1rem; line-height: 2;
+        -webkit-user-select: text; user-select: text;
+      }
+      .sd-text:focus { outline: 2px solid var(--gold-bright); outline-offset: 1px; border-color: var(--gold); }
+      .sd-voice { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; margin-top: .7rem; }
+      .sd-rec-btn {
+        font: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: .5rem;
+        background: var(--surface); color: var(--accent); border: 1.5px solid var(--accent);
+        border-radius: 999px; padding: .3rem 1.2rem; min-height: 2.9rem; font-weight: 800; font-size: .97rem; line-height: 1.8;
+      }
+      .sd-rec-btn:hover { background: var(--accent-soft); }
+      .sd-rec-btn.recording { background: #a31621; border-color: #a31621; color: #fff; }
+      .sd-rec-dot { width: 11px; height: 11px; border-radius: 999px; background: #c1272d; flex: none; }
+      .sd-rec-btn.recording .sd-rec-dot { background: #fff; animation: sdPulse 1s ease-in-out infinite; }
+      @keyframes sdPulse { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+      @media (prefers-reduced-motion: reduce) { .sd-rec-btn.recording .sd-rec-dot { animation: none; } }
+      .sd-voice-note { color: var(--ink-soft); font-size: .86rem; }
+      .sd-voice-preview { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; margin-top: .7rem; }
+      .sd-voice-preview audio { flex: 1; min-width: 200px; height: 2.6rem; }
+      .sd-mini-btn {
+        font: inherit; cursor: pointer; background: var(--surface); color: var(--gold);
+        border: 1.5px solid var(--gold-bright); border-radius: 999px;
+        padding: .15rem 1rem; min-height: 2.5rem; font-size: .88rem; font-weight: 800; line-height: 1.9;
+      }
+      .sd-mini-btn:hover { background: var(--gold-bright); color: #1e3570; }
+      .sd-mini-btn.danger { color: #a31621; border-color: #d98a90; }
+      .sd-mini-btn.danger:hover { background: #a31621; color: #fff; }
+      .sd-chips { display: flex; gap: .5rem; flex-wrap: wrap; }
+      .sd-chip {
+        font: inherit; cursor: pointer; background: var(--surface-2); color: var(--ink);
+        border: 1.5px solid var(--line); border-radius: 999px;
+        padding: .25rem 1.1rem; min-height: 2.8rem; font-size: .95rem; font-weight: 800; line-height: 1.9;
+      }
+      .sd-chip:hover { border-color: var(--gold); }
+      .sd-chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+      .sd-custom { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; margin-top: .8rem; }
+      .sd-custom label { font-weight: 800; font-size: .93rem; }
+      .sd-custom input[type="date"] {
+        font: inherit; border: 1.5px solid var(--line); border-radius: 10px;
+        background: var(--bg); color: var(--ink); padding: .3rem .7rem; font-size: .95rem;
+        -webkit-user-select: text; user-select: text;
+      }
+      .sd-opens { margin: .9rem 0 0; color: var(--ink-soft); font-size: .95rem; line-height: 1.95; }
+      .sd-opens b { color: var(--gold); }
+      .sd-seal-row { text-align: center; margin-top: 1.3rem; }
+      .sd-seal-btn {
+        font: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: .55rem;
+        background: var(--gold-bright); color: #221a04; border: 1.5px solid var(--gold); border-radius: 999px;
+        padding: .4rem 2.2rem; min-height: 3.4rem; font-size: 1.12rem; font-weight: 900; line-height: 1.8;
+        box-shadow: 0 10px 24px rgba(143, 107, 20, .35);
+      }
+      .sd-seal-btn:hover { filter: brightness(1.06); }
+      .sd-status { text-align: center; margin: .8rem 0 0; font-size: .94rem; font-weight: 700; color: #a31621; line-height: 1.95; }
+      .sd-done {
+        margin-top: 1.3rem; border: 1.5px solid var(--gold-bright); border-radius: 16px;
+        background: color-mix(in srgb, var(--gold-bright) 13%, var(--surface)); padding: 1.1rem 1.2rem;
+      }
+      .sd-done h4 { margin: 0 0 .4rem; font-size: 1.15rem; font-weight: 900; color: var(--ink); line-height: 1.7; }
+      .sd-done p { margin: 0 0 1rem; color: var(--ink-soft); font-size: .95rem; line-height: 2; }
+      .sd-done-btns { display: flex; gap: .6rem; flex-wrap: wrap; }
+      .sd-done-btns .sd-seal-btn { min-height: 3rem; font-size: 1rem; padding: .3rem 1.6rem; }
+      .sd-mine { margin-top: 1.6rem; border-top: 1px dashed var(--line); padding-top: 1.2rem; }
+      .sd-mine h4 { margin: 0 0 .7rem; font-size: 1.12rem; font-weight: 900; color: var(--accent); line-height: 1.7; }
+      .sd-empty { color: var(--ink-soft); font-size: .94rem; margin: 0; line-height: 1.95; }
+      .sd-item {
+        border: 1px solid var(--line); border-radius: 14px; background: var(--bg);
+        padding: .9rem 1rem; margin-bottom: .7rem;
+      }
+      .sd-item.due { border-color: var(--gold-bright); box-shadow: inset 0 0 0 1px var(--gold-bright); }
+      .sd-item-head { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+      .sd-item-head svg { flex: none; color: var(--gold); }
+      .sd-item-kind { font-weight: 900; font-size: .97rem; }
+      .sd-item-when { color: var(--ink-soft); font-size: .87rem; line-height: 1.9; }
+      .sd-item-count { margin-inline-start: auto; font-weight: 800; color: var(--gold); font-size: .9rem; white-space: nowrap; }
+      .sd-item-body { margin-top: .7rem; }
+      .sd-item-body p {
+        margin: 0 0 .6rem; white-space: pre-wrap; line-height: 2; font-size: .99rem;
+        -webkit-user-select: text; user-select: text;
+      }
+      .sd-item-body audio { width: 100%; height: 2.6rem; margin-bottom: .6rem; }
+      .sd-item-btns { display: flex; gap: .55rem; flex-wrap: wrap; margin-top: .75rem; }
+      .sd-open-btn {
+        font: inherit; cursor: pointer; background: var(--gold-bright); color: #221a04;
+        border: 1.5px solid var(--gold); border-radius: 999px; padding: .2rem 1.5rem;
+        min-height: 2.8rem; font-size: .97rem; font-weight: 900; line-height: 1.9;
+      }
+      .sd-open-btn:hover { filter: brightness(1.06); }
+      .sd-keep { color: var(--ink-soft); font-size: .86rem; line-height: 1.95; margin: 1.1rem 0 0; }
+      @media (max-width: 560px) {
+        .sd-box { padding: 1.1rem 1rem 1.3rem; }
+        .sd-item-count { margin-inline-start: 0; }
+      }
       /* ---------- Section nav ---------- */
       .site-nav {
         max-width: 1080px; margin: 0 auto; padding: 0 1rem .8rem;
@@ -1922,7 +2047,7 @@
         <a href="#govahgiri" class="has-new" data-view-link="govahgiri"><span data-i18n="navGovahgiri">گواه‌گیری</span><span class="new-badge inline attn" data-new-for="govahgiri" data-i18n="newBadge">تازه</span></a>
         <a href="#schools-subscription" class="has-new" data-view-link="schools"><svg class="nav-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span data-i18n="navSchools">برای مدرسه‌ها</span><span class="new-badge inline attn" data-new-for="schools" data-i18n="newBadge">تازه</span></a>
         <a href="#history" data-view-link="history" data-i18n="navHistory">ایران از ابتدا</a>
-        <a href="#calendar" data-view-link="calendar" data-i18n="navCalendar">گاهشمار شاهنشاهی</a>
+        <a href="#calendar" class="has-new" data-view-link="calendar"><span data-i18n="navCalendar">گاهشمار شاهنشاهی</span><span class="new-badge inline attn" data-new-for="calendar" data-i18n="newBadge">تازه</span></a>
         <a href="#festivals-guide" class="has-new" data-view-link="festivals-guide"><span data-i18n="navFestivalsGuide">جشن‌های کهن ایرانی</span><span class="new-badge inline attn" data-new-for="festivals-guide" data-i18n="newBadge">تازه</span></a>
         <a href="#nights" data-view-link="nights" data-i18n="navNights">هزار و یک شب</a>
         <a href="#festivals" data-view-link="festivals" data-i18n="navFestivals">جشن‌های کهن</a>
@@ -2928,6 +3053,75 @@
               </div>
               <button type="button" class="per-add" id="perAddBtn" data-i18n="perAdd">افزودن</button>
             </div>
+          </div>
+        </div>
+        <div class="sd-box" id="sandoghche">
+          <figure class="sd-fig">
+            <img draggable="false" src="assets/sandoghche.webp" data-sd-alt="imgAlt" alt="نگاره‌ی مینیاتوری صندوقچه‌ای کهن با نقش بته‌جقه‌ی طلایی و نامه‌ای مهرشده، زیر ماه و خورشید بر زمینه‌ی آبی درباری" loading="lazy" />
+          </figure>
+          <span class="sd-kicker" data-sd="kicker">در دل گاهشمار</span> <span class="new-badge inline attn" data-new-key="calendar:sandoghche" data-i18n="newBadge">تازه</span>
+          <h3 data-sd="title">صندوقچه‌ی مهر — <em>پیامی برای آینده‌ی خودت</em></h3>
+          <p class="sd-intro" data-sd="intro">یک پیام برای خودت بنویس، یا با صدای خودت بگو؛ مهرش کن و بگو کی باز شود: یک هفته‌ی دیگر، یک ماه دیگر، یک سال دیگر، یا چند سال دیگر. آن روز که برسد، صندوقچه باز می‌شود و پیامت را دوباره می‌خوانی یا می‌شنوی — همان‌طور که امروز نوشته‌ای.</p>
+          <div class="sd-anon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.6" fill="currentColor" stroke="none"/></svg>
+            <span data-sd="anon">بی‌نام و ناشناس است: نه نام می‌خواهد، نه حساب کاربری. پیامت فقط روی همین گوشی یا دستگاه خودت می‌ماند و به هیچ‌کجا فرستاده نمی‌شود؛ هیچ‌کس — حتی صاحب این سایت — آن را نمی‌بیند.</span>
+          </div>
+          <div class="sd-due" id="sdDue" hidden></div>
+          <div class="sd-step">
+            <b data-sd="step1">۱ ـ پیامت را بنویس، یا ویس بگذار (یا هر دو)</b>
+            <label class="sd-voice-note" for="sdText" data-sd="writeLabel">پیام نوشتاری</label>
+            <textarea class="sd-text" id="sdText" maxlength="4000" data-sd-ph="writePh" placeholder="برای خودت در آینده بنویس… هر چه در دلت است، بی‌نام و بی‌ترس."></textarea>
+            <div class="sd-voice">
+              <button type="button" class="sd-rec-btn" id="sdRecBtn" aria-pressed="false">
+                <span class="sd-rec-dot" aria-hidden="true"></span>
+                <span id="sdRecLabel" data-sd="rec">ضبط ویس</span>
+                <span id="sdRecTime" hidden>۰:۰۰</span>
+              </button>
+              <span class="sd-voice-note" data-sd="voiceNote">ویس تا سه دقیقه؛ صدایت هم فقط روی دستگاه خودت می‌ماند.</span>
+            </div>
+            <div class="sd-voice-preview" id="sdVoicePreview" hidden>
+              <audio id="sdVoiceAudio" controls preload="metadata"></audio>
+              <button type="button" class="sd-mini-btn danger" id="sdVoiceDel" data-sd="voiceDel">پاک کردن ویس</button>
+            </div>
+          </div>
+          <div class="sd-step">
+            <b data-sd="step2">۲ ـ بگو کی باز شود</b>
+            <div class="sd-chips" id="sdChips" role="group" data-sd-aria="step2" aria-label="زمان باز شدن صندوقچه">
+              <button type="button" class="sd-chip" data-sd-delay="d7" aria-pressed="false" data-sd="w1">یک هفته‌ی دیگر</button>
+              <button type="button" class="sd-chip" data-sd-delay="m1" aria-pressed="true" data-sd="m1">یک ماه دیگر</button>
+              <button type="button" class="sd-chip" data-sd-delay="m3" aria-pressed="false" data-sd="m3">سه ماه دیگر</button>
+              <button type="button" class="sd-chip" data-sd-delay="m6" aria-pressed="false" data-sd="m6">شش ماه دیگر</button>
+              <button type="button" class="sd-chip" data-sd-delay="y1" aria-pressed="false" data-sd="y1">یک سال دیگر</button>
+              <button type="button" class="sd-chip" data-sd-delay="y2" aria-pressed="false" data-sd="y2">دو سال دیگر</button>
+              <button type="button" class="sd-chip" data-sd-delay="y3" aria-pressed="false" data-sd="y3">سه سال دیگر</button>
+              <button type="button" class="sd-chip" data-sd-delay="y5" aria-pressed="false" data-sd="y5">پنج سال دیگر</button>
+            </div>
+            <div class="sd-custom">
+              <label for="sdCustomDate" data-sd="custom">یا روزی دلخواه:</label>
+              <input type="date" id="sdCustomDate" />
+            </div>
+            <p class="sd-opens" id="sdOpens"></p>
+          </div>
+          <div class="sd-seal-row">
+            <button type="button" class="sd-seal-btn" id="sdSealBtn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.6" fill="currentColor" stroke="none"/></svg>
+              <span data-sd="seal">مهر کردن صندوقچه</span>
+            </button>
+            <p class="sd-status" id="sdStatus" role="status" aria-live="polite"></p>
+          </div>
+          <div class="sd-done" id="sdDone" hidden>
+            <h4 data-sd="doneTitle">صندوقچه مهر شد</h4>
+            <p id="sdDoneText"></p>
+            <div class="sd-done-btns">
+              <button type="button" class="sd-seal-btn" id="sdRemBtn" data-sd="addRem">یادآوری در تقویم گوشی</button>
+              <button type="button" class="sd-mini-btn" id="sdInstallBtn" data-sd="installCal">نصب گاهشمار روی گوشی</button>
+            </div>
+          </div>
+          <div class="sd-mine">
+            <h4 data-sd="myTitle">صندوقچه‌های من</h4>
+            <p class="sd-empty" id="sdEmpty" data-sd="empty">هنوز پیامی مهر نکرده‌ای. نخستین پیامت را برای آینده‌ی خودت بگذار.</p>
+            <div id="sdList"></div>
+            <p class="sd-keep" data-sd="keep">چون پیام فقط روی دستگاه خودت است، اگر گوشی‌ات عوض شود یا داده‌های مرورگر پاک شود، صندوقچه هم از بین می‌رود. برای همین گاهشمار را روی گوشی‌ات نصب کن و یادآوری تقویم را هم بیفزا تا آن روز، پیامت به یادت بیاید.</p>
           </div>
         </div>
         <div class="cal-guide">
@@ -10263,6 +10457,7 @@
           <p data-i18n="privacyP3">همه‌ی کتاب‌ها، نیایش‌ها، گاهشمار و عکس‌ها داخل خود اپلیکیشن هستن و صداها هم روی خود دستگاهت پخش می‌شن؛ برای خوندن و شنیدن، چیزی ازت گرفته نمی‌شه.</p>
           <p data-i18n="privacyP4">تنها راه پیوند، رایانامه‌ست: اگه خودت بهم رایانامه بزنی، فقط همون رایانامه و حرفی که نوشتی به دستم می‌رسه و بس.</p>
           <p data-i18n="privacyP5">در صفحه‌ی «حمایت مالی» پرداخت از راه PayPal انجام می‌شه و هیچ نشانی بانکی یا رایانامه‌ای اونجا نشون داده نمی‌شه.</p>
+          <p data-i18n="privacyP6">«صندوقچه‌ی مهر» در بخش گاهشمار هم همین‌طوره: پیام نوشتاری یا ویسی که مهر می‌کنی فقط روی گوشی یا دستگاه خودت می‌مونه و به هیچ‌کجا فرستاده نمی‌شه؛ نه من می‌بینمش، نه هیچ‌کس دیگه.</p>
           <a class="btn btn-accent" href="#contact" data-view-link="contact">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
             <span data-i18n="privacyBtn">پیوند با من</span>
@@ -14399,6 +14594,7 @@
           privacyP3: "All the books, prayers, the calendar and the photos live inside the app itself, and the voices play on your own device; nothing is taken from you in order to read or listen.",
           privacyP4: "The only way to reach me is email: if you email me yourself, only that email and the words you wrote reach me — nothing more.",
           privacyP5: "On the Support page, payment is made through PayPal, and no bank or email address is shown there.",
+          privacyP6: "The “Sandoghcheh of Mehr” in the calendar section is the same: the written message or voice note you seal stays only on your own phone or device and is sent nowhere; neither I nor anyone else ever sees it.",
           privacyBtn: "Contact me",
           footAbout: "A small, friendly shop in Toronto that has just got started; its products are the Lion and Sun pillbox hats (in stock) and metal pins of ancient Iran.",
           footContact: "Contact",
@@ -18212,6 +18408,7 @@
           privacyP3: "Tous les livres, les prières, le calendrier et les photos se trouvent dans l'application elle-même, et les voix sont lues sur votre propre appareil ; rien ne vous est demandé pour lire ou écouter.",
           privacyP4: "Le seul moyen de me joindre est le courriel : si vous m'écrivez vous-même, seuls ce courriel et les mots que vous avez écrits me parviennent — rien de plus.",
           privacyP5: "Sur la page Soutien, le paiement se fait par PayPal, et aucune coordonnée bancaire ni adresse courriel n'y est affichée.",
+          privacyP6: "Le « Sandoghcheh de Mehr » dans la section du calendrier, c'est pareil : le message écrit ou vocal que vous scellez reste uniquement sur votre téléphone ou votre appareil et n'est envoyé nulle part ; ni moi ni personne d'autre ne le voit.",
           privacyBtn: "Me contacter",
           footAbout: "Une petite boutique chaleureuse à Toronto qui vient de démarrer ; ses produits sont les chapeaux pillbox Lion et Soleil (en stock) et des broches en métal de l'Iran antique.",
           footContact: "Contact",
@@ -21088,6 +21285,619 @@
           notifyLangBtns[lb].addEventListener("click", function () { refreshNotifyUI(); });
         }
         refreshNotifyUI();
+      })();
+    </script>
+    <script>
+      /* ---------- صندوقچه‌ی مهر (Sandoghche) ----------
+         A sealed, anonymous message to your future self, living inside the
+         calendar so people install the calendar to keep it. There is no
+         server and no account: the written message and the voice recording
+         are stored only on the visitor's own device (IndexedDB, the same
+         origin for the main site and the standalone calendar page, so a
+         message sealed in one opens in the other). Nobody — not even the
+         site owner — ever receives it. The reminder is a real .ics file for
+         the phone's own calendar, exactly like the festival reminders,
+         plus a due notice here when the opening day has arrived. */
+      (function () {
+        var root = document.getElementById("sandoghche");
+        if (!root) return;
+
+        var SD = {
+          fa: {
+            imgAlt: "نگاره‌ی مینیاتوری صندوقچه‌ای کهن با نقش بته‌جقه‌ی طلایی و نامه‌ای مهرشده، زیر ماه و خورشید بر زمینه‌ی آبی درباری",
+            kicker: "در دل گاهشمار",
+            title: "صندوقچه‌ی مهر — <em>پیامی برای آینده‌ی خودت</em>",
+            intro: "یک پیام برای خودت بنویس، یا با صدای خودت بگو؛ مهرش کن و بگو کی باز شود: یک هفته‌ی دیگر، یک ماه دیگر، یک سال دیگر، یا چند سال دیگر. آن روز که برسد، صندوقچه باز می‌شود و پیامت را دوباره می‌خوانی یا می‌شنوی — همان‌طور که امروز نوشته‌ای.",
+            anon: "بی‌نام و ناشناس است: نه نام می‌خواهد، نه حساب کاربری. پیامت فقط روی همین گوشی یا دستگاه خودت می‌ماند و به هیچ‌کجا فرستاده نمی‌شود؛ هیچ‌کس — حتی صاحب این سایت — آن را نمی‌بیند.",
+            step1: "۱ ـ پیامت را بنویس، یا ویس بگذار (یا هر دو)",
+            writeLabel: "پیام نوشتاری",
+            writePh: "برای خودت در آینده بنویس… هر چه در دلت است، بی‌نام و بی‌ترس.",
+            rec: "ضبط ویس", stop: "پایان ضبط", voiceDel: "پاک کردن ویس",
+            voiceNote: "ویس تا سه دقیقه؛ صدایت هم فقط روی دستگاه خودت می‌ماند.",
+            micErr: "دسترسی به میکروفون داده نشد. در تنظیمات مرورگرت اجازه‌ی میکروفون را بده و دوباره بزن، یا پیامت را بنویس.",
+            noMic: "این مرورگر ضبط صدا را پشتیبانی نمی‌کند؛ پیامت را بنویس.",
+            step2: "۲ ـ بگو کی باز شود",
+            w1: "یک هفته‌ی دیگر", m1: "یک ماه دیگر", m3: "سه ماه دیگر", m6: "شش ماه دیگر",
+            y1: "یک سال دیگر", y2: "دو سال دیگر", y3: "سه سال دیگر", y5: "پنج سال دیگر",
+            custom: "یا روزی دلخواه:",
+            opensOn: "صندوقچه در این روز باز می‌شود: ",
+            seal: "مهر کردن صندوقچه",
+            needMsg: "نخست پیامی بنویس یا ویسی ضبط کن، بعد مهرش کن.",
+            pastDate: "روزی که برگزیدی گذشته است؛ روزی در آینده برگزین.",
+            errSave: "پیام نگه داشته نشد. شاید حافظه‌ی دستگاه پر است یا مرورگر اجازه نمی‌دهد؛ دوباره بزن.",
+            doneTitle: "صندوقچه مهر شد",
+            doneText: "پیامت مهر شد و تا روز باز شدنش بسته می‌ماند: {date}. حالا یادآوری را به تقویم گوشی‌ات بیفزا تا آن روز به یادت بیاید و بیایی صندوقچه را باز کنی.",
+            addRem: "یادآوری در تقویم گوشی",
+            installCal: "نصب گاهشمار روی گوشی",
+            myTitle: "صندوقچه‌های من",
+            empty: "هنوز پیامی مهر نکرده‌ای. نخستین پیامت را برای آینده‌ی خودت بگذار.",
+            keep: "چون پیام فقط روی دستگاه خودت است، اگر گوشی‌ات عوض شود یا داده‌های مرورگر پاک شود، صندوقچه هم از بین می‌رود. برای همین گاهشمار را روی گوشی‌ات نصب کن و یادآوری تقویم را هم بیفزا تا آن روز، پیامت به یادت بیاید.",
+            kindText: "پیام نوشتاری", kindVoice: "ویس", kindBoth: "پیام و ویس",
+            sealedOn: "مهر شده در ", opens: "باز می‌شود در ",
+            daysLeft: "{n} روز مانده", oneDay: "فردا باز می‌شود", dueToday: "امروز باز می‌شود",
+            openBtn: "باز کردن صندوقچه", opened: "باز شده",
+            del: "پاک کردن", delSure: "مطمئنی؟ پاک شود",
+            dueBanner: "صندوقچه‌ای برای امروز داری — روز باز شدنش رسیده است. پایین، در «صندوقچه‌های من» بازش کن.",
+            remTitle: "صندوقچه‌ی مهر باز می‌شود",
+            remDesc: "امروز روزی است که برای باز شدن صندوقچه‌ات در گاهشمار مهر ایران دخت برگزیده بودی. بیا پیامت را بخوان یا بشنو: https://www.mehrirandokht.com/#calendar"
+          },
+          en: {
+            imgAlt: "Persian miniature of an ancient chest with golden boteh motifs and a sealed letter, beneath the moon and sun on royal blue",
+            kicker: "Inside the calendar",
+            title: "The Sandoghcheh of Mehr — <em>a message to your future self</em>",
+            intro: "Write a message to yourself, or say it in your own voice; seal it and choose when it opens: in a week, a month, a year, or several years. When that day comes, the chest opens and you read or hear your message again — just as you left it today.",
+            anon: "It is nameless and anonymous: no name, no account. Your message stays only on this phone or device of yours and is sent nowhere; nobody — not even the owner of this site — ever sees it.",
+            step1: "1 — Write your message, or record a voice note (or both)",
+            writeLabel: "Written message",
+            writePh: "Write to your future self… whatever is in your heart, nameless and unafraid.",
+            rec: "Record a voice note", stop: "Stop recording", voiceDel: "Delete the voice note",
+            voiceNote: "Up to three minutes; your voice, too, stays only on your own device.",
+            micErr: "Microphone access was not allowed. Allow the microphone in your browser settings and tap again, or write your message.",
+            noMic: "This browser cannot record sound; please write your message.",
+            step2: "2 — Choose when it opens",
+            w1: "In one week", m1: "In one month", m3: "In three months", m6: "In six months",
+            y1: "In one year", y2: "In two years", y3: "In three years", y5: "In five years",
+            custom: "Or a day of your choosing:",
+            opensOn: "The chest will open on: ",
+            seal: "Seal the chest",
+            needMsg: "First write a message or record a voice note, then seal it.",
+            pastDate: "The day you chose has passed; choose a day in the future.",
+            errSave: "The message could not be kept. The device storage may be full, or the browser refused; please tap again.",
+            doneTitle: "The chest is sealed",
+            doneText: "Your message is sealed and stays closed until its opening day: {date}. Now add the reminder to your phone's calendar, so that day comes back to you and you return to open the chest.",
+            addRem: "Reminder in the phone calendar",
+            installCal: "Install the calendar on your phone",
+            myTitle: "My sealed chests",
+            empty: "You have not sealed a message yet. Leave your first message for your future self.",
+            keep: "Because the message lives only on your own device, if you change phones or clear the browser's data, the chest is gone too. That is why you should install the calendar on your phone and add the calendar reminder, so the message finds you again on its day.",
+            kindText: "Written message", kindVoice: "Voice note", kindBoth: "Message and voice",
+            sealedOn: "Sealed on ", opens: "Opens on ",
+            daysLeft: "{n} days to go", oneDay: "Opens tomorrow", dueToday: "Opens today",
+            openBtn: "Open the chest", opened: "Opened",
+            del: "Delete", delSure: "Are you sure? Delete it",
+            dueBanner: "You have a chest for today — its opening day has arrived. Open it below, under “My sealed chests”.",
+            remTitle: "Your Sandoghcheh of Mehr opens today",
+            remDesc: "Today is the day you chose for your sealed chest in the Mehr Iran Dokht calendar to open. Come and read or hear your message: https://www.mehrirandokht.com/#calendar"
+          },
+          fr: {
+            imgAlt: "Miniature persane d'un coffret ancien aux motifs dorés et d'une lettre scellée, sous la lune et le soleil sur fond bleu royal",
+            kicker: "Au cœur du calendrier",
+            title: "Le Sandoghcheh de Mehr — <em>un message à votre futur vous</em>",
+            intro: "Écrivez un message pour vous-même, ou dites-le de votre propre voix ; scellez-le et choisissez quand il s'ouvrira : dans une semaine, un mois, un an, ou plusieurs années. Ce jour-là, le coffret s'ouvrira et vous relirez ou réécouterez votre message — tel que vous l'avez laissé aujourd'hui.",
+            anon: "Il est sans nom et anonyme : ni nom, ni compte. Votre message reste uniquement sur ce téléphone ou cet appareil et n'est envoyé nulle part ; personne — pas même la propriétaire de ce site — ne le voit.",
+            step1: "1 — Écrivez votre message, ou enregistrez un message vocal (ou les deux)",
+            writeLabel: "Message écrit",
+            writePh: "Écrivez à votre futur vous… tout ce que vous avez sur le cœur, sans nom et sans crainte.",
+            rec: "Enregistrer un message vocal", stop: "Arrêter l'enregistrement", voiceDel: "Effacer le message vocal",
+            voiceNote: "Jusqu'à trois minutes ; votre voix aussi reste uniquement sur votre appareil.",
+            micErr: "L'accès au micro a été refusé. Autorisez le micro dans les réglages du navigateur et touchez à nouveau, ou écrivez votre message.",
+            noMic: "Ce navigateur ne peut pas enregistrer le son ; écrivez votre message.",
+            step2: "2 — Choisissez quand il s'ouvrira",
+            w1: "Dans une semaine", m1: "Dans un mois", m3: "Dans trois mois", m6: "Dans six mois",
+            y1: "Dans un an", y2: "Dans deux ans", y3: "Dans trois ans", y5: "Dans cinq ans",
+            custom: "Ou un jour de votre choix :",
+            opensOn: "Le coffret s'ouvrira le : ",
+            seal: "Sceller le coffret",
+            needMsg: "Écrivez d'abord un message ou enregistrez un message vocal, puis scellez-le.",
+            pastDate: "Le jour choisi est passé ; choisissez un jour à venir.",
+            errSave: "Le message n'a pas pu être gardé. La mémoire de l'appareil est peut-être pleine, ou le navigateur a refusé ; touchez à nouveau.",
+            doneTitle: "Le coffret est scellé",
+            doneText: "Votre message est scellé et restera fermé jusqu'à son jour d'ouverture : {date}. Ajoutez maintenant le rappel au calendrier de votre téléphone, pour que ce jour vous revienne et que vous reveniez ouvrir le coffret.",
+            addRem: "Rappel dans le calendrier du téléphone",
+            installCal: "Installer le calendrier sur le téléphone",
+            myTitle: "Mes coffrets scellés",
+            empty: "Vous n'avez pas encore scellé de message. Laissez votre premier message à votre futur vous.",
+            keep: "Parce que le message vit uniquement sur votre appareil, si vous changez de téléphone ou effacez les données du navigateur, le coffret disparaîtra aussi. C'est pourquoi il faut installer le calendrier sur votre téléphone et ajouter le rappel, pour que le message vous retrouve le jour venu.",
+            kindText: "Message écrit", kindVoice: "Message vocal", kindBoth: "Message et voix",
+            sealedOn: "Scellé le ", opens: "S'ouvre le ",
+            daysLeft: "Plus que {n} jours", oneDay: "S'ouvre demain", dueToday: "S'ouvre aujourd'hui",
+            openBtn: "Ouvrir le coffret", opened: "Ouvert",
+            del: "Effacer", delSure: "Êtes-vous sûr ? L'effacer",
+            dueBanner: "Vous avez un coffret pour aujourd'hui — son jour d'ouverture est arrivé. Ouvrez-le ci-dessous, dans « Mes coffrets scellés ».",
+            remTitle: "Votre Sandoghcheh de Mehr s'ouvre aujourd'hui",
+            remDesc: "Aujourd'hui est le jour que vous aviez choisi pour l'ouverture de votre coffret scellé dans le calendrier de Mehr Iran Dokht. Venez lire ou écouter votre message : https://www.mehrirandokht.com/#calendar"
+          }
+        };
+        var MONTHS = {
+          fa: ["فروردین", "اردیبهشت", "خرداد", "تیر", "امرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"],
+          en: ["Farvardin", "Ordibehesht", "Khordad", "Tir", "Amordad", "Shahrivar", "Mehr", "Aban", "Azar", "Dey", "Bahman", "Esfand"],
+          fr: ["Farvardin", "Ordibehesht", "Khordad", "Tir", "Amordad", "Shahrivar", "Mehr", "Aban", "Azar", "Dey", "Bahman", "Esfand"]
+        };
+        function lang() {
+          var l = document.documentElement.lang || "fa";
+          return SD[l] ? l : "fa";
+        }
+        function t(key) { return SD[lang()][key] || SD.fa[key] || key; }
+        function num(n) {
+          return lang() === "fa" ? Number(n).toLocaleString("fa-IR", { useGrouping: false }) : String(n);
+        }
+        function fmtDate(date) {
+          var l = lang();
+          var loc = l === "fa" ? "fa-IR" : l === "fr" ? "fr-FR" : "en-US";
+          var greg = new Intl.DateTimeFormat(l === "fa" ? "fa-IR-u-ca-gregory" : loc,
+            { day: "numeric", month: "long", year: "numeric" }).format(date);
+          try {
+            var parts = new Intl.DateTimeFormat("en-u-ca-persian",
+              { year: "numeric", month: "numeric", day: "numeric" }).formatToParts(date);
+            var py = 0, pm = 0, pd = 0;
+            for (var i = 0; i < parts.length; i++) {
+              if (parts[i].type === "year") py = parseInt(parts[i].value, 10);
+              if (parts[i].type === "month") pm = parseInt(parts[i].value, 10);
+              if (parts[i].type === "day") pd = parseInt(parts[i].value, 10);
+            }
+            if (py && pm && pd) {
+              var imp = num(pd) + " " + MONTHS[l][pm - 1] + " " + num(py + 1180) +
+                (l === "fa" ? " شاهنشاهی" : l === "fr" ? " impérial" : " Imperial");
+              var sol = num(pd) + " " + MONTHS[l][pm - 1] + " " + num(py) +
+                (l === "fa" ? " خورشیدی" : l === "fr" ? " solaire" : " Solar");
+              return imp + " · " + sol + " · " + greg + (l === "fa" ? " میلادی" : "");
+            }
+          } catch (e) {}
+          return greg;
+        }
+        function esc(s) {
+          return String(s == null ? "" : s)
+            .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+        }
+
+        /* ---------- Storage: IndexedDB on this device only ---------- */
+        function dbOpen() {
+          return new Promise(function (resolve, reject) {
+            if (!window.indexedDB) { reject(new Error("no-idb")); return; }
+            var req = indexedDB.open("mehr-sandoghche", 1);
+            req.onupgradeneeded = function () {
+              var db = req.result;
+              if (!db.objectStoreNames.contains("messages")) {
+                db.createObjectStore("messages", { keyPath: "id" });
+              }
+            };
+            req.onsuccess = function () { resolve(req.result); };
+            req.onerror = function () { reject(req.error); };
+          });
+        }
+        function dbTx(mode, fn) {
+          return dbOpen().then(function (db) {
+            return new Promise(function (resolve, reject) {
+              var tx = db.transaction("messages", mode);
+              var store = tx.objectStore("messages");
+              var out = fn(store);
+              tx.oncomplete = function () { db.close(); resolve(out && out.result !== undefined ? out.result : out); };
+              tx.onerror = function () { db.close(); reject(tx.error); };
+              tx.onabort = function () { db.close(); reject(tx.error); };
+            });
+          });
+        }
+        function dbAll() {
+          return dbOpen().then(function (db) {
+            return new Promise(function (resolve, reject) {
+              var req = db.transaction("messages", "readonly").objectStore("messages").getAll();
+              req.onsuccess = function () { db.close(); resolve(req.result || []); };
+              req.onerror = function () { db.close(); reject(req.error); };
+            });
+          });
+        }
+        function dbPut(msg) { return dbTx("readwrite", function (s) { s.put(msg); }); }
+        function dbDelete(id) { return dbTx("readwrite", function (s) { s.delete(id); }); }
+
+        /* ---------- Elements ---------- */
+        var textEl = document.getElementById("sdText");
+        var recBtn = document.getElementById("sdRecBtn");
+        var recLabel = document.getElementById("sdRecLabel");
+        var recTime = document.getElementById("sdRecTime");
+        var voicePreview = document.getElementById("sdVoicePreview");
+        var voiceAudio = document.getElementById("sdVoiceAudio");
+        var voiceDel = document.getElementById("sdVoiceDel");
+        var chipsEl = document.getElementById("sdChips");
+        var customEl = document.getElementById("sdCustomDate");
+        var opensEl = document.getElementById("sdOpens");
+        var sealBtn = document.getElementById("sdSealBtn");
+        var statusEl = document.getElementById("sdStatus");
+        var doneEl = document.getElementById("sdDone");
+        var doneText = document.getElementById("sdDoneText");
+        var remBtn = document.getElementById("sdRemBtn");
+        var installBtn = document.getElementById("sdInstallBtn");
+        var listEl = document.getElementById("sdList");
+        var emptyEl = document.getElementById("sdEmpty");
+        var dueEl = document.getElementById("sdDue");
+
+        function setStatus(msg) { statusEl.textContent = msg || ""; }
+
+        /* ---------- Opening day ---------- */
+        var DELAYS = {
+          d7: { days: 7 }, m1: { months: 1 }, m3: { months: 3 }, m6: { months: 6 },
+          y1: { months: 12 }, y2: { months: 24 }, y3: { months: 36 }, y5: { months: 60 }
+        };
+        var selectedDelay = "m1";
+        function openDate() {
+          if (customEl.value) {
+            var p = customEl.value.split("-");
+            if (p.length === 3) {
+              return new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10), 9, 0, 0, 0);
+            }
+          }
+          var d = DELAYS[selectedDelay] || DELAYS.m1;
+          var date = new Date();
+          date.setHours(9, 0, 0, 0);
+          if (d.days) date.setDate(date.getDate() + d.days);
+          if (d.months) {
+            var day = date.getDate();
+            date.setDate(1);
+            date.setMonth(date.getMonth() + d.months);
+            var last = new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate();
+            date.setDate(Math.min(day, last));
+          }
+          return date;
+        }
+        function refreshOpens() {
+          opensEl.innerHTML = esc(t("opensOn")) + "<b>" + esc(fmtDate(openDate())) + "</b>";
+        }
+        chipsEl.addEventListener("click", function (e) {
+          var btn = e.target && e.target.closest ? e.target.closest("[data-sd-delay]") : null;
+          if (!btn) return;
+          selectedDelay = btn.getAttribute("data-sd-delay");
+          customEl.value = "";
+          var chips = chipsEl.querySelectorAll("[data-sd-delay]");
+          for (var i = 0; i < chips.length; i++) {
+            chips[i].setAttribute("aria-pressed", chips[i] === btn ? "true" : "false");
+          }
+          refreshOpens();
+        });
+        customEl.addEventListener("change", function () {
+          if (customEl.value) {
+            var chips = chipsEl.querySelectorAll("[data-sd-delay]");
+            for (var i = 0; i < chips.length; i++) chips[i].setAttribute("aria-pressed", "false");
+          }
+          refreshOpens();
+        });
+        (function setCustomMin() {
+          var d = new Date();
+          d.setDate(d.getDate() + 1);
+          function pad(n) { return (n < 10 ? "0" : "") + n; }
+          customEl.min = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+        })();
+
+        /* ---------- Voice recording ---------- */
+        var recorder = null, recStream = null, recChunks = [], recTimer = null, recStarted = 0;
+        var voiceBlob = null, voiceUrl = null, voiceDur = 0;
+        function fmtDur(sec) {
+          var m = Math.floor(sec / 60), s = sec % 60;
+          return num(m) + ":" + (s < 10 ? (lang() === "fa" ? "۰" : "0") : "") + num(s);
+        }
+        function stopTracks() {
+          if (recStream) {
+            var tracks = recStream.getTracks();
+            for (var i = 0; i < tracks.length; i++) tracks[i].stop();
+            recStream = null;
+          }
+        }
+        function clearVoice() {
+          voiceBlob = null; voiceDur = 0;
+          if (voiceUrl) { URL.revokeObjectURL(voiceUrl); voiceUrl = null; }
+          voiceAudio.removeAttribute("src");
+          voicePreview.hidden = true;
+        }
+        voiceDel.addEventListener("click", clearVoice);
+        recBtn.addEventListener("click", function () {
+          if (recorder && recorder.state === "recording") { recorder.stop(); return; }
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
+            setStatus(t("noMic"));
+            return;
+          }
+          setStatus("");
+          navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+            recStream = stream;
+            recChunks = [];
+            var mime = "";
+            var candidates = ["audio/mp4", "audio/webm;codecs=opus", "audio/webm", "audio/ogg;codecs=opus"];
+            for (var i = 0; i < candidates.length; i++) {
+              if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(candidates[i])) {
+                mime = candidates[i]; break;
+              }
+            }
+            try {
+              recorder = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+            } catch (e) {
+              recorder = new MediaRecorder(stream);
+            }
+            recorder.ondataavailable = function (ev) {
+              if (ev.data && ev.data.size) recChunks.push(ev.data);
+            };
+            recorder.onstop = function () {
+              clearInterval(recTimer); recTimer = null;
+              stopTracks();
+              recBtn.classList.remove("recording");
+              recBtn.setAttribute("aria-pressed", "false");
+              recLabel.textContent = t("rec");
+              recTime.hidden = true;
+              voiceDur = Math.max(1, Math.round((Date.now() - recStarted) / 1000));
+              var type = (recorder && recorder.mimeType) || mime || "audio/webm";
+              clearVoice();
+              voiceBlob = new Blob(recChunks, { type: type });
+              voiceUrl = URL.createObjectURL(voiceBlob);
+              voiceAudio.src = voiceUrl;
+              voicePreview.hidden = false;
+              recorder = null;
+            };
+            recorder.start();
+            recStarted = Date.now();
+            recBtn.classList.add("recording");
+            recBtn.setAttribute("aria-pressed", "true");
+            recLabel.textContent = t("stop");
+            recTime.hidden = false;
+            recTime.textContent = fmtDur(0);
+            recTimer = setInterval(function () {
+              var sec = Math.floor((Date.now() - recStarted) / 1000);
+              recTime.textContent = fmtDur(sec);
+              if (sec >= 180 && recorder && recorder.state === "recording") recorder.stop();
+            }, 500);
+          }).catch(function () {
+            setStatus(t("micErr"));
+          });
+        });
+
+        /* ---------- Reminder (.ics for the phone calendar) ---------- */
+        function pad2(n) { return (n < 10 ? "0" : "") + n; }
+        function icsLocal(d) {
+          return d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) +
+            "T" + pad2(d.getHours()) + pad2(d.getMinutes()) + "00";
+        }
+        function icsEsc(s) {
+          return String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;")
+            .replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+        }
+        function icsFold(line) {
+          var out = "";
+          while (line.length > 60) { out += line.slice(0, 60) + "\r\n "; line = line.slice(60); }
+          return out + line;
+        }
+        function downloadReminder(openAt) {
+          var start = new Date(openAt);
+          start.setHours(9, 0, 0, 0);
+          var end = new Date(start.getTime() + 30 * 60000);
+          var now = new Date();
+          var stamp = now.getUTCFullYear() + pad2(now.getUTCMonth() + 1) + pad2(now.getUTCDate()) +
+            "T" + pad2(now.getUTCHours()) + pad2(now.getUTCMinutes()) + pad2(now.getUTCSeconds()) + "Z";
+          var lines = [
+            "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Mehr Iran Dokht//Sandoghche//FA", "CALSCALE:GREGORIAN",
+            "BEGIN:VEVENT",
+            "UID:sandoghche-" + start.getTime() + "-" + Math.floor(Math.random() * 1000000000) + "@mehrirandokht",
+            "DTSTAMP:" + stamp,
+            "DTSTART:" + icsLocal(start),
+            "DTEND:" + icsLocal(end),
+            "SUMMARY:" + icsEsc(t("remTitle")),
+            "DESCRIPTION:" + icsEsc(t("remDesc")),
+            "URL:https://www.mehrirandokht.com/#calendar",
+            "BEGIN:VALARM", "ACTION:DISPLAY", "TRIGGER:-P1D",
+            "DESCRIPTION:" + icsEsc(t("remTitle")), "END:VALARM",
+            "BEGIN:VALARM", "ACTION:DISPLAY", "TRIGGER;RELATED=START:PT0S",
+            "DESCRIPTION:" + icsEsc(t("remTitle")), "END:VALARM",
+            "END:VEVENT", "END:VCALENDAR"
+          ];
+          var folded = [];
+          for (var i = 0; i < lines.length; i++) folded.push(icsFold(lines[i]));
+          var icsText = folded.join("\r\n") + "\r\n";
+          if (window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform()) {
+            var Filesystem = Capacitor.registerPlugin("Filesystem");
+            var Share = Capacitor.registerPlugin("Share");
+            Filesystem.writeFile({ path: "sandoghche.ics", data: icsText, directory: "CACHE", encoding: "utf8" })
+              .then(function (f) {
+                return Share.share({ title: t("remTitle"), url: f.uri, dialogTitle: t("addRem") });
+              })
+              .catch(function () {});
+            return;
+          }
+          var blob = new Blob([icsText], { type: "text/calendar;charset=utf-8" });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = "sandoghche-" + start.getFullYear() + pad2(start.getMonth() + 1) + pad2(start.getDate()) + ".ics";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+        }
+
+        /* ---------- My sealed chests ---------- */
+        var audioUrls = [];
+        function lockSvg(open) {
+          return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/>' +
+            (open ? '<path d="M8 10V7a4 4 0 0 1 7.8-1.3"/>' : '<path d="M8 10V7a4 4 0 0 1 8 0v3"/>') +
+            '<circle cx="12" cy="15" r="1.6" fill="currentColor" stroke="none"/></svg>';
+        }
+        function renderList(messages) {
+          for (var u = 0; u < audioUrls.length; u++) URL.revokeObjectURL(audioUrls[u]);
+          audioUrls = [];
+          messages.sort(function (a, b) { return a.openAt - b.openAt; });
+          emptyEl.hidden = messages.length > 0;
+          var now = Date.now();
+          var dueCount = 0;
+          var html = "";
+          for (var i = 0; i < messages.length; i++) {
+            var m = messages[i];
+            var due = m.openAt <= now;
+            if (due && !m.openedAt) dueCount++;
+            var kind = m.text && m.audio ? t("kindBoth") : m.audio ? t("kindVoice") : t("kindText");
+            var days = Math.ceil((m.openAt - now) / 86400000);
+            var count = m.openedAt ? t("opened")
+              : due ? t("dueToday")
+              : days <= 1 ? t("oneDay")
+              : t("daysLeft").replace("{n}", num(days));
+            html += '<div class="sd-item' + (due && !m.openedAt ? " due" : "") + '" data-sd-id="' + esc(m.id) + '">' +
+              '<div class="sd-item-head">' + lockSvg(!!m.openedAt) +
+              '<span class="sd-item-kind">' + esc(kind) + "</span>" +
+              '<span class="sd-item-count">' + esc(count) + "</span></div>" +
+              '<div class="sd-item-when">' + esc(t("sealedOn")) + esc(fmtDate(new Date(m.createdAt))) +
+              "<br />" + esc(t("opens")) + esc(fmtDate(new Date(m.openAt))) + "</div>";
+            if (m.openedAt) {
+              html += '<div class="sd-item-body">';
+              if (m.text) html += "<p>" + esc(m.text) + "</p>";
+              if (m.audio) html += '<audio controls preload="metadata" data-sd-audio="' + esc(m.id) + '"></audio>';
+              html += "</div>";
+            }
+            html += '<div class="sd-item-btns">';
+            if (due && !m.openedAt) {
+              html += '<button type="button" class="sd-open-btn" data-sd-open="' + esc(m.id) + '">' + esc(t("openBtn")) + "</button>";
+            }
+            if (!due || m.openedAt) {
+              html += '<button type="button" class="sd-mini-btn" data-sd-rem="' + esc(m.id) + '">' + esc(t("addRem")) + "</button>";
+            }
+            html += '<button type="button" class="sd-mini-btn danger" data-sd-del="' + esc(m.id) + '">' + esc(t("del")) + "</button>";
+            html += "</div></div>";
+          }
+          listEl.innerHTML = html;
+          /* Attach voice recordings to their players */
+          var players = listEl.querySelectorAll("[data-sd-audio]");
+          for (var p = 0; p < players.length; p++) {
+            var pid = players[p].getAttribute("data-sd-audio");
+            for (var q = 0; q < messages.length; q++) {
+              if (messages[q].id === pid && messages[q].audio) {
+                var url = URL.createObjectURL(messages[q].audio);
+                audioUrls.push(url);
+                players[p].src = url;
+              }
+            }
+          }
+          dueEl.hidden = dueCount === 0;
+          if (dueCount > 0) dueEl.textContent = t("dueBanner");
+        }
+        function refreshList() {
+          return dbAll().then(renderList).catch(function () { renderList([]); });
+        }
+        listEl.addEventListener("click", function (e) {
+          var el = e.target && e.target.closest
+            ? e.target.closest("[data-sd-open],[data-sd-rem],[data-sd-del]") : null;
+          if (!el) return;
+          if (el.hasAttribute("data-sd-open")) {
+            var openId = el.getAttribute("data-sd-open");
+            dbAll().then(function (messages) {
+              for (var i = 0; i < messages.length; i++) {
+                if (messages[i].id === openId && messages[i].openAt <= Date.now()) {
+                  messages[i].openedAt = Date.now();
+                  return dbPut(messages[i]);
+                }
+              }
+            }).then(refreshList).catch(function () {});
+          } else if (el.hasAttribute("data-sd-rem")) {
+            var remId = el.getAttribute("data-sd-rem");
+            dbAll().then(function (messages) {
+              for (var i = 0; i < messages.length; i++) {
+                if (messages[i].id === remId) downloadReminder(messages[i].openAt);
+              }
+            }).catch(function () {});
+          } else if (el.hasAttribute("data-sd-del")) {
+            if (el.getAttribute("data-sd-sure") !== "1") {
+              el.setAttribute("data-sd-sure", "1");
+              el.textContent = t("delSure");
+              setTimeout(function () {
+                if (el.isConnected) {
+                  el.removeAttribute("data-sd-sure");
+                  el.textContent = t("del");
+                }
+              }, 4000);
+              return;
+            }
+            dbDelete(el.getAttribute("data-sd-del")).then(refreshList).catch(function () {});
+          }
+        });
+
+        /* ---------- Sealing ---------- */
+        var lastSealedOpenAt = null;
+        sealBtn.addEventListener("click", function () {
+          var text = textEl.value.replace(/^\s+|\s+$/g, "");
+          if (!text && !voiceBlob) { setStatus(t("needMsg")); return; }
+          var opens = openDate();
+          if (opens.getTime() <= Date.now()) { setStatus(t("pastDate")); return; }
+          setStatus("");
+          sealBtn.disabled = true;
+          var msg = {
+            id: "sd-" + Date.now() + "-" + Math.floor(Math.random() * 1000000000),
+            createdAt: Date.now(),
+            openAt: opens.getTime(),
+            text: text || "",
+            audio: voiceBlob || null,
+            audioDur: voiceDur || 0,
+            openedAt: 0
+          };
+          dbPut(msg).then(function () {
+            if (navigator.storage && navigator.storage.persist) {
+              navigator.storage.persist().catch(function () {});
+            }
+            lastSealedOpenAt = msg.openAt;
+            textEl.value = "";
+            clearVoice();
+            doneText.textContent = t("doneText").replace("{date}", fmtDate(new Date(msg.openAt)));
+            doneEl.hidden = false;
+            if (doneEl.scrollIntoView) doneEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            return refreshList();
+          }).catch(function () {
+            setStatus(t("errSave"));
+          }).then(function () {
+            sealBtn.disabled = false;
+          });
+        });
+        remBtn.addEventListener("click", function () {
+          if (lastSealedOpenAt) downloadReminder(lastSealedOpenAt);
+        });
+        installBtn.addEventListener("click", function () {
+          var btn = document.querySelector("[data-cal-install]");
+          if (btn) {
+            if (btn.scrollIntoView) btn.scrollIntoView({ behavior: "smooth", block: "center" });
+            setTimeout(function () { btn.click(); }, 350);
+          }
+        });
+
+        /* ---------- Language ---------- */
+        function applyLang() {
+          var els = root.querySelectorAll("[data-sd]");
+          for (var i = 0; i < els.length; i++) {
+            var key = els[i].getAttribute("data-sd");
+            if (key === "rec" && recorder && recorder.state === "recording") continue;
+            els[i].innerHTML = t(key);
+          }
+          var phs = root.querySelectorAll("[data-sd-ph]");
+          for (var j = 0; j < phs.length; j++) {
+            phs[j].setAttribute("placeholder", t(phs[j].getAttribute("data-sd-ph")));
+          }
+          var arias = root.querySelectorAll("[data-sd-aria]");
+          for (var k = 0; k < arias.length; k++) {
+            arias[k].setAttribute("aria-label", t(arias[k].getAttribute("data-sd-aria")));
+          }
+          var img = root.querySelector("[data-sd-alt]");
+          if (img) img.setAttribute("alt", t("imgAlt"));
+          if (!doneEl.hidden && lastSealedOpenAt) {
+            doneText.textContent = t("doneText").replace("{date}", fmtDate(new Date(lastSealedOpenAt)));
+          }
+          refreshOpens();
+          refreshList();
+        }
+        var langBtns = document.querySelectorAll("[data-lang-btn]");
+        for (var b = 0; b < langBtns.length; b++) {
+          langBtns[b].addEventListener("click", function () {
+            setTimeout(applyLang, 0);
+          });
+        }
+        applyLang();
       })();
     </script>
   </body>
