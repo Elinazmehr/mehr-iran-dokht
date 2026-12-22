@@ -303,7 +303,73 @@
         padding: 1.3rem 1.4rem 1.5rem; margin-top: .8rem;
       }
       .sd-fig { margin: 0 0 1.1rem; }
-      .sd-fig img { width: 100%; height: auto; border: 1.5px solid var(--gold-bright); border-radius: 14px; }
+      /* The chest itself is the icon: tap it and the padlock swings aside,
+         the domed lid folds back and the sealed letter rises out of it.
+         Tap again and the letter sinks back in and the lid closes. */
+      .sd-chest-btn {
+        font: inherit; cursor: pointer; display: block; width: 100%;
+        background: none; border: none; padding: 0; color: inherit;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .sd-chest-btn:focus-visible { outline: 2.5px solid var(--gold-bright); outline-offset: 3px; border-radius: 16px; }
+      .sd-chest-svg {
+        display: block; width: 100%; height: auto;
+        border: 1.5px solid var(--gold-bright); border-radius: 14px;
+      }
+      .sd-chest-hint {
+        display: block; text-align: center; margin-top: .55rem;
+        color: var(--gold); font-size: .92rem; font-weight: 800; line-height: 1.9;
+      }
+      .sd-lid, .sd-paper, .sd-paper-in, .sd-lock, .sd-glow, .sd-spark {
+        transform-box: fill-box;
+      }
+      .sd-lid {
+        transform-origin: 50% 100%;
+        transition: transform .8s cubic-bezier(.3, 1.2, .45, 1) .45s;
+      }
+      .sd-chest-btn:not(.open):hover .sd-lid { transform: translateY(-4px); transition-delay: 0s; }
+      .sd-chest-btn.open .sd-lid {
+        transform: translateY(-5px) scaleY(.38) rotate(-1.5deg);
+        transition-delay: .18s;
+      }
+      .sd-glow { opacity: 0; transition: opacity .6s ease .1s; }
+      .sd-chest-btn.open .sd-glow { opacity: .95; transition-delay: .4s; }
+      .sd-paper {
+        transform-origin: 50% 100%;
+        transition: transform .65s cubic-bezier(.45, 0, .6, 1) 0s;
+      }
+      .sd-chest-btn.open .sd-paper {
+        transform: translateY(-128px) rotate(-3deg);
+        transition: transform 1s cubic-bezier(.25, 1.15, .4, 1) .55s;
+      }
+      .sd-paper-in { transform-origin: 50% 50%; }
+      .sd-chest-btn.open .sd-paper-in { animation: sdPaperFloat 2.6s ease-in-out 1.7s infinite alternate; }
+      @keyframes sdPaperFloat {
+        from { transform: translateY(0) rotate(0deg); }
+        to { transform: translateY(-6px) rotate(1deg); }
+      }
+      .sd-lock {
+        transform-origin: 50% 0%;
+        transition: transform .55s cubic-bezier(.3, 1.3, .5, 1) .95s, opacity .4s ease .95s;
+      }
+      .sd-chest-btn.open .sd-lock {
+        transform: rotate(26deg) translate(30px, 12px); opacity: .92;
+        transition-delay: 0s;
+      }
+      .sd-spark {
+        transform-origin: 50% 50%; opacity: 0; transform: scale(.5);
+        transition: opacity .5s ease 0s, transform .5s ease 0s;
+      }
+      .sd-chest-btn.open .sd-spark {
+        opacity: 1; transform: scale(1);
+        transition-delay: .95s;
+        animation: sdSparkTwinkle 1.8s ease-in-out 1.5s infinite alternate;
+      }
+      @keyframes sdSparkTwinkle { from { opacity: .45; } to { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) {
+        .sd-lid, .sd-paper, .sd-lock, .sd-glow, .sd-spark { transition: none; }
+        .sd-chest-btn.open .sd-paper-in, .sd-chest-btn.open .sd-spark { animation: none; }
+      }
       .sd-kicker {
         display: inline-block; background: var(--accent-soft); color: var(--accent);
         border-radius: 999px; padding: .15rem .9rem; font-size: .85rem; font-weight: 800; margin-bottom: .6rem;
@@ -506,7 +572,150 @@
 
         <div class="sd-box" id="sandoghche">
           <figure class="sd-fig">
-            <img draggable="false" src="sandoghche.webp" data-sd-alt="imgAlt" alt="نگاره‌ی مینیاتوری صندوقچه‌ای کهن با نقش بته‌جقه‌ی طلایی و نامه‌ای مهرشده، زیر ماه و خورشید بر زمینه‌ی آبی درباری" loading="lazy" />
+            <button type="button" class="sd-chest-btn" id="sdChestBtn" aria-pressed="false" aria-label="روی صندوقچه بزن؛ درش باز می‌شود و برگه‌ای بیرون می‌آید">
+              <svg class="sd-chest-svg" viewBox="0 0 800 380" role="img" aria-hidden="true" focusable="false">
+                <defs>
+                  <linearGradient id="sdSky" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#16306e" /><stop offset="1" stop-color="#0d1f4c" />
+                  </linearGradient>
+                  <linearGradient id="sdTurq" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#3fa8a0" /><stop offset="1" stop-color="#1f6f74" />
+                  </linearGradient>
+                  <linearGradient id="sdWood" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#7a4a21" /><stop offset="1" stop-color="#54300f" />
+                  </linearGradient>
+                  <linearGradient id="sdGold" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#e8c96e" /><stop offset="1" stop-color="#b8860b" />
+                  </linearGradient>
+                  <radialGradient id="sdGlowGrad" cx=".5" cy=".5" r=".5">
+                    <stop offset="0" stop-color="#ffe9a8" stop-opacity=".95" />
+                    <stop offset="1" stop-color="#ffe9a8" stop-opacity="0" />
+                  </radialGradient>
+                  <mask id="sdMoonMask">
+                    <circle cx="128" cy="78" r="34" fill="#fff" />
+                    <circle cx="146" cy="66" r="30" fill="#000" />
+                  </mask>
+                  <g id="sdStar">
+                    <rect x="-7" y="-7" width="14" height="14" />
+                    <rect x="-7" y="-7" width="14" height="14" transform="rotate(45)" />
+                  </g>
+                  <g id="sdBoteh">
+                    <path d="M0,-17 C8,-7 14,1 14,9 A14,14 0 1 1 -14,9 C-14,1 -8,-7 0,-17 Z" />
+                    <circle cx="0" cy="9" r="4.5" fill="none" stroke-width="2" />
+                  </g>
+                </defs>
+                <rect x="0" y="0" width="800" height="380" fill="url(#sdSky)" />
+                <g fill="#e8c96e">
+                  <use href="#sdStar" transform="translate(250,52) scale(.8)" />
+                  <use href="#sdStar" transform="translate(400,38) scale(.65)" />
+                  <use href="#sdStar" transform="translate(540,60) scale(.8)" />
+                  <use href="#sdStar" transform="translate(70,170) scale(.6)" />
+                  <use href="#sdStar" transform="translate(735,180) scale(.6)" />
+                  <circle cx="320" cy="95" r="2.6" /><circle cx="480" cy="88" r="2.6" />
+                  <circle cx="200" cy="120" r="2.2" /><circle cx="610" cy="130" r="2.2" />
+                  <circle cx="95" cy="250" r="2.2" /><circle cx="712" cy="262" r="2.2" />
+                </g>
+                <circle cx="128" cy="78" r="34" fill="url(#sdGold)" mask="url(#sdMoonMask)" />
+                <g>
+                  <circle cx="672" cy="80" r="46" fill="none" stroke="#c9a227" stroke-width="24" stroke-dasharray="3.5 10.5" />
+                  <circle cx="672" cy="80" r="33" fill="url(#sdGold)" stroke="#8f6b14" stroke-width="2" />
+                  <circle cx="660" cy="74" r="3" fill="#7a5510" /><circle cx="684" cy="74" r="3" fill="#7a5510" />
+                  <path d="M660,90 Q672,98 684,90" fill="none" stroke="#7a5510" stroke-width="2.5" stroke-linecap="round" />
+                </g>
+                <g fill="#cfe3e2" opacity=".85">
+                  <ellipse cx="225" cy="150" rx="52" ry="13" /><ellipse cx="255" cy="140" rx="34" ry="11" />
+                  <ellipse cx="585" cy="152" rx="48" ry="12" /><ellipse cx="558" cy="142" rx="30" ry="10" />
+                </g>
+                <path d="M0,380 L0,344 Q200,322 400,340 Q600,322 800,344 L800,380 Z" fill="#175e63" />
+                <g>
+                  <path d="M726,338 C712,290 714,215 726,168 C738,215 740,290 726,338 Z" fill="#0f4a44" />
+                  <path d="M726,338 C720,295 721,230 726,196 C731,230 732,295 726,338 Z" fill="#17635a" />
+                  <g fill="#e2725b">
+                    <circle cx="66" cy="210" r="9" /><circle cx="92" cy="188" r="8" /><circle cx="48" cy="182" r="7" />
+                    <circle cx="82" cy="232" r="7" /><circle cx="52" cy="240" r="6" />
+                  </g>
+                  <g fill="#f2b8c6">
+                    <circle cx="76" cy="198" r="6" /><circle cx="58" cy="222" r="5" /><circle cx="98" cy="214" r="5" />
+                  </g>
+                  <path d="M70,338 C66,300 64,262 70,238" fill="none" stroke="#0f4a44" stroke-width="7" stroke-linecap="round" />
+                </g>
+                <g fill="#e8c96e">
+                  <circle cx="120" cy="352" r="4" /><circle cx="180" cy="360" r="4" /><circle cx="640" cy="358" r="4" />
+                  <circle cx="690" cy="350" r="4" /><circle cx="90" cy="364" r="3.5" /><circle cx="760" cy="362" r="3.5" />
+                </g>
+                <ellipse cx="400" cy="364" rx="195" ry="10" fill="#000" opacity=".28" />
+                <ellipse cx="400" cy="214" rx="148" ry="17" fill="#1d1206" />
+                <g class="sd-lid">
+                  <path d="M250,215 C250,148 318,126 400,126 C482,126 550,148 550,215 Z" fill="url(#sdTurq)" stroke="#54300f" stroke-width="5" />
+                  <path d="M318,215 C318,162 352,138 400,133 C448,138 482,162 482,215" fill="none" stroke="#8f6b14" stroke-width="6" />
+                  <path d="M250,215 C250,148 318,126 400,126 C482,126 550,148 550,215" fill="none" stroke="#c9a227" stroke-width="3" />
+                  <g fill="#2545b0" stroke="#e8c96e">
+                    <use href="#sdBoteh" transform="translate(292,188) rotate(-14) scale(.95)" />
+                    <use href="#sdBoteh" transform="translate(400,172) scale(1.05)" />
+                    <use href="#sdBoteh" transform="translate(508,188) rotate(14) scale(.95)" />
+                  </g>
+                  <g fill="#e2725b">
+                    <circle cx="348" cy="196" r="5" /><circle cx="452" cy="196" r="5" />
+                    <circle cx="400" cy="146" r="4.5" />
+                  </g>
+                  <path d="M382,126 Q400,104 418,126 Z" fill="url(#sdGold)" stroke="#8f6b14" stroke-width="2" />
+                  <circle cx="400" cy="102" r="7" fill="url(#sdGold)" stroke="#8f6b14" stroke-width="2" />
+                  <rect x="387" y="196" width="26" height="24" rx="4" fill="url(#sdGold)" stroke="#8f6b14" stroke-width="2" />
+                </g>
+                <ellipse class="sd-glow" cx="400" cy="208" rx="150" ry="42" fill="url(#sdGlowGrad)" />
+                <g class="sd-paper">
+                  <g class="sd-paper-in">
+                    <rect x="308" y="220" width="184" height="118" rx="7" fill="#f7ecd2" stroke="#c9a227" stroke-width="2.5" />
+                    <path d="M308,227 L308,331 Q308,338 315,338 L485,338 Q492,338 492,331 L492,227 L400,282 Z" fill="none" stroke="#d9c08a" stroke-width="2" />
+                    <g stroke="#b39b63" stroke-width="3.5" stroke-linecap="round">
+                      <path d="M336,248 L464,248" /><path d="M336,266 L448,266" />
+                      <path d="M336,284 L464,284" /><path d="M336,302 L420,302" />
+                    </g>
+                    <use href="#sdBoteh" transform="translate(330,240) scale(.55)" fill="#c9a227" stroke="#8f6b14" />
+                    <circle cx="452" cy="308" r="18" fill="#a31621" stroke="#7d1019" stroke-width="2.5" />
+                    <circle cx="452" cy="308" r="11.5" fill="none" stroke="#e8c96e" stroke-width="2" />
+                    <use href="#sdStar" transform="translate(452,308) scale(.55)" fill="#e8c96e" />
+                  </g>
+                </g>
+                <g>
+                  <rect x="250" y="215" width="300" height="120" rx="10" fill="url(#sdWood)" stroke="#3d2208" stroke-width="4" />
+                  <rect x="284" y="231" width="232" height="88" rx="12" fill="#1f6f74" stroke="#c9a227" stroke-width="2.5" />
+                  <g fill="#2545b0" stroke="#e8c96e">
+                    <use href="#sdBoteh" transform="translate(330,272) rotate(-10)" />
+                    <use href="#sdBoteh" transform="translate(470,272) rotate(10)" />
+                  </g>
+                  <g fill="#e2725b">
+                    <circle cx="330" cy="244" r="4.5" /><circle cx="470" cy="244" r="4.5" />
+                    <circle cx="400" cy="306" r="4.5" />
+                  </g>
+                  <rect x="250" y="215" width="16" height="120" fill="#8f6b14" />
+                  <rect x="534" y="215" width="16" height="120" fill="#8f6b14" />
+                  <rect x="238" y="331" width="324" height="19" rx="6" fill="url(#sdWood)" stroke="#3d2208" stroke-width="3.5" />
+                  <rect x="266" y="350" width="36" height="14" rx="3" fill="#54300f" />
+                  <rect x="498" y="350" width="36" height="14" rx="3" fill="#54300f" />
+                  <g fill="#e8c96e">
+                    <circle cx="258" cy="232" r="3.5" /><circle cx="258" cy="318" r="3.5" />
+                    <circle cx="542" cy="232" r="3.5" /><circle cx="542" cy="318" r="3.5" />
+                    <circle cx="400" cy="340" r="3.5" />
+                  </g>
+                </g>
+                <g class="sd-lock">
+                  <path d="M383,240 L383,226 A17,17 0 0 1 417,226 L417,240" fill="none" stroke="#c9a227" stroke-width="7" />
+                  <rect x="371" y="238" width="58" height="54" rx="15" fill="url(#sdGold)" stroke="#8f6b14" stroke-width="2.5" />
+                  <circle cx="400" cy="260" r="6.5" fill="#54300f" />
+                  <path d="M400,264 L400,278" stroke="#54300f" stroke-width="6" stroke-linecap="round" />
+                </g>
+                <g class="sd-spark" fill="#e8c96e">
+                  <use href="#sdStar" transform="translate(252,118) scale(.9)" />
+                  <use href="#sdStar" transform="translate(548,104) scale(.9)" />
+                  <use href="#sdStar" transform="translate(400,52) scale(.75)" />
+                  <use href="#sdStar" transform="translate(288,66) scale(.6)" />
+                  <use href="#sdStar" transform="translate(524,168) scale(.65)" />
+                </g>
+                <rect x="7" y="7" width="786" height="366" rx="10" fill="none" stroke="#c9a227" stroke-width="2" opacity=".75" />
+              </svg>
+              <span class="sd-chest-hint" id="sdChestHint">روی صندوقچه بزن؛ درش باز می‌شود و برگه‌ای بیرون می‌آید</span>
+            </button>
           </figure>
           <span class="sd-kicker" data-sd="kicker">در دل گاهشمار</span>
           <h3 data-sd="title">صندوقچه‌ی مهر — <em>پیامی برای آینده‌ی خودت</em></h3>
@@ -1480,7 +1689,8 @@
 
         var SD = {
           fa: {
-            imgAlt: "نگاره‌ی مینیاتوری صندوقچه‌ای کهن با نقش بته‌جقه‌ی طلایی و نامه‌ای مهرشده، زیر ماه و خورشید بر زمینه‌ی آبی درباری",
+            tapOpen: "روی صندوقچه بزن؛ درش باز می‌شود و برگه‌ای بیرون می‌آید",
+            tapClose: "دوباره روی صندوقچه بزن تا درش بسته شود",
             kicker: "در دل گاهشمار",
             title: "صندوقچه‌ی مهر — <em>پیامی برای آینده‌ی خودت</em>",
             intro: "یک پیام برای خودت بنویس، یا با صدای خودت بگو؛ مهرش کن و بگو کی باز شود: یک هفته‌ی دیگر، یک ماه دیگر، یک سال دیگر، یا چند سال دیگر. آن روز که برسد، صندوقچه باز می‌شود و پیامت را دوباره می‌خوانی یا می‌شنوی — همان‌طور که امروز نوشته‌ای.",
@@ -1518,7 +1728,8 @@
             remDesc: "امروز روزی است که برای باز شدن صندوقچه‌ات در گاهشمار مهر ایران دخت برگزیده بودی. بیا پیامت را بخوان یا بشنو: https://www.mehrirandokht.com/#calendar"
           },
           en: {
-            imgAlt: "Persian miniature of an ancient chest with golden boteh motifs and a sealed letter, beneath the moon and sun on royal blue",
+            tapOpen: "Tap the chest — its lid opens and a letter comes out",
+            tapClose: "Tap the chest again to close its lid",
             kicker: "Inside the calendar",
             title: "The Sandoghcheh of Mehr — <em>a message to your future self</em>",
             intro: "Write a message to yourself, or say it in your own voice; seal it and choose when it opens: in a week, a month, a year, or several years. When that day comes, the chest opens and you read or hear your message again — just as you left it today.",
@@ -1556,7 +1767,8 @@
             remDesc: "Today is the day you chose for your sealed chest in the Mehr Iran Dokht calendar to open. Come and read or hear your message: https://www.mehrirandokht.com/#calendar"
           },
           fr: {
-            imgAlt: "Miniature persane d'un coffret ancien aux motifs dorés et d'une lettre scellée, sous la lune et le soleil sur fond bleu royal",
+            tapOpen: "Touchez le coffret — son couvercle s'ouvre et une lettre en sort",
+            tapClose: "Touchez à nouveau le coffret pour refermer son couvercle",
             kicker: "Au cœur du calendrier",
             title: "Le Sandoghcheh de Mehr — <em>un message à votre futur vous</em>",
             intro: "Écrivez un message pour vous-même, ou dites-le de votre propre voix ; scellez-le et choisissez quand il s'ouvrira : dans une semaine, un mois, un an, ou plusieurs années. Ce jour-là, le coffret s'ouvrira et vous relirez ou réécouterez votre message — tel que vous l'avez laissé aujourd'hui.",
@@ -1696,8 +1908,27 @@
         var listEl = document.getElementById("sdList");
         var emptyEl = document.getElementById("sdEmpty");
         var dueEl = document.getElementById("sdDue");
+        var chestBtn = document.getElementById("sdChestBtn");
+        var chestHint = document.getElementById("sdChestHint");
 
         function setStatus(msg) { statusEl.textContent = msg || ""; }
+
+        /* The chest icon: tap it and the lid opens and the sealed letter
+           rises out; tap again and it sinks back and the lid closes.
+           Sealing a message closes it; opening a due one opens it. */
+        function setChest(open) {
+          if (!chestBtn) return;
+          chestBtn.classList.toggle("open", !!open);
+          chestBtn.setAttribute("aria-pressed", open ? "true" : "false");
+          var label = t(open ? "tapClose" : "tapOpen");
+          chestBtn.setAttribute("aria-label", label);
+          if (chestHint) chestHint.textContent = label;
+        }
+        if (chestBtn) {
+          chestBtn.addEventListener("click", function () {
+            setChest(!chestBtn.classList.contains("open"));
+          });
+        }
 
         /* ---------- Opening day ---------- */
         var DELAYS = {
@@ -1970,6 +2201,7 @@
               for (var i = 0; i < messages.length; i++) {
                 if (messages[i].id === openId && messages[i].openAt <= Date.now()) {
                   messages[i].openedAt = Date.now();
+                  setChest(true);
                   return dbPut(messages[i]);
                 }
               }
@@ -2019,6 +2251,7 @@
             if (navigator.storage && navigator.storage.persist) {
               navigator.storage.persist().catch(function () {});
             }
+            setChest(false);
             lastSealedOpenAt = msg.openAt;
             textEl.value = "";
             clearVoice();
@@ -2059,8 +2292,7 @@
           for (var k = 0; k < arias.length; k++) {
             arias[k].setAttribute("aria-label", t(arias[k].getAttribute("data-sd-aria")));
           }
-          var img = root.querySelector("[data-sd-alt]");
-          if (img) img.setAttribute("alt", t("imgAlt"));
+          setChest(chestBtn && chestBtn.classList.contains("open"));
           if (!doneEl.hidden && lastSealedOpenAt) {
             doneText.textContent = t("doneText").replace("{date}", fmtDate(new Date(lastSealedOpenAt)));
           }
