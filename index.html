@@ -10,7 +10,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="مهر ایران دخت" />
-    <meta name="description" content="مهر ایران دخت — دو بخش جدا: بخش فرهنگی و تاریخی (شاهنامه، اوستا، گاهشمار شاهنشاهی و یادگارهای باستانی ایران) و فروشگاه مهر ایران دخت؛ هم به‌صورت وب‌سایت و هم اپلیکیشن نصب‌شدنی روی گوشی." />
+    <meta name="description" content="مهر ایران دخت — دو بخش جدا: بخش فرهنگی و تاریخی (شاهنامه، اوستا، هزار و یک شب، خمسه‌ی نظامی گنجوی، گاهشمار شاهنشاهی و یادگارهای باستانی ایران) و فروشگاه مهر ایران دخت؛ هم به‌صورت وب‌سایت و هم اپلیکیشن نصب‌شدنی روی گوشی." />
     <link rel="manifest" href="assets/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="assets/icon-180.png" />
     <link rel="icon" type="image/png" href="assets/icon-192.png" />
@@ -797,6 +797,7 @@
       main > [data-view="gathas"],
       main > [data-view="history"], main > [data-view="app"],
       main > [data-view="calendar"], main > [data-view="nights"],
+      main > [data-view="nezami"],
       main > [data-view="festivals"],
       main > [data-view="festivals-guide"],
       main > [data-view="monuments"], main > [data-view="peoples"],
@@ -2137,6 +2138,7 @@
         <a href="#calendar" class="has-new" data-view-link="calendar"><span data-i18n="navCalendar">گاهشمار شاهنشاهی</span><span class="new-badge inline attn" data-new-for="calendar" data-i18n="newBadge">تازه</span></a>
         <a href="#festivals-guide" class="has-new" data-view-link="festivals-guide"><span data-i18n="navFestivalsGuide">جشن‌های کهن ایرانی</span><span class="new-badge inline attn" data-new-for="festivals-guide" data-i18n="newBadge">تازه</span></a>
         <a href="#nights" data-view-link="nights" data-i18n="navNights">هزار و یک شب</a>
+        <a href="#nezami" class="has-new" data-view-link="nezami"><span data-i18n="navNezami">خمسه‌ی نظامی گنجوی</span><span class="new-badge inline attn" data-new-for="nezami" data-i18n="newBadge">تازه</span></a>
         <a href="#festivals" data-view-link="festivals" data-i18n="navFestivals">جشن‌های کهن</a>
         <a href="#monuments" class="has-new" data-view-link="monuments"><span data-i18n="navMonuments">یادگارهای باستانی ایران</span><span class="new-badge inline attn" data-new-for="monuments" data-i18n="newBadge">تازه</span></a>
         <a href="#peoples" class="has-new" data-view-link="peoples"><span data-i18n="navPeoples">اقوام ایرانی</span><span class="new-badge inline attn" data-new-for="peoples" data-i18n="newBadge">تازه</span></a>
@@ -2185,7 +2187,7 @@
           <a class="door door-culture" href="#home" data-view-link="home">
             <span class="door-kicker" data-i18n="gwCultureKicker">بخش نخست</span>
             <b data-i18n="siteCulture">بخش فرهنگی و تاریخی</b>
-            <span class="door-text" data-i18n="gwCultureText">شاهنامه، اوستا، گات‌ها و هزار و یک شب؛ گاهشمار شاهنشاهی، جشن‌های کهن، یادگارهای باستانی، فرش‌ها و موجودات افسانه‌ای ایران — برای خواندن و شنیدن، با صدای خودم.</span>
+            <span class="door-text" data-i18n="gwCultureText">شاهنامه، اوستا، گات‌ها، هزار و یک شب و خمسه‌ی نظامی گنجوی؛ گاهشمار شاهنشاهی، جشن‌های کهن، یادگارهای باستانی، فرش‌ها و موجودات افسانه‌ای ایران — برای خواندن و شنیدن، با صدای خودم.</span>
             <span class="door-btn" data-i18n="gwCultureBtn">ورود به بخش فرهنگی و تاریخی</span>
           </a>
           <a class="door door-shop" href="#shop" data-view-link="shop">
@@ -2206,7 +2208,7 @@
           <br />
           <span class="kicker" data-i18n="heroKicker">کتاب‌های کهن و اسطوره‌ای ایران</span>
           <h1 data-i18n="heroTitle">گنجینه‌هایی از دل <em>ایران کهن</em></h1>
-          <p class="lead" data-i18n="heroLead">اینجا شاهنامه، اوستا و هزار و یک شب را با هم می‌خوانیم و می‌شنویم؛ هر سه کتاب را از آغاز و به‌ترتیب، با صدای خودم برایتان روایت می‌کنم.</p>
+          <p class="lead" data-i18n="heroLead">اینجا شاهنامه، اوستا، هزار و یک شب و خمسه‌ی نظامی گنجوی را با هم می‌خوانیم و می‌شنویم؛ کتاب‌ها را از آغاز و به‌ترتیب برایتان می‌آورم و بیشترشان را با صدای خودم هم روایت می‌کنم.</p>
         </div>
       </section>
 
@@ -2219,6 +2221,7 @@
           <a class="culture-card" href="#avesta" data-view-link="avesta"><span data-i18n="navAvesta">اوستا</span></a>
           <a class="culture-card" href="#gathas" data-view-link="gathas"><span data-i18n="navGathas">گات‌ها</span></a>
           <a class="culture-card" href="#nights" data-view-link="nights"><span data-i18n="navNights">هزار و یک شب</span></a>
+          <a class="culture-card" href="#nezami" data-view-link="nezami"><span data-i18n="navNezami">خمسه‌ی نظامی گنجوی</span></a>
           <a class="culture-card" href="#history" data-view-link="history"><span data-i18n="navHistory">ایران از ابتدا</span></a>
           <a class="culture-card" href="#calendar" data-view-link="calendar"><span data-i18n="navCalendar">گاهشمار شاهنشاهی</span></a>
           <a class="culture-card" href="#festivals-guide" data-view-link="festivals-guide"><span data-i18n="navFestivalsGuide">جشن‌های کهن ایرانی</span></a>
@@ -2800,8 +2803,8 @@
       <section class="heritage" id="books" data-view="books" data-i18n-aria="booksAria" aria-label="کتاب‌های کهن">
         <div class="heritage-head">
           <span class="kicker" data-i18n="booksKicker">کتاب‌های کهن و اسطوره‌ای ایران</span>
-          <h2 data-i18n="booksTitle">کتاب‌های کهن — <em>چهار گنجینه‌ی ایران</em></h2>
-          <p data-i18n="booksIntro">هر چهار کتاب را از آغاز و به‌ترتیب، با صدای خودم برایتان می‌خوانم و روایت می‌کنم. روی هر کتاب بزن تا باز شود.</p>
+          <h2 data-i18n="booksTitle">کتاب‌های کهن — <em>پنج گنجینه‌ی ایران</em></h2>
+          <p data-i18n="booksIntro">هر پنج کتاب را از آغاز و به‌ترتیب برایتان می‌آورم؛ شاهنامه، اوستا، گات‌ها و هزار و یک شب را با صدای خودم هم می‌شنوید و خمسه‌ی نظامی گنجوی تازه به کتاب‌ها پیوسته است. روی هر کتاب بزن تا باز شود.</p>
         </div>
         <div class="books-grid">
           <a class="book-card" href="#shahnameh" data-view-link="shahnameh">
@@ -2833,6 +2836,14 @@
             <span class="book-body">
               <span class="book-name" data-i18n="navNights">هزار و یک شب</span>
               <span class="book-sub" data-i18n="bookNSub">قصه‌هایی که شهرزاد، شب‌به‌شب، برای شهریار گفت</span>
+              <span class="book-open"><span data-i18n="bookOpen">گشودن کتاب</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg></span>
+            </span>
+          </a>
+          <a class="book-card" href="#nezami" data-view-link="nezami">
+            <span class="book-cover"><img draggable="false" src="assets/nezami-hero.webp" data-i18n-alt="nzHeroAlt" alt="نگاره‌ی مینیاتور ایرانی از نظامی گنجوی که در ایوانی باغی در گنجه سرگرم نوشتن خمسه است و پنج صندوقچه‌ی زرین، نشان پنج گنج او، کنارش چیده شده و شهر و کوهستان در دوردست پیداست" loading="lazy" /></span>
+            <span class="book-body">
+              <span class="book-name"><span data-i18n="navNezami">خمسه‌ی نظامی گنجوی</span><span class="new-badge inline attn" data-new-for="nezami" data-i18n="newBadge">تازه</span></span>
+              <span class="book-sub" data-i18n="bookNzSub">پنج گنج نظامی گنجوی: از خسرو و شیرین تا لیلی و مجنون</span>
               <span class="book-open"><span data-i18n="bookOpen">گشودن کتاب</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg></span>
             </span>
           </a>
@@ -3904,6 +3915,92 @@
           <p class="roadmap-note" data-i18n="roadNNote">قصه‌ها از شب یکم و به همین ترتیب، یکی‌یکی منتشر می‌شن؛ هرکدام گزیده‌ای از همان قصه به فارسی روان، با نگاره‌ی ویژه‌ی خودش.</p>
         </div>
         <p class="heritage-note" data-i18n="nNote">هر هفده قصه‌ی این گزیده منتشر شد؛ کتاب هزار و یک شب کامل شد.</p>
+      </section>
+
+
+      <section class="heritage" id="nezami" data-view="nezami" data-i18n-aria="nzAria" aria-label="خمسه‌ی نظامی گنجوی">
+        <div class="heritage-top">
+        <div class="heritage-head">
+          <span class="kicker" data-i18n="nzKicker">پنج گنج نظامی</span>
+          <h2 data-i18n="nzTitle">خمسه‌ی نظامی گنجوی — <em>پنج گنجینه‌ی شعر پارسی</em></h2>
+          <p data-i18n="nzIntro">حکیم نظامی گنجوی، شاعر بزرگ ایران در سده‌ی ششم هجری، پنج مثنوی بلند سرود که به «خمسه» یا «پنج گنج» نام‌آور شدند: مخزن‌الاسرار، خسرو و شیرین، لیلی و مجنون، هفت پیکر و اسکندرنامه. در این بخش، هر پنج کتاب را به همان ترتیبی که نظامی سروده است می‌آوریم؛ نخست با زندگی خود شاعر آشنا می‌شویم و سپس داستان هر کتاب را به فارسی روان و گزیده می‌خوانیم. متن‌ها بازنویسی و خلاصه‌ی داستان‌ها هستند، نه متن کامل منظوم کتاب‌ها.</p>
+        </div>
+          <figure class="section-fig living-fig" data-motion="pan">
+            <span class="living-frame"><img draggable="false" src="assets/nezami-hero.webp" data-i18n-alt="nzHeroAlt" alt="نگاره‌ی مینیاتور ایرانی از نظامی گنجوی که در ایوانی باغی در گنجه سرگرم نوشتن خمسه است و پنج صندوقچه‌ی زرین، نشان پنج گنج او، کنارش چیده شده و شهر و کوهستان در دوردست پیداست" /><span class="living-glow" aria-hidden="true"></span><span class="living-badge" data-i18n="livingBadge">نگاره‌ی زنده · در حرکت</span></span>
+            <figcaption data-i18n="nzHeroCap">نظامی گنجوی در باغ گنجه، سرگرم سرودن خمسه — و پنج صندوقچه‌ی زرین، نشان «پنج گنج» او.</figcaption>
+          </figure>
+        </div>
+        <div class="living-bar" role="group" aria-label="نگاره‌های زنده">
+          <span class="living-bar-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+          <div class="living-bar-text"><b data-i18n="livingTitle">نگاره‌ها دیگه عکسِ ثابت نیستن — زنده و در حرکتن</b><span data-i18n="livingTextNezami">گل‌های باغ گنجه می‌شکفند، آب فواره می‌درخشد و نور آروم روی نگاره می‌لغزد؛ درست مثل روزی که نظامی خمسه را می‌سرود. اگه چشمت خسته شد، با دکمه‌ی روبه‌رو حرکت رو نگه دار.</span></div>
+          <button type="button" class="living-toggle" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><span data-i18n="livingPause">ایستِ حرکت</span></button>
+        </div>
+        <article class="full-story">
+          <span class="new-badge" data-new-key="nezami:nz0Title" data-i18n="newBadge">تازه</span>
+          <span class="tag" data-i18n="nz0Tag">آغاز کتاب · زندگی شاعر</span>
+          <h3 data-i18n="nz0Title">نظامی گنجوی، حکیم گنجه</h3>
+          <figure class="card-fig story-fig living-fig" data-motion="zoom"><span class="living-frame"><img draggable="false" src="assets/nezami-poet.webp" data-i18n-alt="nz0ImgAlt" alt="نگاره‌ی مینیاتور ایرانی از نظامی گنجوی با موهای سیاه بلند و جامه‌ی آبی درباری و زرین، که در ایوانی باغی بر کتابی بزرگ سرگرم نوشتن است" loading="lazy" /><span class="living-glow" aria-hidden="true"></span><span class="living-badge" data-i18n="livingBadge">نگاره‌ی زنده · در حرکت</span></span><figcaption data-i18n="nz0ImgCap">نظامی گنجوی — حکیمی که همه‌ی عمر در گنجه ماند و از همان‌جا جهان را با شعرش فتح کرد.</figcaption></figure>
+          <p data-i18n="nz0P1">حکیم جمال‌الدین ابومحمد الیاس بن یوسف، نام‌آور به نظامی گنجوی، نزدیک سال ۵۳۵ هجری در شهر گنجه زاده شد و همان‌جا، نزدیک سال ۶۰۷ هجری، چشم از جهان بست. او از بزرگ‌ترین شاعران ایران است و در دانش‌های گوناگون — از نجوم و پزشکی تا فلسفه و تاریخ — دست داشت؛ از همین روست که او را «حکیم» خوانده‌اند.</p>
+          <p data-i18n="nz0P2">نظامی برخلاف بسیاری از شاعران روزگارش، شاعر دربار نبود و عمرش را در گنجه، در گوشه‌ی خلوت و مطالعه گذراند. با این همه، پادشاهان و امیران روزگارش هر یک از او کتابی می‌خواستند و او خمسه را به سفارش و نام آنان سرود، اما دلش همیشه با مردم و با داستان‌های کهن ایران بود.</p>
+          <p data-i18n="nz0P3">همسر نخست او «آفاق» نام داشت و نظامی در خسرو و شیرین، شیرین را به یاد او سروده است. پسرش محمد نیز در چند جای خمسه، مخاطب پندهای پدر است؛ پندهایی که هنوز هم خواندنشان دل را گرم می‌کند.</p>
+          <p data-i18n="nz0P4">نظامی با خمسه، راه تازه‌ای در داستان‌سرایی پارسی گشود. پس از او، شاعران بسیاری — از امیرخسرو دهلوی تا جامی — به تقلید از او خمسه سرودند، اما هیچ‌کدام به پای او نرسیدند. داستان‌های او، از خسرو و شیرین تا لیلی و مجنون، سده‌هاست که در ایران و سراسر جهان خوانده و نگاره‌هایشان کشیده می‌شود.</p>
+          <p class="story-note" data-i18n="nz0Note">این متن، آشنایی کوتاهی با زندگی نظامی گنجوی است. از اینجا، پنج کتاب خمسه را به ترتیب سرایش می‌خوانیم: مخزن‌الاسرار، خسرو و شیرین، لیلی و مجنون، هفت پیکر و اسکندرنامه.</p>
+        </article>
+        <article class="full-story">
+          <span class="new-badge" data-new-key="nezami:nz1Title" data-i18n="newBadge">تازه</span>
+          <span class="tag" data-i18n="nz1Tag">کتاب یکم خمسه · به‌ترتیب سرایش</span>
+          <h3 data-i18n="nz1Title">مخزن‌الاسرار — گنجینه‌ی رازها</h3>
+          <figure class="card-fig story-fig living-fig" data-motion="pan"><span class="living-frame"><img draggable="false" src="assets/nezami-makhzan.webp" data-i18n-alt="nz1ImgAlt" alt="نگاره‌ی مینیاتور ایرانی از پنج صندوقچه‌ی زرین و گوهرنشان در باغی با گل‌های سرخ و فواره‌ی آبی، نشان گنجینه‌ی رازهای نظامی" loading="lazy" /><span class="living-glow" aria-hidden="true"></span><span class="living-badge" data-i18n="livingBadge">نگاره‌ی زنده · در حرکت</span></span><figcaption data-i18n="nz1ImgCap">مخزن‌الاسرار — نخستین گنج نظامی، گنجینه‌ای از پند و حکمت و داستان‌های تمثیلی.</figcaption></figure>
+          <p data-i18n="nz1P1">مخزن‌الاسرار، یعنی «گنجینه‌ی رازها»، نخستین کتاب خمسه است که نظامی آن را در جوانی، نزدیک سال ۵۷۰ هجری سرود. این کتاب داستان یک قهرمان نیست؛ بیست «مقاله» است در پند و حکمت، و در پایان هر مقاله، داستانی کوتاه و تمثیلی آمده تا پند آن مقاله در دل بنشیند.</p>
+          <p data-i18n="nz1P2">در این داستان‌ها، نظامی از دادگری پادشاهان، گذر عمر، فروتنی، راست‌گویی و پرهیز از ستم می‌گوید. از نام‌آورترین آن‌ها داستان پیرزنی است که دامن سلطان سنجر را می‌گیرد و از ستم مأمورانش به او شکایت می‌کند، و داستان انوشیروان و وزیرش که از ویرانه‌ها پند می‌گیرند.</p>
+          <p data-i18n="nz1P3">مخزن‌الاسرار به نام فخرالدین بهرام‌شاه، فرمانروای ارزنجان، سروده شد و نظامی در آن، از همان آغاز، نشان داد که شعر برای او تنها بازی با واژه‌ها نیست؛ چراغی است برای راه زندگی.</p>
+          <p data-i18n="nz1P4">خواندن مخزن‌الاسرار مانند گشودن صندوقچه‌ای پر از گوهر است: هر مقاله گوهری است و هر داستان، نوری که بر آن گوهر می‌تابد. این کتاب، دروازه‌ی ورود به جهان خمسه است.</p>
+          <p class="story-note" data-i18n="nz1Note">این متن، گزیده و خلاصه‌ای از مخزن‌الاسرار به فارسی روان است، نه متن کامل منظوم کتاب. مخزن‌الاسرار بیست مقاله دارد و هر مقاله با داستانی تمثیلی پایان می‌یابد.</p>
+        </article>
+        <article class="full-story">
+          <span class="new-badge" data-new-key="nezami:nz2Title" data-i18n="newBadge">تازه</span>
+          <span class="tag" data-i18n="nz2Tag">کتاب دوم خمسه · به‌ترتیب سرایش</span>
+          <h3 data-i18n="nz2Title">خسرو و شیرین</h3>
+          <figure class="card-fig story-fig living-fig" data-motion="zoom"><span class="living-frame"><img draggable="false" src="assets/nezami-khosrow-shirin.webp" data-i18n-alt="nz2ImgAlt" alt="نگاره‌ی مینیاتور ایرانی از خسروپرویز سوار بر اسب سپید با تاج زرین و موهای سیاه بلند، که در باغی کنار چشمه با شیرین، شاهزاده‌ی زیبا با موهای سیاه بلند و دیهیم زرین و جامه‌ی سرخ و زرین، دیدار می‌کند" loading="lazy" /><span class="living-glow" aria-hidden="true"></span><span class="living-badge" data-i18n="livingBadge">نگاره‌ی زنده · در حرکت</span></span><figcaption data-i18n="nz2ImgCap">خسرو و شیرین — دیدار شاهزاده‌ی ساسانی و شاهدخت ارمنی در کنار چشمه، آغاز یکی از بزرگ‌ترین داستان‌های عاشقانه‌ی جهان.</figcaption></figure>
+          <p data-i18n="nz2P1">خسرو و شیرین، نام‌آورترین داستان عاشقانه‌ی نظامی است. خسروپرویز، شاهزاده‌ی ساسانی، از نقاش چیره‌دستش شاپور می‌شنود که در سرزمین ارمنستان، شاهزاده‌ای است به نام شیرین، خواهرزاده‌ی مهین‌بانو، که زیبایی و خردش زبانزد جهان است. شاپور نگاره‌ی خسرو را به شیرین می‌رساند و هر دو، پیش از آن‌که یکدیگر را ببینند، دل به هم می‌بندند.</p>
+          <p data-i18n="nz2P2">خسرو و شیرین پس از سفرها و دیدارهای بسیار، سرانجام به هم می‌رسند؛ اما راه عشقشان هموار نیست. فرهاد، کوهکن عاشق، به عشق شیرین کوه بیستون را می‌کند و جوی شیر می‌سازد و سرانجام با خبر دروغین مرگ شیرین، جان می‌دهد. خسرو نیز روزگار پرآشوبی دارد: از تخت می‌افتد، به روم می‌گریزد و با مریم، دختر قیصر، ازدواج می‌کند.</p>
+          <p data-i18n="nz2P3">سرانجام، پس از مرگ مریم و گذر سال‌ها، خسرو و شیرین به هم می‌رسند و ازدواج می‌کنند. اما این شادی دیری نمی‌پاید: شیرویه، پسر خسرو، پدر را در زندان می‌کشد و شیرین، بر سر پیکر خسرو، جان خود را فدای عشقش می‌کند تا در مرگ هم از او جدا نماند.</p>
+          <p data-i18n="nz2P4">نظامی در این کتاب، شیرین را زنی خردمند، استوار و وفادار ساخته است که در برابر خسروِ خودخواه و هوس‌باز می‌ایستد و او را به راه راست می‌آورد. خسرو و شیرین تنها داستان عشق نیست؛ داستان پادشاهی، غرور، پشیمانی و وفاداری است.</p>
+          <p class="story-note" data-i18n="nz2Note">این متن، بازنویسی گزیده و خلاصه‌ای از خسرو و شیرین به فارسی روان است، نه متن کامل منظوم کتاب. داستان خسرو و شیرین ریشه در تاریخ ساسانی دارد و نظامی آن را به یکی از شاهکارهای ادب جهان بدل کرد.</p>
+        </article>
+        <article class="full-story">
+          <span class="new-badge" data-new-key="nezami:nz3Title" data-i18n="newBadge">تازه</span>
+          <span class="tag" data-i18n="nz3Tag">کتاب سوم خمسه · به‌ترتیب سرایش</span>
+          <h3 data-i18n="nz3Title">لیلی و مجنون</h3>
+          <figure class="card-fig story-fig living-fig" data-motion="pan"><span class="living-frame"><img draggable="false" src="assets/nezami-leyli-majnun.webp" data-i18n-alt="nz3ImgAlt" alt="نگاره‌ی مینیاتور ایرانی از مجنون با موهای سیاه بلند زیر درختی در بیابان، در میان آهوها نشسته و به خیمه‌های دوردست می‌نگرد و لیلی با موهای سیاه بلند و دیهیم زرین و جامه‌ی آبی و زرین کنار خیمه‌ها ایستاده است، با ماه و ستارگان در آسمان آبی" loading="lazy" /><span class="living-glow" aria-hidden="true"></span><span class="living-badge" data-i18n="livingBadge">نگاره‌ی زنده · در حرکت</span></span><figcaption data-i18n="nz3ImgCap">لیلی و مجنون — مجنون در بیابان، در میان آهوها، و لیلی در دوردست کنار خیمه‌ها؛ عشقی که به وصال نرسید و جاودانه شد.</figcaption></figure>
+          <p data-i18n="nz3P1">لیلی و مجنون، داستان عشقی است که به وصال نمی‌رسد. قیس، پسر رئیس قبیله‌ای عرب، در مکتب با لیلی آشنا می‌شود و دل به او می‌بندد. عشقشان آشکار می‌شود و خانواده‌ی لیلی، از بیم رسوایی، او را از قیس جدا می‌کنند. قیس از شدت عشق، سر به بیابان می‌گذارد و مردم او را «مجنون»، یعنی دیوانه، می‌خوانند.</p>
+          <p data-i18n="nz3P2">پدر مجنون بارها برای خواستگاری لیلی می‌رود، اما پدر لیلی نمی‌پذیرد و لیلی را به مردی دیگر، ابن‌سلام، شوهر می‌دهد. لیلی با این همه، دلش با مجنون است و هرگز به شوهرش نزدیک نمی‌شود. مجنون نیز در بیابان، با آهوها و پرندگان هم‌نشین می‌شود و برای لیلی شعر می‌سراید؛ شعرهایی که سینه‌به‌سینه در میان مردم می‌چرخد.</p>
+          <p data-i18n="nz3P3">سال‌ها می‌گذرد. ابن‌سلام می‌میرد و راه وصال باز می‌شود، اما مجنون دیگر آن جوان پیشین نیست؛ عشق، او را از جهان بریده و به حقیقتی فراتر رسانده است. لیلی بیمار می‌شود و می‌میرد و مجنون بر سر گور او جان می‌دهد تا سرانجام، در مرگ، به هم برسند.</p>
+          <p data-i18n="nz3P4">نظامی لیلی و مجنون را به سفارش شروان‌شاه سرود و خود می‌دانست که داستانی بیابانی و ساده را باید با هنر شعرش به گنجینه‌ای بدل کند. این کتاب، سرود عشق پاک و بی‌چشم‌داشت است؛ عشقی که نام «مجنون» را در زبان پارسی، نشان عاشق راستین کرد.</p>
+          <p class="story-note" data-i18n="nz3Note">این متن، بازنویسی گزیده و خلاصه‌ای از لیلی و مجنون به فارسی روان است، نه متن کامل منظوم کتاب. ریشه‌ی داستان، روایت‌های عربی قیس بن ملوح است که نظامی آن را به شاهکاری پارسی بدل کرد.</p>
+        </article>
+        <article class="full-story">
+          <span class="new-badge" data-new-key="nezami:nz4Title" data-i18n="newBadge">تازه</span>
+          <span class="tag" data-i18n="nz4Tag">کتاب چهارم خمسه · به‌ترتیب سرایش</span>
+          <h3 data-i18n="nz4Title">هفت پیکر — بهرام گور و هفت گنبد</h3>
+          <figure class="card-fig story-fig living-fig" data-motion="zoom"><span class="living-frame"><img draggable="false" src="assets/hero-bahram.webp" data-i18n-alt="nz4ImgAlt" alt="نگاره‌ی مینیاتور ایرانی از بهرام گور، پادشاه ساسانی، سوار بر اسب با زره و شنل آبی و زرین و درفش‌های آبی، در میان سپاهیانش" loading="lazy" /><span class="living-glow" aria-hidden="true"></span><span class="living-badge" data-i18n="livingBadge">نگاره‌ی زنده · در حرکت</span></span><figcaption data-i18n="nz4ImgCap">بهرام گور، پادشاه ساسانی و قهرمان هفت پیکر — شاهی شکارچی و دادگر که هر شب در گنبدی به رنگی دیگر، قصه‌ای می‌شنود.</figcaption></figure>
+          <p data-i18n="nz4P1">هفت پیکر، داستان بهرام گور، پادشاه ساسانی است؛ شاهی دلاور و شکارچی که گورخر شکار می‌کرد و از همین رو «بهرام گور» خوانده شد. بهرام در جوانی در کاخ خورنق پرورش یافت و در آن‌جا، در اتاقی بسته، نگاره‌ی هفت شاهزاده از هفت اقلیم جهان را دید و دل به آنان بست.</p>
+          <p data-i18n="nz4P2">چون بهرام به پادشاهی رسید، هر هفت شاهزاده را به همسری گرفت و برای هر یک گنبدی ساخت به رنگی از رنگ‌های هفت‌گانه، پیوندخورده با یکی از هفت سیاره و روزی از هفته: گنبد سیاه، زرد، سبز، سرخ، پیروزه‌ای، صندلی و سپید. بهرام هر شب به گنبدی می‌رفت و شاهزاده‌ی آن گنبد برایش قصه‌ای می‌گفت؛ هفت قصه‌ی شگفت که دل کتاب هفت پیکرند.</p>
+          <p data-i18n="nz4P3">اما بهرام در میان جشن و قصه، از کار کشور غافل شد و وزیر ستمگرش، راست‌روشن، بر مردم ستم کرد و دشمن به مرزها تاخت. بهرام بیدار شد، وزیر را برکنار و مجازات کرد، دادگری را به کشور بازگرداند و خود به دادخواهی مردم نشست.</p>
+          <p data-i18n="nz4P4">سرانجام بهرام، در پی گورخری، به غاری رفت و دیگر بازنگشت؛ گویی زمین او را در خود فرو برد. هفت پیکر، هم داستان عشق و قصه است و هم پندی برای پادشاهان: شاهی که از مردمش غافل شود، تختش را از دست می‌دهد.</p>
+          <p class="story-note" data-i18n="nz4Note">این متن، بازنویسی گزیده و خلاصه‌ای از هفت پیکر به فارسی روان است، نه متن کامل منظوم کتاب. هفت قصه‌ی هفت گنبد، از نام‌آورترین قصه‌های ادب پارسی‌اند و هر یک رنگ و سیاره و روزی ویژه دارد.</p>
+        </article>
+        <article class="full-story">
+          <span class="new-badge" data-new-key="nezami:nz5Title" data-i18n="newBadge">تازه</span>
+          <span class="tag" data-i18n="nz5Tag">کتاب پنجم خمسه · به‌ترتیب سرایش</span>
+          <h3 data-i18n="nz5Title">اسکندرنامه — اسکندر، از جهان‌گشا تا حکیم</h3>
+          <figure class="card-fig story-fig living-fig" data-motion="pan"><span class="living-frame"><img draggable="false" src="assets/nezami-eskandar.webp" data-i18n-alt="nz5ImgAlt" alt="نگاره‌ی مینیاتور ایرانی از اسکندر با تاج زرین و موهای سیاه بلند و جامه‌ی آبی و زرین، در کنار حکیمان و اخترشناسان با اسطرلاب و طومار، پیش روی دیوار بزرگ سنگی میان کوه‌ها و رود زندگی در دره" loading="lazy" /><span class="living-glow" aria-hidden="true"></span><span class="living-badge" data-i18n="livingBadge">نگاره‌ی زنده · در حرکت</span></span><figcaption data-i18n="nz5ImgCap">اسکندرنامه — اسکندر در کنار حکیمان، پیش روی سدی که میان کوه‌ها ساخت؛ پادشاهی که در شعر نظامی، حکیم و جوینده‌ی حقیقت شد.</figcaption></figure>
+          <p data-i18n="nz5P1">اسکندرنامه، واپسین و بلندترین کتاب خمسه است و دو بخش دارد: «شرفنامه» و «اقبالنامه». نظامی در این کتاب، اسکندر مقدونی را از یک جهان‌گشای جنگجو، به پادشاهی دادگر، حکیمی خردمند و سرانجام جوینده‌ای حقیقت‌طلب بدل کرده است؛ اسکندری که در شعر او، چهره‌ای ایرانی و آرمانی دارد.</p>
+          <p data-i18n="nz5P2">در شرفنامه، اسکندر به پادشاهی می‌رسد، ایران را می‌گیرد، با دارا می‌جنگد و سپس به سرزمین‌های گوناگون سفر می‌کند؛ از مصر و هند تا سرزمین تاریکی، در جست‌وجوی آب حیات. خضر راه او را می‌یابد، اما آب حیات از اسکندر پنهان می‌ماند تا بداند که جاودانگی بهره‌ی هیچ پادشاهی نیست.</p>
+          <p data-i18n="nz5P3">در اقبالنامه، اسکندر دیگر تنها جنگجو نیست؛ با حکیمانی چون ارسطو و افلاطون و سقراط هم‌نشین می‌شود، از آنان خرد می‌آموزد، شهری آرمانی و دادگر می‌بیند و سدی بزرگ میان کوه‌ها می‌سازد تا مردم را از یأجوج و مأجوج در امان نگه دارد. سرانجام، اسکندر نیز مانند همه‌ی آدمیان می‌میرد و جهان‌گشایی‌اش پایان می‌یابد.</p>
+          <p data-i18n="nz5P4">اسکندرنامه، وصیت‌نامه‌ی فکری نظامی است: پادشاهی راستین، آن است که با خرد و داد همراه باشد. نظامی با این کتاب، خمسه را به پایان رساند و نامش را برای همیشه در آسمان شعر پارسی نشاند.</p>
+          <p class="story-note" data-i18n="nz5Note">این متن، بازنویسی گزیده و خلاصه‌ای از اسکندرنامه به فارسی روان است، نه متن کامل منظوم کتاب. اسکندرِ نظامی با اسکندر تاریخی یکسان نیست؛ او در این کتاب، پادشاهی آرمانی و حکیم است.</p>
+        </article>
       </section>
 
       <section class="heritage" id="festivals" data-view="festivals" aria-label="Ancient Iranian festivals calendar">
@@ -12036,7 +12133,7 @@
           gwLead: "Mehr Iran Dokht now has two separate sections. Choose where you would like to go:",
           gwCultureKicker: "First section",
           gwShopKicker: "Second section",
-          gwCultureText: "Shahnameh, Avesta, the Gathas and One Thousand and One Nights; the imperial calendar, ancient festivals, monuments, carpets and legendary creatures of Iran \u2014 to read and to listen, in my own voice.",
+          gwCultureText: "Shahnameh, Avesta, the Gathas, One Thousand and One Nights and the Khamsa of Nezami Ganjavi; the imperial calendar, ancient festivals, monuments, carpets and legendary creatures of Iran \u2014 to read and to listen, in my own voice.",
           gwCultureBtn: "Enter the Cultural & Historical Section",
           gwShopText: "Lion-and-Sun pillbox hats, vests and metal pins of ancient Iran, together with keepsakes from our partners \u2014 to browse and to buy.",
           gwShopBtn: "Enter the Shop",
@@ -12057,7 +12154,7 @@
           heroGreeting: "Greetings to you",
           heroKicker: "Ancient, mythic books of Iran",
           heroTitle: "Treasures from the heart of <em>ancient Iran</em>",
-          heroLead: "Here we read and listen to the Shahnameh, the Avesta and One Thousand and One Nights together; I read and narrate all three books for you from the very beginning, in order, in my own voice.",
+          heroLead: "Here we read and listen to the Shahnameh, the Avesta, One Thousand and One Nights and the Khamsa of Nezami Ganjavi together; I bring you the books from the very beginning, in order, and narrate most of them in my own voice too.",
           ctaShahnameh: "The Shahnameh",
           ctaAvesta: "The Avesta",
           ctaNights: "One Thousand and One Nights",
@@ -12126,13 +12223,76 @@
           catMonAlt: "The tall stone columns of Persepolis against a blue sky",
           booksAria: "Ancient books",
           booksKicker: "Ancient, mythic books of Iran",
-          booksTitle: "Ancient Books — <em>four treasures of Iran</em>",
-          booksIntro: "I read and narrate all four books for you from the very beginning, in order, in my own voice. Tap any book to open it.",
+          booksTitle: "Ancient Books — <em>five treasures of Iran</em>",
+          booksIntro: "I bring you all five books from the very beginning, in order; you can also hear the Shahnameh, the Avesta, the Gathas and One Thousand and One Nights in my own voice, and the Khamsa of Nezami Ganjavi has newly joined the books. Tap any book to open it.",
           bookShSub: "The tales of Iran's kings and heroes, composed by Ferdowsi",
           bookAvSub: "The sacred hymns of Zoroaster and ancient Iran",
           bookGSub: "Zoroaster's own hymns, the oldest part of the Avesta",
           bookNSub: "The tales Shahrazad told Shahriar, night after night",
           bookOpen: "Open the book",
+          navNezami: "The Khamsa of Nezami Ganjavi",
+          bookNzSub: "Nezami Ganjavi's five treasures: from Khosrow and Shirin to Leyli and Majnun",
+          nzAria: "The Khamsa of Nezami Ganjavi",
+          nzKicker: "Nezami's five treasures",
+          nzTitle: "The Khamsa of Nezami Ganjavi — <em>five treasures of Persian poetry</em>",
+          nzIntro: "Hakim Nezami Ganjavi, the great Iranian poet of the sixth Islamic century, composed five long masnavi poems known as the Khamsa, the “Five Treasures”: Makhzan al-Asrar (The Treasury of Secrets), Khosrow and Shirin, Leyli and Majnun, Haft Peykar (The Seven Portraits) and the Eskandarnameh (Book of Alexander). In this section we present all five books in the order Nezami composed them; first we meet the poet himself, then we read each book's story in clear, abridged prose. These texts are retellings and summaries, not the complete verse of the books.",
+          nzHeroAlt: "Persian miniature painting of Nezami Ganjavi writing the Khamsa in a garden pavilion in Ganja, with five golden treasure chests beside him for his five treasures, the city and mountains in the distance",
+          nzHeroCap: "Nezami Ganjavi in a garden of Ganja, composing the Khamsa — with five golden chests for his “Five Treasures”.",
+          livingTextNezami: "The garden flowers of Ganja bloom, the fountain sparkles and light slowly slides across the scene — just like the day Nezami composed the Khamsa. If your eyes tire, pause the motion with the button here.",
+          nz0Tag: "Beginning of the book · The poet's life",
+          nz0Title: "Nezami Ganjavi, the Sage of Ganja",
+          nz0ImgAlt: "Persian miniature painting of Nezami Ganjavi with long black hair and a royal-blue and gold robe, writing in a great book in a garden pavilion",
+          nz0ImgCap: "Nezami Ganjavi — the sage who stayed in Ganja all his life and conquered the world from there with his poetry.",
+          nz0P1: "Hakim Jamal al-Din Abu Muhammad Ilyas ibn Yusuf, known as Nezami Ganjavi, was born around 1141 CE in the city of Ganja and died there around 1209. He is among the greatest poets of Iran, learned in many sciences — from astronomy and medicine to philosophy and history — which is why he is called Hakim, the Sage.",
+          nz0P2: "Unlike many poets of his age, Nezami was not a court poet; he spent his life in Ganja, in retreat and study. Yet the kings and princes of his time each asked him for a book, and he composed the Khamsa at their request and in their names, while his heart always remained with the people and with the ancient tales of Iran.",
+          nz0P3: "His first wife was named Afaq, and in Khosrow and Shirin he shaped Shirin in her memory. His son Muhammad is also addressed in several places of the Khamsa, receiving his father's counsels — counsels that still warm the heart today.",
+          nz0P4: "With the Khamsa, Nezami opened a new path in Persian storytelling. After him many poets — from Amir Khosrow of Delhi to Jami — composed Khamsas in imitation of his, but none reached his stature. His tales, from Khosrow and Shirin to Leyli and Majnun, have been read and painted in Iran and across the world for centuries.",
+          nz0Note: "This text is a short introduction to the life of Nezami Ganjavi. From here we read the five books of the Khamsa in the order of their composition: Makhzan al-Asrar, Khosrow and Shirin, Leyli and Majnun, Haft Peykar and the Eskandarnameh.",
+          nz1Tag: "First book of the Khamsa · In order of composition",
+          nz1Title: "Makhzan al-Asrar — The Treasury of Secrets",
+          nz1ImgAlt: "Persian miniature painting of five golden, jewel-set treasure chests in a garden with red roses and a blue fountain, emblem of Nezami's Treasury of Secrets",
+          nz1ImgCap: "Makhzan al-Asrar — Nezami's first treasure, a treasury of counsel, wisdom and allegorical tales.",
+          nz1P1: "Makhzan al-Asrar, “The Treasury of Secrets”, is the first book of the Khamsa, composed in Nezami's youth around 1174 CE. It is not the tale of one hero; it is twenty “discourses” of counsel and wisdom, each ending with a short allegorical story so that its lesson settles in the heart.",
+          nz1P2: "In these tales Nezami speaks of the justice of kings, the passing of life, humility, truthfulness and refraining from oppression. Among the most famous are the old woman who seizes Sultan Sanjar's skirt and complains of his officials' tyranny, and Anushirvan with his vizier, taking counsel from ruins.",
+          nz1P3: "Makhzan al-Asrar was composed for Fakhr al-Din Bahramshah, ruler of Erzincan, and in it Nezami showed from the very beginning that poetry for him was no mere play of words; it was a lamp for the road of life.",
+          nz1P4: "Reading Makhzan al-Asrar is like opening a chest full of jewels: each discourse is a jewel, and each tale the light that falls upon it. This book is the gateway into the world of the Khamsa.",
+          nz1Note: "This text is an abridged retelling of Makhzan al-Asrar in clear prose, not the complete verse of the book. Makhzan al-Asrar has twenty discourses, each ending with an allegorical tale.",
+          nz2Tag: "Second book of the Khamsa · In order of composition",
+          nz2Title: "Khosrow and Shirin",
+          nz2ImgAlt: "Persian miniature painting of Khosrow Parviz on a white horse with a golden crown and long black hair, meeting Shirin, the beautiful princess with long black hair, a golden diadem and a crimson and gold dress, by a spring in a garden",
+          nz2ImgCap: "Khosrow and Shirin — the meeting of the Sasanian prince and the Armenian princess by the spring, the beginning of one of the world's greatest love stories.",
+          nz2P1: "Khosrow and Shirin is Nezami's most famous love story. Khosrow Parviz, the Sasanian prince, hears from his master painter Shapur that in Armenia there is a princess named Shirin, niece of Mahin Banu, whose beauty and wisdom are famed throughout the world. Shapur carries Khosrow's portrait to Shirin, and the two fall in love before ever seeing one another.",
+          nz2P2: "After many journeys and meetings, Khosrow and Shirin finally come together; but their road of love is not smooth. Farhad, the stonecutter in love, carves Mount Bisutun for Shirin and builds a canal of milk, and at last dies upon the false news of Shirin's death. Khosrow's own days are turbulent too: he falls from the throne, flees to Rome and marries Maryam, the Caesar's daughter.",
+          nz2P3: "At last, after Maryam's death and the passing of years, Khosrow and Shirin are united in marriage. But the joy does not last: Shiruya, Khosrow's son, kills his father in prison, and Shirin gives her own life beside Khosrow's body, so as not to be parted from him even in death.",
+          nz2P4: "In this book Nezami made Shirin a wise, steadfast and faithful woman who stands before the selfish, pleasure-seeking Khosrow and sets him on the right path. Khosrow and Shirin is not only a tale of love; it is a tale of kingship, pride, repentance and loyalty.",
+          nz2Note: "This text is an abridged retelling of Khosrow and Shirin in clear prose, not the complete verse of the book. The story has roots in Sasanian history, and Nezami made it one of the masterpieces of world literature.",
+          nz3Tag: "Third book of the Khamsa · In order of composition",
+          nz3Title: "Leyli and Majnun",
+          nz3ImgAlt: "Persian miniature painting of Majnun with long black hair beneath a tree in the desert, seated among gazelles and gazing toward distant tents, while Leyli with long black hair, a golden diadem and a blue and gold dress stands by the tents, under a moon and stars in a blue sky",
+          nz3ImgCap: "Leyli and Majnun — Majnun in the desert among the gazelles, and Leyli in the distance by the tents; a love that never reached union and became eternal.",
+          nz3P1: "Leyli and Majnun is the story of a love that never reaches union. Qays, son of an Arab tribal chief, meets Leyli at school and gives her his heart. Their love becomes known, and Leyli's family, fearing disgrace, separates her from Qays. In the intensity of his love Qays takes to the desert, and people call him Majnun — the madman.",
+          nz3P2: "Majnun's father goes many times to ask for Leyli's hand, but her father refuses and marries her to another man, Ibn Salam. Yet Leyli's heart remains with Majnun, and she never draws near her husband. Majnun, in the desert, keeps company with gazelles and birds and composes poems for Leyli — poems that pass from breast to breast among the people.",
+          nz3P3: "Years go by. Ibn Salam dies and the road to union opens, but Majnun is no longer the youth he was; love has cut him off from the world and carried him to a truth beyond it. Leyli falls ill and dies, and Majnun gives his life upon her grave, so that at last, in death, they are together.",
+          nz3P4: "Nezami composed Leyli and Majnun at the request of the Shirvanshah, knowing he must turn a simple desert tale, by the art of his poetry, into a treasure. This book is the hymn of pure, selfless love — the love that made the name “Majnun” in Persian the very sign of the true lover.",
+          nz3Note: "This text is an abridged retelling of Leyli and Majnun in clear prose, not the complete verse of the book. The story's roots are the Arabic tales of Qays ibn al-Mulawwah, which Nezami turned into a Persian masterpiece.",
+          nz4Tag: "Fourth book of the Khamsa · In order of composition",
+          nz4Title: "Haft Peykar — Bahram Gur and the Seven Domes",
+          nz4ImgAlt: "Persian miniature painting of Bahram Gur, the Sasanian king, on horseback in armour and a blue and gold cloak with blue banners, among his soldiers",
+          nz4ImgCap: "Bahram Gur, the Sasanian king and hero of Haft Peykar — a hunter and just king who each night, in a dome of a different colour, hears a tale.",
+          nz4P1: "Haft Peykar is the story of Bahram Gur, the Sasanian king; a brave, hunting king who hunted the onager — gur in Persian — and was therefore called Bahram Gur. In his youth Bahram was raised in the palace of Khawarnaq, and there, in a locked chamber, he saw the portraits of seven princesses from the seven climes of the world and gave them his heart.",
+          nz4P2: "When Bahram came to the throne, he married all seven princesses and built for each a dome in one of the seven colours, joined to one of the seven planets and a day of the week: the black dome, the yellow, the green, the red, the turquoise, the sandalwood and the white. Each night Bahram went to a dome and its princess told him a tale — seven wondrous tales that are the heart of Haft Peykar.",
+          nz4P3: "But amid feasting and tales, Bahram neglected the affairs of the kingdom; his tyrannical vizier, Rast-Rawshan, oppressed the people and the enemy attacked the borders. Bahram awoke, dismissed and punished the vizier, restored justice to the land and himself sat to hear the people's grievances.",
+          nz4P4: "At last Bahram, pursuing an onager, entered a cave and never returned; it was as if the earth had swallowed him. Haft Peykar is both a tale of love and storytelling and a counsel for kings: a king heedless of his people loses his throne.",
+          nz4Note: "This text is an abridged retelling of Haft Peykar in clear prose, not the complete verse of the book. The seven tales of the seven domes are among the most famous tales of Persian literature, each with its own colour, planet and day.",
+          nz5Tag: "Fifth book of the Khamsa · In order of composition",
+          nz5Title: "Eskandarnameh — Alexander, from Conqueror to Sage",
+          nz5ImgAlt: "Persian miniature painting of Alexander with a golden crown, long black hair and a blue and gold robe, beside sages and astronomers with an astrolabe and scrolls, before a great stone wall between mountains with a river of life in the valley",
+          nz5ImgCap: "Eskandarnameh — Alexander beside the sages, before the wall he built between the mountains; the king who in Nezami's poem became a sage and seeker of truth.",
+          nz5P1: "The Eskandarnameh is the last and longest book of the Khamsa, in two parts: the Sharafnameh and the Eqbalnameh. In this book Nezami transforms Alexander of Macedon from a conquering warrior into a just king, a wise sage and at last a seeker of truth; an Alexander who in his poem bears an Iranian and ideal face.",
+          nz5P2: "In the Sharafnameh, Alexander comes to the throne, takes Iran, wars with Darius and then journeys to many lands — from Egypt and India to the Land of Darkness, in search of the Water of Life. Khizr finds its path, but the Water of Life stays hidden from Alexander, so that he learns immortality is no king's portion.",
+          nz5P3: "In the Eqbalnameh, Alexander is no longer only a warrior; he sits with sages such as Aristotle, Plato and Socrates, learns wisdom from them, beholds an ideal and just city, and builds a great wall between the mountains to keep the people safe from Gog and Magog. At last Alexander too, like all human beings, dies, and his world-conquest ends.",
+          nz5P4: "The Eskandarnameh is Nezami's intellectual testament: true kingship is that which is joined with wisdom and justice. With this book Nezami completed the Khamsa and set his name forever in the sky of Persian poetry.",
+          nz5Note: "This text is an abridged retelling of the Eskandarnameh in clear prose, not the complete verse of the book. Nezami's Alexander is not the historical Alexander; in this book he is an ideal, sage king.",
           prod1Title: "Golden metal pin — “Shahbaz, the Shahbaz Standard”",
           prod1Text: "The Shahbaz, a golden eagle with outspread wings, was the imperial standard of the Achaemenids: an emblem raised on a tall pole ahead of the king and the army of Iran, symbolizing royal farr and glory, power and victory. It is among the oldest symbols of the Iranian land, seen on ancient works and coins. This golden metal pin shows that ancient Shahbaz in a square frame with a triangular border.",
           prod1Alt: "Golden metal Shahbaz pin on an old wooden table; a square gold pin engraved with the outspread-winged eagle of the Achaemenid Shahbaz standard, with a triangular border",
@@ -16316,7 +16476,7 @@
           gwLead: "Mehr Iran Dokht a d\u00e9sormais deux sections distinctes. Choisissez o\u00f9 vous voulez aller :",
           gwCultureKicker: "Premi\u00e8re section",
           gwShopKicker: "Deuxi\u00e8me section",
-          gwCultureText: "Shahnameh, Avesta, les Gathas et Les Mille et Une Nuits ; le calendrier imp\u00e9rial, les f\u00eates anciennes, les monuments, les tapis et les cr\u00e9atures l\u00e9gendaires d'Iran \u2014 \u00e0 lire et \u00e0 \u00e9couter, de ma propre voix.",
+          gwCultureText: "Shahnameh, Avesta, les Gathas, Les Mille et Une Nuits et le Khamsa de Nezami Ganjavi ; le calendrier imp\u00e9rial, les f\u00eates anciennes, les monuments, les tapis et les cr\u00e9atures l\u00e9gendaires d'Iran \u2014 \u00e0 lire et \u00e0 \u00e9couter, de ma propre voix.",
           gwCultureBtn: "Entrer dans la section culturelle et historique",
           gwShopText: "Chapeaux pillbox Lion-et-Soleil, gilets et \u00e9pinglettes en m\u00e9tal de l'Iran ancien, ainsi que les souvenirs de nos partenaires \u2014 \u00e0 d\u00e9couvrir et \u00e0 acheter.",
           gwShopBtn: "Entrer dans la boutique",
@@ -16337,7 +16497,7 @@
           heroGreeting: "Salutations à vous",
           heroKicker: "Livres anciens et mythiques de l'Iran",
           heroTitle: "Trésors du cœur de <em>l'Iran ancien</em>",
-          heroLead: "Ici, nous lisons et écoutons ensemble le Shahnameh, l'Avesta et les Mille et Une Nuits ; je vous lis et raconte ces livres depuis le tout début, dans l'ordre, de ma propre voix.",
+          heroLead: "Ici, nous lisons et écoutons ensemble le Shahnameh, l'Avesta, les Mille et Une Nuits et le Khamsa de Nezami Ganjavi ; je vous apporte ces livres depuis le tout début, dans l'ordre, et je vous en raconte la plupart de ma propre voix aussi.",
           ctaShahnameh: "Le Shahnameh",
           ctaAvesta: "L'Avesta",
           ctaNights: "Les Mille et Une Nuits",
@@ -16406,13 +16566,76 @@
           catMonAlt: "Les hautes colonnes de pierre de Persépolis sous un ciel bleu",
           booksAria: "Livres anciens",
           booksKicker: "Livres anciens et mythiques de l'Iran",
-          booksTitle: "Livres anciens — <em>quatre trésors de l'Iran</em>",
-          booksIntro: "Je vous lis et raconte ces quatre livres depuis le tout début, dans l'ordre, de ma propre voix. Touchez un livre pour l'ouvrir.",
+          booksTitle: "Livres anciens — <em>cinq trésors de l'Iran</em>",
+          booksIntro: "Je vous apporte ces cinq livres depuis le tout début, dans l'ordre ; vous pouvez aussi écouter le Shahnameh, l'Avesta, les Gathas et Les Mille et Une Nuits de ma propre voix, et le Khamsa de Nezami Ganjavi vient de rejoindre les livres. Touchez un livre pour l'ouvrir.",
           bookShSub: "Les récits des rois et des héros de l'Iran, composés par Ferdowsi",
           bookAvSub: "Les hymnes sacrés de Zoroastre et de l'Iran antique",
           bookGSub: "Les hymnes de Zoroastre lui-même, la plus ancienne partie de l'Avesta",
           bookNSub: "Les contes que Shahrazad raconta à Shahriar, nuit après nuit",
           bookOpen: "Ouvrir le livre",
+          navNezami: "Le Khamsa de Nezami Ganjavi",
+          bookNzSub: "Les cinq trésors de Nezami Ganjavi : de Khosrow et Shirin à Leyli et Majnoun",
+          nzAria: "Le Khamsa de Nezami Ganjavi",
+          nzKicker: "Les cinq trésors de Nezami",
+          nzTitle: "Le Khamsa de Nezami Ganjavi — <em>cinq trésors de la poésie persane</em>",
+          nzIntro: "Hakim Nezami Ganjavi, le grand poète iranien du VIe siècle de l'hégire, composa cinq longs poèmes masnavi connus sous le nom de Khamsa, les « Cinq Trésors » : Makhzan al-Asrar (Le Trésor des secrets), Khosrow et Shirin, Leyli et Majnoun, Haft Peykar (Les Sept Portraits) et l'Eskandarnameh (Le Livre d'Alexandre). Dans cette section, nous présentons les cinq livres dans l'ordre où Nezami les composa ; d'abord nous rencontrons le poète lui-même, puis nous lisons l'histoire de chaque livre en prose claire et abrégée. Ces textes sont des récits et des résumés, non les vers complets des livres.",
+          nzHeroAlt: "Miniature persane de Nezami Ganjavi écrivant le Khamsa dans un pavillon de jardin à Ganja, cinq coffrets dorés à ses côtés pour ses cinq trésors, la ville et les montagnes au loin",
+          nzHeroCap: "Nezami Ganjavi dans un jardin de Ganja, composant le Khamsa — avec cinq coffrets dorés pour ses « Cinq Trésors ».",
+          livingTextNezami: "Les fleurs du jardin de Ganja s'épanouissent, la fontaine scintille et la lumière glisse lentement sur la scène — comme le jour où Nezami composa le Khamsa. Si vos yeux se fatiguent, mettez le mouvement en pause avec le bouton ici.",
+          nz0Tag: "Début du livre · La vie du poète",
+          nz0Title: "Nezami Ganjavi, le sage de Ganja",
+          nz0ImgAlt: "Miniature persane de Nezami Ganjavi aux longs cheveux noirs et à la robe bleu royal et or, écrivant dans un grand livre dans un pavillon de jardin",
+          nz0ImgCap: "Nezami Ganjavi — le sage qui resta toute sa vie à Ganja et conquit le monde de là par sa poésie.",
+          nz0P1: "Hakim Jamal al-Din Abou Muhammad Ilyas ibn Yusuf, connu sous le nom de Nezami Ganjavi, naquit vers 1141 à Ganja et y mourut vers 1209. Il est l'un des plus grands poètes de l'Iran, savant en maintes sciences — de l'astronomie et la médecine à la philosophie et l'histoire — d'où son surnom de Hakim, le Sage.",
+          nz0P2: "Contrairement à bien des poètes de son temps, Nezami n'était pas un poète de cour ; il passa sa vie à Ganja, dans la retraite et l'étude. Pourtant les rois et les princes de son époque lui demandèrent chacun un livre, et il composa le Khamsa à leur demande et en leur nom, tandis que son cœur restait toujours avec le peuple et les contes anciens de l'Iran.",
+          nz0P3: "Sa première épouse s'appelait Afaq, et dans Khosrow et Shirin il façonna Shirin en sa mémoire. Son fils Muhammad est aussi interpellé en plusieurs endroits du Khamsa, recevant les conseils de son père — des conseils qui réchauffent encore le cœur aujourd'hui.",
+          nz0P4: "Avec le Khamsa, Nezami ouvrit une voie nouvelle au récit persan. Après lui, bien des poètes — d'Amir Khosrow de Delhi à Jami — composèrent des Khamsa à son imitation, mais aucun n'atteignit sa stature. Ses contes, de Khosrow et Shirin à Leyli et Majnoun, sont lus et peints en Iran et dans le monde entier depuis des siècles.",
+          nz0Note: "Ce texte est une courte présentation de la vie de Nezami Ganjavi. À partir d'ici, nous lisons les cinq livres du Khamsa dans l'ordre de leur composition : Makhzan al-Asrar, Khosrow et Shirin, Leyli et Majnoun, Haft Peykar et l'Eskandarnameh.",
+          nz1Tag: "Premier livre du Khamsa · Dans l'ordre de composition",
+          nz1Title: "Makhzan al-Asrar — Le Trésor des secrets",
+          nz1ImgAlt: "Miniature persane de cinq coffrets dorés sertis de joyaux dans un jardin aux roses rouges et à la fontaine bleue, emblème du Trésor des secrets de Nezami",
+          nz1ImgCap: "Makhzan al-Asrar — le premier trésor de Nezami, un trésor de conseils, de sagesse et de contes allégoriques.",
+          nz1P1: "Makhzan al-Asrar, « Le Trésor des secrets », est le premier livre du Khamsa, composé dans la jeunesse de Nezami vers 1174. Ce n'est pas le récit d'un seul héros ; ce sont vingt « discours » de conseil et de sagesse, chacun s'achevant par un court conte allégorique afin que sa leçon s'installe dans le cœur.",
+          nz1P2: "Dans ces contes, Nezami parle de la justice des rois, du passage de la vie, de l'humilité, de la véracité et du refus de l'oppression. Parmi les plus célèbres : la vieille femme qui saisit le pan de la robe du sultan Sanjar et se plaint de la tyrannie de ses officiers, et Anushirvan avec son vizir, tirant conseil des ruines.",
+          nz1P3: "Makhzan al-Asrar fut composé pour Fakhr al-Din Bahramshah, souverain d'Erzincan, et Nezami y montra dès le début que la poésie n'était pas pour lui un simple jeu de mots ; c'était une lampe pour le chemin de la vie.",
+          nz1P4: "Lire Makhzan al-Asrar, c'est comme ouvrir un coffre plein de joyaux : chaque discours est un joyau, et chaque conte la lumière qui tombe sur lui. Ce livre est la porte d'entrée du monde du Khamsa.",
+          nz1Note: "Ce texte est un récit abrégé de Makhzan al-Asrar en prose claire, non les vers complets du livre. Makhzan al-Asrar compte vingt discours, chacun s'achevant par un conte allégorique.",
+          nz2Tag: "Deuxième livre du Khamsa · Dans l'ordre de composition",
+          nz2Title: "Khosrow et Shirin",
+          nz2ImgAlt: "Miniature persane de Khosrow Parviz sur un cheval blanc, couronne dorée et longs cheveux noirs, rencontrant Shirin, la belle princesse aux longs cheveux noirs, au diadème doré et à la robe cramoisie et or, près d'une source dans un jardin",
+          nz2ImgCap: "Khosrow et Shirin — la rencontre du prince sassanide et de la princesse arménienne près de la source, début de l'une des plus grandes histoires d'amour du monde.",
+          nz2P1: "Khosrow et Shirin est la plus célèbre histoire d'amour de Nezami. Khosrow Parviz, le prince sassanide, apprend de son peintre maître Shapur qu'en Arménie vit une princesse nommée Shirin, nièce de Mahin Banu, dont la beauté et la sagesse sont renommées dans le monde entier. Shapur porte le portrait de Khosrow à Shirin, et les deux tombent amoureux avant même de se voir.",
+          nz2P2: "Après bien des voyages et des rencontres, Khosrow et Shirin finissent par se rejoindre ; mais leur chemin d'amour n'est pas sans embûches. Farhad, le tailleur de pierre amoureux, creuse le mont Bisutun pour Shirin et construit un canal de lait, puis meurt à la fausse nouvelle de la mort de Shirin. Les jours de Khosrow sont eux aussi tourmentés : il tombe du trône, fuit à Rome et épouse Maryam, la fille du César.",
+          nz2P3: "Enfin, après la mort de Maryam et le passage des années, Khosrow et Shirin sont unis par le mariage. Mais la joie ne dure pas : Shiruya, le fils de Khosrow, tue son père en prison, et Shirin donne sa propre vie auprès du corps de Khosrow, pour n'être séparée de lui même dans la mort.",
+          nz2P4: "Dans ce livre, Nezami fit de Shirin une femme sage, ferme et fidèle, qui se dresse devant Khosrow égoïste et jouisseur et le remet sur le droit chemin. Khosrow et Shirin n'est pas seulement un récit d'amour ; c'est un récit de royauté, d'orgueil, de repentir et de loyauté.",
+          nz2Note: "Ce texte est un récit abrégé de Khosrow et Shirin en prose claire, non les vers complets du livre. L'histoire a ses racines dans l'histoire sassanide, et Nezami en fit l'un des chefs-d'œuvre de la littérature mondiale.",
+          nz3Tag: "Troisième livre du Khamsa · Dans l'ordre de composition",
+          nz3Title: "Leyli et Majnoun",
+          nz3ImgAlt: "Miniature persane de Majnoun aux longs cheveux noirs sous un arbre dans le désert, assis parmi les gazelles et regardant vers des tentes lointaines, tandis que Leyli aux longs cheveux noirs, au diadème doré et à la robe bleue et or se tient près des tentes, sous la lune et les étoiles d'un ciel bleu",
+          nz3ImgCap: "Leyli et Majnoun — Majnoun dans le désert parmi les gazelles, et Leyli au loin près des tentes ; un amour qui n'atteignit jamais l'union et devint éternel.",
+          nz3P1: "Leyli et Majnoun est l'histoire d'un amour qui n'atteint jamais l'union. Qays, fils d'un chef de tribu arabe, rencontre Leyli à l'école et lui donne son cœur. Leur amour devient connu, et la famille de Leyli, craignant le déshonneur, la sépare de Qays. Dans l'intensité de son amour, Qays prend le désert, et les gens l'appellent Majnoun — le fou.",
+          nz3P2: "Le père de Majnoun va maintes fois demander la main de Leyli, mais son père refuse et la marie à un autre homme, Ibn Salam. Pourtant le cœur de Leyli reste avec Majnoun, et elle ne s'approche jamais de son mari. Majnoun, dans le désert, tient compagnie aux gazelles et aux oiseaux et compose des poèmes pour Leyli — des poèmes qui passent de poitrine en poitrine parmi le peuple.",
+          nz3P3: "Les années passent. Ibn Salam meurt et la voie de l'union s'ouvre, mais Majnoun n'est plus le jeune homme qu'il était ; l'amour l'a retranché du monde et porté vers une vérité au-delà. Leyli tombe malade et meurt, et Majnoun donne sa vie sur sa tombe, afin qu'enfin, dans la mort, ils soient ensemble.",
+          nz3P4: "Nezami composa Leyli et Majnoun à la demande du Shirvanshah, sachant qu'il devait faire d'un simple conte du désert, par l'art de sa poésie, un trésor. Ce livre est l'hymne de l'amour pur et désintéressé — l'amour qui fit du nom « Majnoun », en persan, le signe même de l'amant véritable.",
+          nz3Note: "Ce texte est un récit abrégé de Leyli et Majnoun en prose claire, non les vers complets du livre. Les racines de l'histoire sont les récits arabes de Qays ibn al-Mulawwah, que Nezami transforma en chef-d'œuvre persan.",
+          nz4Tag: "Quatrième livre du Khamsa · Dans l'ordre de composition",
+          nz4Title: "Haft Peykar — Bahram Gur et les Sept Dômes",
+          nz4ImgAlt: "Miniature persane de Bahram Gur, le roi sassanide, à cheval en armure et manteau bleu et or, avec des étendards bleus, parmi ses soldats",
+          nz4ImgCap: "Bahram Gur, le roi sassanide et héros de Haft Peykar — un roi chasseur et juste qui chaque nuit, dans un dôme d'une autre couleur, écoute un conte.",
+          nz4P1: "Haft Peykar est l'histoire de Bahram Gur, le roi sassanide ; un roi brave et chasseur qui chassait l'onagre — gur en persan — et fut donc appelé Bahram Gur. Dans sa jeunesse, Bahram fut élevé au palais de Khawarnaq, et là, dans une chambre verrouillée, il vit les portraits de sept princesses des sept climats du monde et leur donna son cœur.",
+          nz4P2: "Quand Bahram monta sur le trône, il épousa les sept princesses et bâtit pour chacune un dôme d'une des sept couleurs, liée à l'une des sept planètes et à un jour de la semaine : le dôme noir, le jaune, le vert, le rouge, le turquoise, le santal et le blanc. Chaque nuit, Bahram se rendait dans un dôme et sa princesse lui racontait un conte — sept contes merveilleux qui sont le cœur de Haft Peykar.",
+          nz4P3: "Mais au milieu des festins et des contes, Bahram négligea les affaires du royaume ; son vizir tyrannique, Rast-Rawshan, opprima le peuple et l'ennemi attaqua les frontières. Bahram se réveilla, renvoya et punit le vizir, rétablit la justice dans le pays et s'assit lui-même pour entendre les doléances du peuple.",
+          nz4P4: "Enfin Bahram, poursuivant un onagre, entra dans une grotte et ne revint jamais ; c'était comme si la terre l'avait englouti. Haft Peykar est à la fois un récit d'amour et de contes et un conseil pour les rois : un roi insouciant de son peuple perd son trône.",
+          nz4Note: "Ce texte est un récit abrégé de Haft Peykar en prose claire, non les vers complets du livre. Les sept contes des sept dômes comptent parmi les plus célèbres contes de la littérature persane, chacun avec sa couleur, sa planète et son jour.",
+          nz5Tag: "Cinquième livre du Khamsa · Dans l'ordre de composition",
+          nz5Title: "Eskandarnameh — Alexandre, du conquérant au sage",
+          nz5ImgAlt: "Miniature persane d'Alexandre à la couronne dorée, aux longs cheveux noirs et à la robe bleue et or, auprès des sages et des astronomes avec un astrolabe et des rouleaux, devant un grand mur de pierre entre les montagnes, avec une rivière de vie dans la vallée",
+          nz5ImgCap: "Eskandarnameh — Alexandre auprès des sages, devant le mur qu'il bâtit entre les montagnes ; le roi qui, dans le poème de Nezami, devint sage et chercheur de vérité.",
+          nz5P1: "L'Eskandarnameh est le dernier et le plus long livre du Khamsa, en deux parties : le Sharafnameh et l'Eqbalnameh. Dans ce livre, Nezami transforme Alexandre de Macédoine, de guerrier conquérant, en roi juste, en sage savant et enfin en chercheur de vérité ; un Alexandre qui, dans son poème, porte un visage iranien et idéal.",
+          nz5P2: "Dans le Sharafnameh, Alexandre monte sur le trône, prend l'Iran, fait la guerre à Darius puis voyage vers bien des terres — de l'Égypte et l'Inde au Pays des Ténèbres, en quête de l'Eau de la Vie. Khizr en trouve le chemin, mais l'Eau de la Vie reste cachée à Alexandre, afin qu'il apprenne que l'immortalité n'est la part d'aucun roi.",
+          nz5P3: "Dans l'Eqbalnameh, Alexandre n'est plus seulement un guerrier ; il siège avec des sages tels qu'Aristote, Platon et Socrate, apprend d'eux la sagesse, contemple une cité idéale et juste, et bâtit un grand mur entre les montagnes pour garder le peuple à l'abri de Gog et Magog. Enfin Alexandre aussi, comme tous les humains, meurt, et sa conquête du monde s'achève.",
+          nz5P4: "L'Eskandarnameh est le testament intellectuel de Nezami : la vraie royauté est celle qui s'unit à la sagesse et à la justice. Avec ce livre, Nezami acheva le Khamsa et plaça son nom pour toujours dans le ciel de la poésie persane.",
+          nz5Note: "Ce texte est un récit abrégé de l'Eskandarnameh en prose claire, non les vers complets du livre. L'Alexandre de Nezami n'est pas l'Alexandre historique ; dans ce livre, il est un roi idéal et sage.",
           prod1Title: "Broche en métal doré — « Shahbaz, l'étendard Shahbaz »",
           prod1Text: "Le Shahbaz, un aigle doré aux ailes déployées, était l'étendard impérial des Achéménides : un emblème dressé sur une longue hampe devant le roi et l'armée de l'Iran, symbole de la gloire royale (farr), de la puissance et de la victoire. C'est l'un des plus anciens symboles de la terre d'Iran, que l'on voit sur les œuvres et les monnaies antiques. Cette broche en métal doré présente cet antique Shahbaz dans un cadre carré à bordure triangulaire.",
           prod1Alt: "Broche Shahbaz en métal doré sur une vieille table en bois ; une broche carrée dorée gravée de l'aigle aux ailes déployées de l'étendard Shahbaz achéménide, à bordure triangulaire",
@@ -21491,7 +21714,7 @@
     <script>
       /* ---------- Separate pages: show one section at a time ---------- */
       (function () {
-        var VIEWS = ["avesta", "gathas", "shahnameh", "history", "calendar", "nights", "festivals", "festivals-guide", "monuments", "peoples", "peoples-customs", "carpets", "architecture", "govahgiri", "inventions", "words", "creatures", "heroes", "kings", "queens", "schools", "films", "ideas", "app", "home", "shahzadeh", "support", "contact", "privacy", "books", "gateway", "shop"];
+        var VIEWS = ["avesta", "gathas", "shahnameh", "history", "calendar", "nights", "nezami", "festivals", "festivals-guide", "monuments", "peoples", "peoples-customs", "carpets", "architecture", "govahgiri", "inventions", "words", "creatures", "heroes", "kings", "queens", "schools", "films", "ideas", "app", "home", "shahzadeh", "support", "contact", "privacy", "books", "gateway", "shop"];
         var panels = document.querySelectorAll("[data-view]");
         var navLinks = document.querySelectorAll("[data-view-link]");
         var current = "gateway";
